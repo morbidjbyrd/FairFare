@@ -1,0 +1,20 @@
+FairFare 1.0.0 is a modified copy of Wuber 2.9.33 by Anita Lift. It is not the official Wuber and is not made or
+endorsed by its author. Changed on 30 December 2026. Licensed under the GNU GPL v3, like the original (see LICENSE).
+The original: https://www.curseforge.com/wow/addons/wuber and https://github.com/WuberAddon/wuber
+
+What was changed
+- The VIG ("Very Important Geezer") system is gone: its codes, its place at the top of lists and in one-tap booking, its look.
+- The author's characters are no longer listed first at equal prices, drawn brighter or crowned.
+- Drivers in the 4:20pm hour are no longer listed ahead of cheaper drivers. The hour itself stays, as "Happy Hour".
+- No adverts: the line posted when a driver goes online, the Advertise buttons and the reminders are gone.
+- These start switched off, and each can be switched on in Settings: the thank-you whisper after paying, telling your guild
+  and group which drivers you know, and whispering back to people who ask for a summon in public chat. Driver setup asks
+  about the last two.
+- New name, logo, commands (/fairfare; /ride and /wuber work too) and saved settings of its own.
+- Beside Wuber, FairFare stands by and asks which one to use. It can copy Wuber's settings and history over once.
+- Notices about newer Wuber versions, and links to Wuber's own site, Discord, Helper app and feedback, are gone.
+
+What was kept on purpose
+- FairFare talks on the same hidden network as Wuber, so both see each other's drivers and riders. Inside the code the names
+  of messages and channels, and many notes, still say Wuber for that reason.
+- One-tap booking treats close prices as equal, so riders are shared between drivers.
