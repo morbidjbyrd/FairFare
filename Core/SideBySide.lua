@@ -1,8 +1,8 @@
 -- Module: Core.SideBySide
 -- Purpose: (FairFare, not in Wuber) what happens when Wuber itself is switched on too. Both would answer on the same hidden
 --   network under one character's name, so only one may run: FairFare stands down (Core.Runtime handles no event and no timer)
---   and asks which one to keep. Choosing FairFare copies Wuber's settings and history the first time, switches Wuber off and
---   reloads. Nothing is changed without that click, and Wuber's own saved data is only read.
+--   and asks which one to keep. Choosing FairFare copies Wuber's settings and history the first time and switches Wuber off; the
+--   player then types /reload (the game lets no addon do that). Nothing is changed without that click, and Wuber's own saved data is only read.
 -- API: W.BesideWuber, W.standDown
 --
 local _, W = ...
@@ -20,8 +20,8 @@ end
 function W.BesideWuber()
 	local f = api("IsAddOnLoaded")
 	if type(f) ~= "function" then return false end
-	local ok, loading, done = pcall(f, OTHER)
-	return ok and (loading == true or loading == 1 or done == true)
+	local ok, loading = pcall(f, OTHER)
+	return ok and (loading == true or loading == 1)
 end
 
 local function copy(v, depth)
@@ -51,32 +51,38 @@ local function off(name)
 	return type(f) == "function" and (pcall(f, name)) or false
 end
 
-local function reload()
-	local f = (type(C_UI) == "table" and C_UI.Reload) or ReloadUI
-	if type(f) == "function" then f() end
+local function popup(key, def)
+	if type(StaticPopupDialogs) ~= "table" or type(StaticPopup_Show) ~= "function" then return false end
+	def.timeout, def.whileDead, def.hideOnEscape, def.preferredIndex = 0, true, true, 3
+	StaticPopupDialogs[key] = def
+	StaticPopup_Show(key)
+	return true
+end
+
+-- the last step is the player's: the game blocks a reload that an addon asks for
+local function sayReload()
+	local text = W.L["Almost done: type /reload in chat to finish."]
+	W.Print(text)
+	C_Timer.After(0.2, function() popup("FAIRFARE_RELOAD", { text = text, button1 = OKAY or "OK" }) end)
 end
 
 function Mod.UseFairFare()
 	if not off(OTHER) then return end
 	Mod.Copy()
-	reload()
+	sayReload()
 end
 
-function Mod.KeepWuber() off(ME) end
+function Mod.KeepWuber() if off(ME) then sayReload() end end
 
 function Mod.Ask()
-	if type(StaticPopupDialogs) ~= "table" or type(StaticPopup_Show) ~= "function" then return false end
-	StaticPopupDialogs[POPUP] = {
+	return popup(POPUP, {
 		text = Mod.CanCopy()
-			and W.L["FairFare and Wuber do the same job, so only one can run at a time. FairFare is standing by.\n\nUse FairFare instead? This copies your Wuber settings and history, turns Wuber off and reloads."]
-			or W.L["FairFare and Wuber do the same job, so only one can run at a time. FairFare is standing by.\n\nUse FairFare instead? This turns Wuber off and reloads."],
+			and W.L["FairFare and Wuber do the same job, so only one can run at a time. FairFare is standing by.\n\nUse FairFare instead? This copies your Wuber settings and history and turns Wuber off."]
+			or W.L["FairFare and Wuber do the same job, so only one can run at a time. FairFare is standing by.\n\nUse FairFare instead? This turns Wuber off."],
 		button1 = W.L["Use FairFare"], button2 = W.L["Keep Wuber"],
 		OnAccept = Mod.UseFairFare,
 		OnCancel = function(_, _, reason) if reason == "clicked" then Mod.KeepWuber() end end,
-		timeout = 0, whileDead = true, hideOnEscape = true, preferredIndex = 3,
-	}
-	StaticPopup_Show(POPUP)
-	return true
+	})
 end
 
 -- a frame of its own: Core.Runtime's hears nothing while FairFare stands down

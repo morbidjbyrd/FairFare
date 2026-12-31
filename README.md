@@ -8,12 +8,15 @@ A World of Warcraft Forever addon for finding and booking summons. Pick where yo
 
 ## What is different from Wuber
 
-- Drivers are listed by price. The VIG rank, which placed some drivers above cheaper ones, is removed.
-- The addon author's own characters no longer go first when prices are equal, and drivers in the 4:20pm hour no longer go ahead of cheaper ones.
+- The lowest price is listed first. The 4:20pm hour, very low fares and the addon author's own characters get no place of their own in the list.
+- The VIG rank is removed, with its gold look. (Older versions of Wuber listed VIG drivers above cheaper ones.)
 - The Advertise buttons, and the advert that could go out when a driver opened, are removed.
 - The thank-you whisper, the hidden messages telling your guild and group which drivers you know, and the automatic whisper to people asking for a summon in public chat all start switched off. You can switch each one on.
+- The game's own sounds are used instead of Wuber's sound files.
 - If Wuber is also installed, FairFare waits and asks which one you want to use.
 - Links to Wuber's website, Discord and Helper app, and Wuber's update notices, are removed.
+
+FairFare 2.0.0 is based on Wuber 4.2.0, which its author has called the last version.
 
 [MODIFIED.txt](MODIFIED.txt) has the full list.
 
@@ -21,7 +24,7 @@ A World of Warcraft Forever addon for finding and booking summons. Pick where yo
 
 - FairFare uses the same hidden network as Wuber, so you see drivers and riders from both addons. That is why many names inside the code still say Wuber.
 - The list puts available drivers first, then sorts by price. One-tap booking treats prices that are close together as equal, so riders are shared between drivers.
-- The rider side has had a short test in the game. The driver side has only been tested outside the game so far, so please report anything odd.
+- Version 2.0.0 is a test version and has only been tested outside the game so far, so please report anything odd.
 
 ## Installing from here
 
