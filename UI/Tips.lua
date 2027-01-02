@@ -3,7 +3,7 @@
 --   unseen tip in order, with Show me (the main button) and Next tip. Texts and "Show me" targets live in UI.TipTexts.
 -- API: Mod.ShowNow, Mod.ShowAgain, Mod.NoTip, Mod.Hide, Mod.Card, Mod.Next, Mod.Eligible, Mod.Longest, Mod.Layout, Mod.Spot,
 --   Mod.Data, Mod.Acts, Mod.Kept (version 3: what the card shows, what its buttons do, what it shows it by), Mod.Texts, Mod.Gone
---   Card(): the frame FairFareTipCard (a UI.Float card; made when it is first asked for). It holds .step ("Tip 4 of 14"), .text (the first
+--   Card(): the frame JourneyRidesTipCard (a UI.Float card; made when it is first asked for). It holds .step ("Tip 4 of 14"), .text (the first
 --   sentence), .line (the rest), .show, .next and .x.
 --   ShowAgain(): this session's last tip again (else the next one), on Home; the Help row and /wuber tips call it.
 --   NoTip(why): the words for a tip that could not show (ShowNow's second answer).
@@ -199,7 +199,7 @@ end
 local card, out
 
 local function make()
-	local c = UI.Float("FairFareTipCard", { what = "tip", near = "window", width = CoachMod.CARD_W,
+	local c = UI.Float("JourneyRidesTipCard", { what = "tip", near = "window", width = CoachMod.CARD_W,
 		closeTip = W.L["Hide this tip. You won't see it again."],
 		onClose = function() Mod.Gone() end })
 	CoachMod.Face(c, { step = true, tallest = Mod.Texts })

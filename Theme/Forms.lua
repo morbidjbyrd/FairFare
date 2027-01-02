@@ -1777,7 +1777,7 @@ function T.Sheet(host, height, title, opts)
 	sheetCount = sheetCount + 1
 	-- (job 2767; #303: with opts.head too) a sheet inside a window is named so Escape can close it ALONE: while it is open it takes
 	-- its window's place in UISpecialFrames (see escTake), so the first Escape closes the sheet and the next the window
-	local sh = CreateFrame("Frame", "FairFareSheet" .. sheetCount, host)
+	local sh = CreateFrame("Frame", "JourneyRidesSheet" .. sheetCount, host)
 	sh:SetAllPoints(host)
 	sh:SetFrameLevel((tonumber(Try(host, "GetFrameLevel")) or 1) + 50)
 	Try(sh, "SetClipsChildren", true)

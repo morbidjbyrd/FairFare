@@ -627,14 +627,14 @@ end
 -- Tooltip line: "Wuber founder" / "Wuber driver · 50s to Undercity"
 ---------------------------------------------------------------------------
 
-local CROWN_ICON = "|TInterface\\AddOns\\FairFare\\Media\\fx\\crown:16:16:0:0:512:256:2:62:2:62|t"
-local CROWN_ICON_GOLD = "|TInterface\\AddOns\\FairFare\\Media\\fx\\crown_gold:16:16:0:0:512:256:2:62:2:62|t"
+local CROWN_ICON = "|TInterface\\AddOns\\JourneyRides\\Media\\fx\\crown:16:16:0:0:512:256:2:62:2:62|t"
+local CROWN_ICON_GOLD = "|TInterface\\AddOns\\JourneyRides\\Media\\fx\\crown_gold:16:16:0:0:512:256:2:62:2:62|t"
 
 local function badgeIcon(id, key)
 	local first = W.FX and W.FX.BadgeFirst and W.FX.BadgeFirst(id)
 	if not first then return "" end
 	local col, row = first % 8, math.floor(first / 8)
-	return ("|TInterface\\AddOns\\FairFare\\Media\\fx\\badges:14:14:0:0:512:512:%d:%d:%d:%d|t "):format(
+	return ("|TInterface\\AddOns\\JourneyRides\\Media\\fx\\badges:14:14:0:0:512:512:%d:%d:%d:%d|t "):format(
 		col * 64 + 2, col * 64 + 62, row * 64 + 2, row * 64 + 62)
 end
 
@@ -648,11 +648,11 @@ local function topTitleIcon(id, key)
 	local cols = (sh and sh.cols) or math.floor(w / cell)
 	local col, row = first % cols, math.floor(first / cols)
 	local file = "title_emblems_top"
-	return ("|TInterface\\AddOns\\FairFare\\Media\\fx\\%s:14:14:0:0:%d:%d:%d:%d:%d:%d|t "):format(
+	return ("|TInterface\\AddOns\\JourneyRides\\Media\\fx\\%s:14:14:0:0:%d:%d:%d:%d:%d:%d|t "):format(
 		file, w, h, col * cell + 2, col * cell + cell - 2, row * cell + 2, row * cell + cell - 2)
 end
 
-local PIN_ICON = "|TInterface\\AddOns\\FairFare\\Media\\pin:14:14|t"
+local PIN_ICON = "|TInterface\\AddOns\\JourneyRides\\Media\\pin:14:14|t"
 
 local function lineFor(key)
 	if W.IsCreator(key) then
@@ -1040,7 +1040,7 @@ function P.BeamOn(riderKey, casterKey, gold)
 		-- the column's top fades into the air: the picture goes on to its own upper edge and would end in a straight line there
 		if W.Theme.HasArt() then
 			local m = h:CreateMaskTexture()
-			m:SetTexture("Interface\\AddOns\\FairFare\\Media\\v3\\fade", "CLAMP", "CLAMP")
+			m:SetTexture("Interface\\AddOns\\JourneyRides\\Media\\v3\\fade", "CLAMP", "CLAMP")
 			m:SetPoint("TOPLEFT", h, "TOPLEFT")
 			m:SetPoint("TOPRIGHT", h, "TOPRIGHT")
 			m:SetHeight(BEAM_H / 4)
@@ -1054,7 +1054,7 @@ function P.BeamOn(riderKey, casterKey, gold)
 	h:SetSize(BEAM_W, BEAM_H)
 	-- the art's foot (FX.BEAM_FOOT down the frame) on the plate's bottom edge: the column rises through the name
 	h:SetPoint("BOTTOM", plate, "BOTTOM", 0, -math.floor(BEAM_H * (1 - (fx.BEAM_FOOT or 0.879)) + 0.5))
-	local okT = pcall(h.art.SetTexture, h.art, "Interface\\AddOns\\FairFare\\Media\\fx\\" .. sheet.file)
+	local okT = pcall(h.art.SetTexture, h.art, "Interface\\AddOns\\JourneyRides\\Media\\fx\\" .. sheet.file)
 	if okT then pcall(h.art.SetBlendMode, h.art, "ADD") end
 	if gold == nil then gold = beamGoldFor(riderKey, W.Str(casterKey) and W.Key(W.Str(casterKey)) or nil) end
 	local c = gold and Tint.gold or Tint.violet
@@ -1227,13 +1227,13 @@ local function ballerNewHolder()
 	call(h, "EnableMouse", false)
 	call(h, "SetFrameStrata", "BACKGROUND")
 	h.sparkle = h:CreateTexture(nil, "BACKGROUND")
-	h.sparkle:SetTexture("Interface\\AddOns\\FairFare\\Media\\glow")
+	h.sparkle:SetTexture("Interface\\AddOns\\JourneyRides\\Media\\glow")
 	call(h.sparkle, "SetBlendMode", "ADD")
 	h.sparkle:SetVertexColor(Tint.gold[1], Tint.gold[2], Tint.gold[3], 0.35)
 	h.sparkle:SetSize(BALLER_SIZE * 1.4, BALLER_SIZE * 1.4)
 	h.sparkle:SetPoint("CENTER", h, "CENTER", 0, 0)
 	h.art = h:CreateTexture(nil, "ARTWORK")
-	h.art:SetTexture(W.BALLER_SHADES_TEX or "Interface\\AddOns\\FairFare\\Media\\fx\\baller_shades")
+	h.art:SetTexture(W.BALLER_SHADES_TEX or "Interface\\AddOns\\JourneyRides\\Media\\fx\\baller_shades")
 	h.art:SetAllPoints(h)
 	ballerSetFrame(h, 0)
 	h:SetSize(BALLER_SIZE, BALLER_SIZE)
@@ -2958,7 +2958,7 @@ function XM.new()
 	call(h, "EnableMouse", false)
 	call(h, "SetFrameStrata", "BACKGROUND")
 	h.art = h:CreateTexture(nil, "ARTWORK")
-	h.art:SetTexture(W.XMAS_HAT_TEX or "Interface\\AddOns\\FairFare\\Media\\fx\\xmas_hat")
+	h.art:SetTexture(W.XMAS_HAT_TEX or "Interface\\AddOns\\JourneyRides\\Media\\fx\\xmas_hat")
 	h.art:SetAllPoints(h)
 	h:SetSize(XM.SIZE, XM.SIZE)
 	h.plateKind = "xmas"

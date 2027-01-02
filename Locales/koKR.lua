@@ -1847,7 +1847,7 @@ L["{service}: we summon to {places}. Where would you like to go? Whisper me the 
 L["{summoner}: please summon {name}"] = "{summoner}: {name}님을 소환해 주세요"
 L["Summon coming from {caster} - accept it when it pops"] = "{caster}의 소환이 옵니다 - 창이 뜨면 수락하세요"
 L["Summoning {name} - click the portal please"] = "{name}님을 소환 중입니다 - 차원문을 클릭해 주세요"
-L["Thanks for riding with me! You can also book me with the FairFare addon."] = "이용해 주셔서 감사합니다! Wuber 애드온으로도 저를 예약할 수 있어요."
+L["Thanks for riding with me! You can also book me with the Journey Rides addon."] = "이용해 주셔서 감사합니다! Journey Rides 애드온으로도 저를 예약할 수 있어요."
 L["Sorry {name}, I've moved to {dest} - no summon to {from} right now."] = "죄송해요 {name}님, 저는 {dest}(으)로 옮겼어요. 지금은 {from}행 소환이 없어요."
 L["You can still pay by mail, {name}: send {due} to {payto} by mail, subject Wuber."] = "{name}님, 우편으로도 지불할 수 있어요: {due}를 {payto}에게 우편으로 보내 주세요. 제목은 Wuber."
 L["You're next, {name}. I'll invite you as soon as there is room."] = "{name}님이 다음이에요. 자리가 나면 바로 초대할게요."

@@ -1615,7 +1615,7 @@ local syncDriveTabMark
 
 local function createWindowShell()
 	if ui.win then return ui.win end
-	local win = CreateFrame("Frame", "FairFareFrame", UIParent)
+	local win = CreateFrame("Frame", "JourneyRidesFrame", UIParent)
 	ui.win = win
 	T.scaleHost = win -- (2.9.0, any size) words measured for no label yet are measured at the window's size (T.FitWidth)
 	-- labels built while hidden (before the addon font was loaded) are redrawn the first times the
@@ -1692,8 +1692,8 @@ local function createWindowShell()
 	win:Hide()
 	if type(UISpecialFrames) == "table" and not W.GamepadUI() then -- (PST-01 B) the controller's menus would close it inside our code
 		local there = false
-		for _, n in ipairs(UISpecialFrames) do if n == "FairFareFrame" then there = true end end
-		if not there then table.insert(UISpecialFrames, "FairFareFrame") end
+		for _, n in ipairs(UISpecialFrames) do if n == "JourneyRidesFrame" then there = true end end
+		if not there then table.insert(UISpecialFrames, "JourneyRidesFrame") end
 	end
 	safeScript(win, "OnShow", function()
 		if not ui.winBuilt then buildWindow() end
@@ -2134,7 +2134,7 @@ function UI.Show(screen, arg, passive)
 	if UI.NeedsRestart(true) then return false end
 	screen = S(screen) or "home"
 	local shut = not UI.IsShown() -- (design 2, N) a window that was shut opens on the settled page: nothing slides
-	-- Settings ("/fairfare help", "/fairfare settings")
+	-- Settings ("/ride help", "/ride settings")
 	local low = screen:lower()
 	if low == "settings" or low == "options" or low == "help" then
 		UI.Toggle(true)
@@ -2335,7 +2335,7 @@ do
 	hookUIParentScale()
 end
 -- (2.9.3) When WorldMapFrame opens/closes/resizes (e.g. EllesmereUI skins, raises to DIALOG, fades, and rescales it),
--- re-raise FairFareFrame and re-sync overlays now, next frame, and after the open animation.
+-- re-raise JourneyRidesFrame and re-sync overlays now, next frame, and after the open animation.
 do
 	local mapHooked = false
 	local function syncForMap()

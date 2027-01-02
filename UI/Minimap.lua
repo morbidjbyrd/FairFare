@@ -297,7 +297,7 @@ local function dodgeAngle(b, baseDeg, r)
 	if type(InCombatLockdown) == "function" and call(InCombatLockdown) == true then return baseDeg end
 	if type(UIParent) ~= "table" then return baseDeg end
 	-- with neither drive frame nor the window on screen there is nothing to step away from: measure nothing
-	local drive, mini = shownFrame("FairFareDriveButton"), shownFrame("FairFareDriveMini")
+	local drive, mini = shownFrame("JourneyRidesDriveButton"), shownFrame("JourneyRidesDriveMini")
 	local win = ui.win and ui.win:IsVisible()
 	if not (drive or mini or win) then return baseDeg end
 	local ue = N(UIParent:GetEffectiveScale())
@@ -447,11 +447,11 @@ local function newTheme(b)
 	turnFace(b)
 end
 
-local function showTip(on) T.TipShow(on, "FairFare", tipLines(), "ANCHOR_LEFT") end -- (design 4) Wuber's own tip card, beside the button
+local function showTip(on) T.TipShow(on, "Journey Rides", tipLines(), "ANCHOR_LEFT") end -- (design 4) Wuber's own tip card, beside the button
 
 -- (3.0.0) Leatrix Plus can hide the minimap buttons of other addons and put one of its own there for each, up to 16 s after login. Its
 -- tip on the one for Wuber says nothing about Wuber: Wuber's own stands there instead. A click on it reaches Wuber's button already.
-local STAND_IN = "LeaPlusCustomIcon_FairFareMinimapButton"
+local STAND_IN = "LeaPlusCustomIcon_JourneyRidesMinimapButton"
 local function takeStandIn(lib)
 	if Mod.standIn then return end
 	local b = call(lib.GetMinimapButton, lib, STAND_IN)
@@ -482,7 +482,7 @@ local STILL = { running = false } -- the pulse until the button first calls the 
 
 local function buildMinimap()
 	if ui.minimap or type(Minimap) ~= "table" then return end
-	local b = CreateFrame("Button", "FairFareMinimapButton", Minimap)
+	local b = CreateFrame("Button", "JourneyRidesMinimapButton", Minimap)
 	ui.minimap = b
 	b:SetSize(32, 32)
 	-- (3.0.0) in the layer of every other button round the minimap, under Wuber's window (HIGH): where the window reaches the minimap

@@ -1,6 +1,6 @@
 -- Module: Net.VersionFit
 -- Purpose: leaves out of the rider's lists a driver whose own beacons name no Wuber version although they carry fields only
---   a newer Wuber sends: no release does that. (FairFare: this was part of Net/Vig.lua; the VIG system that filled
+--   a newer Wuber sends: no release does that. (Journey: this was part of Net/Vig.lua; the VIG system that filled
 --   the rest of that file is removed, and so is the check on VIG claims.)
 -- API: W.LeftOut; Mod.fit (every D that takes a row: Net.Beacons heardBeacon), Mod.tick (Net.Inbox, every second)
 -- Internals: misfits, unfit, settle, reset

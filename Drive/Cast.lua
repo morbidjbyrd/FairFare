@@ -38,7 +38,7 @@
 --
 -- Wuber Drive: the big button (agent B). Ported from Ritual Rides 1.4.1's Button.lua.
 --
--- FairFareDriveButton is the only secure driver button: a real click (or the key bound to it)
+-- JourneyRidesDriveButton is the only secure driver button: a real click (or the key bound to it)
 -- runs what it holds, and what it holds is always the next thing due in this window:
 --
 --   * accept a rider's trade once the amount is right (it presses the game's own Trade
@@ -51,7 +51,7 @@
 -- forbids changing a secure button in combat, so a fight empties it first ("Paused during
 -- combat") and it catches up afterwards. One click, one action: nothing clicks for you.
 --
--- The button is parented to UIParent and never anchored to FairFareFrame: docked into the
+-- The button is parented to UIParent and never anchored to JourneyRidesFrame: docked into the
 -- Drive tab's slot by absolute coordinates (UI.SyncSecure's way), floating elsewhere at its
 -- saved place. Docking and undocking happen only out of combat.
 

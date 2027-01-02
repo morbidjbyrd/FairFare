@@ -1,5 +1,5 @@
 -- Module: Theme.Widgets
--- Purpose: pills, chips, badges, round buttons, tooltips (T.Tip, on the FairFareTip card), toggles, sliders, segmented controls, bars,
+-- Purpose: pills, chips, badges, round buttons, tooltips (T.Tip, on the JourneyRidesTip card), toggles, sliders, segmented controls, bars,
 --   glows, crowns, tier colours.
 --   (3.0.0) A button can be given as data (b:Offer, b:SetOff, b:Say: T.TakesOffers), every part answers how tall it is at a
 --   width (part:Fit), and T.MayMove says whether anything may move now.
@@ -1250,9 +1250,9 @@ function T.RoundButton(parent, glyph, size, colour)
 end
 
 ---------------------------------------------------------------------------
--- Tooltips: Wuber's own tip card (FairFareTip): T.TipShow, T.TipHide, T.TipOwner, T.Tip(frame, title, text)
+-- Tooltips: Wuber's own tip card (JourneyRidesTip): T.TipShow, T.TipHide, T.TipOwner, T.Tip(frame, title, text)
 ---------------------------------------------------------------------------
--- (design 4, item 17) Every Wuber tip is drawn on ONE frame of Wuber's own, "FairFareTip", made when the first tip
+-- (design 4, item 17) Every Wuber tip is drawn on ONE frame of Wuber's own, "JourneyRidesTip", made when the first tip
 -- shows: a small card2 card with the app's one corner, never see-through, on the TOOLTIP strata, parented to
 -- UIParent (never to a frame of the game's map). The title is "body" medium white; each line under it is "sub"
 -- regular in the muted grey unless it names another colour token. Text wraps at TIP.wrap (wider only for one long
@@ -1480,7 +1480,7 @@ local tipCard
 local function tipFrame()
 	if tipCard then return tipCard end
 	if not UIParent then return nil end
-	local card = CreateFrame("Frame", "FairFareTip", UIParent)
+	local card = CreateFrame("Frame", "JourneyRidesTip", UIParent)
 	card:Hide()
 	card:SetSize(TIP.wrap, 40)
 	card:SetFrameStrata("TOOLTIP")

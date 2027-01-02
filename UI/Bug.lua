@@ -13,7 +13,7 @@
 -- From: new in Wuber 2.3.2
 --
 -- UI.Bug.Report() -> the whole text (UI.BugText). UI.Bug.frame: the sheet (f.step1, f.tick, f.step2, f.copy: T.Field, f.close: the x; f.holder:
--- the frame FairFareBug it sits in); UI.Bug.feedbackFrame: that of Send feedback (f.note, f.send, f.status; FairFareFeedback); UI.Bug.claimFrame: the claim (as the report, and f.main; FairFareClaim). Each is built on its first open.
+-- the frame JourneyRidesBug it sits in); UI.Bug.feedbackFrame: that of Send feedback (f.note, f.send, f.status; JourneyRidesFeedback); UI.Bug.claimFrame: the claim (as the report, and f.main; JourneyRidesClaim). Each is built on its first open.
 -- (3.0.0) What they say: Mod.Data (tests/v3_commands); what they do: Mod.Acts; both are drawn by one paint. The older reports (/wuber improve,
 -- /wuber netreport) are this same one: their names stay for whoever calls them.
 
@@ -40,7 +40,7 @@ function Bug.ScrubNames(text, extra, extraSet) return W.ScrubNames(text, extra, 
 local function textMod() return W.modules["UI.BugText"] and W.Mod("UI.BugText") or nil end
 function Bug.Report()
 	local M = textMod()
-	return M and M.text() or "FairFare bug report\nFairFare " .. W.FAIRFARE .. "\nVerdict:\n- an update is only half there, the game must be restarted\nDo this: close the game fully and start it again; a /reload is not enough.\n"
+	return M and M.text() or "Journey Rides bug report\nJourney Rides " .. W.JOURNEYRIDES .. "\nVerdict:\n- an update is only half there, the game must be restarted\nDo this: close the game fully and start it again; a /reload is not enough.\n"
 end
 function Bug.NetReport()
 	local M = textMod()
@@ -48,7 +48,7 @@ function Bug.NetReport()
 end
 
 ---------------------------------------------------------------------------
--- Send feedback (2.6.4, 09a): saved locally to FairFareDB.feedback for Wuber Helper
+-- Send feedback (2.6.4, 09a): saved locally to JourneyRidesDB.feedback for Wuber Helper
 ---------------------------------------------------------------------------
 
 local FEEDBACK_MAX = 500
@@ -80,16 +80,16 @@ local function saveFeedback(raw)
 	text = trimUtf8(text, FEEDBACK_MAX)
 	local now = type(time) == "function" and time() or 0
 	local id = string.format("%d-%06d", now, math.random(100000, 999999))
-	if type(FairFareDB) ~= "table" then FairFareDB = {} end
-	if type(FairFareDB.feedback) ~= "table" then FairFareDB.feedback = {} end
-	local list = FairFareDB.feedback
+	if type(JourneyRidesDB) ~= "table" then JourneyRidesDB = {} end
+	if type(JourneyRidesDB.feedback) ~= "table" then JourneyRidesDB.feedback = {} end
+	local list = JourneyRidesDB.feedback
 	while #list >= FEEDBACK_KEEP do table.remove(list, 1) end
 	list[#list + 1] = { id = id, at = now, ver = W.VERSION, text = text }
 	return true
 end
 
 local function pruneFeedback()
-	local db = type(FairFareDB) == "table" and FairFareDB or nil
+	local db = type(JourneyRidesDB) == "table" and JourneyRidesDB or nil
 	local list = db and type(db.feedback) == "table" and db.feedback or nil
 	if not list or #list == 0 then return end
 	local sent = {}
@@ -205,7 +205,7 @@ W.On("PLAYER_REGEN_DISABLED", function() if Mod.letGo then Mod.letGo() end end) 
 
 -- [draw]
 
--- Two sheets over the whole window (T.Sheet): FairFareBug, as tall as the page, for the report, and FairFareFeedback, as tall as what is in it. Each sits in
+-- Two sheets over the whole window (T.Sheet): JourneyRidesBug, as tall as the page, for the report, and JourneyRidesFeedback, as tall as what is in it. Each sits in
 -- a holder of that name, which Escape closes; the holder only shows while its sheet does.
 
 -- (E3b-09) the room under the sheet: the tab bar's height, or 0 while the bar is away (the live ride page)
@@ -458,7 +458,7 @@ local function reportSheet(claim)
 	local at = claim and "claimFrame" or "frame"
 	local f = Bug[at]
 	if f and f.win == KitMod.ui.win then return f end
-	f = newSheet(claim and "FairFareClaim" or "FairFareBug", true)
+	f = newSheet(claim and "JourneyRidesClaim" or "JourneyRidesBug", true)
 	Bug[at] = f
 	if claim then f.main = f:MainButton("") end
 	local body = f.column.body
@@ -520,7 +520,7 @@ end
 local function feedbackSheet()
 	local f = Bug.feedbackFrame
 	if f and f.win == KitMod.ui.win then return f end
-	f = newSheet("FairFareFeedback")
+	f = newSheet("JourneyRidesFeedback")
 	Bug.feedbackFrame = f
 	f.noteLbl, f.info = head(f.column.body), small(f.column.body)
 	f.main = f:MainButton("")

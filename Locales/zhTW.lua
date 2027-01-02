@@ -1847,7 +1847,7 @@ L["{service}: we summon to {places}. Where would you like to go? Whisper me the 
 L["{summoner}: please summon {name}"] = "{summoner}：請召喚 {name}"
 L["Summon coming from {caster} - accept it when it pops"] = "{caster} 的召喚即將到來 - 彈出時請接受"
 L["Summoning {name} - click the portal please"] = "正在召喚 {name} - 請點擊傳送門"
-L["Thanks for riding with me! You can also book me with the FairFare addon."] = "感謝搭乘！你也可以用 Wuber 插件預約我。"
+L["Thanks for riding with me! You can also book me with the Journey Rides addon."] = "感謝搭乘！你也可以用 Journey Rides 插件預約我。"
 L["Sorry {name}, I've moved to {dest} - no summon to {from} right now."] = "抱歉 {name}，我已移到 {dest} - 目前沒有前往 {from} 的召喚。"
 L["You can still pay by mail, {name}: send {due} to {payto} by mail, subject Wuber."] = "你仍可用郵件付款，{name}：請將 {due} 以郵件寄給 {payto}，主旨 Wuber。"
 L["You're next, {name}. I'll invite you as soon as there is room."] = "{name}，下一位就是你。有空位時我會馬上邀請你。"

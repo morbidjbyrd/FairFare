@@ -98,7 +98,7 @@ end
 
 -- Defines a module; returns its private table (the same table W.Mod(name) gives anyone).
 function W.Module(name, deps, opts)
-	if W.modules[name] then error("FairFare: module " .. tostring(name) .. " is defined twice", 2) end
+	if W.modules[name] then error("Journey Rides: module " .. tostring(name) .. " is defined twice", 2) end
 	order[#order + 1] = name
 	W.modules[name] = { seq = #order, deps = deps or {}, opts = opts or {} }
 	return slot(name)
@@ -264,7 +264,7 @@ function W.FeatureCards(place, parent, width, pad, top)
 	return total, last
 end
 
--- "/fairfare feature <id> on|off": the way to a feature that is not finished, on this player's own PC. -> false when it names none.
+-- "/ride feature <id> on|off": the way to a feature that is not finished, on this player's own PC. -> false when it names none.
 -- It says "(/reload)" when that is needed: a feature that can't stop at once, or a Settings page built without (or with) its rows.
 function W.FeatureCommand(rest)
 	local id, want = tostring(rest or ""):lower():match("^%s*(%S+)%s*(%S*)%s*$")

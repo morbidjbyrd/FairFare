@@ -5,7 +5,7 @@
 --   loading screen, a disconnect, a crash, the game closed), the kit's "Back in a moment" cover stays on. Addons do not
 --   run at the login screen, so the block can never be there. The kit's overlay covers the corner, so viewers never see it.
 --   A drawn texture only: no input, no message, nothing sent; off by default.
--- API: (none: the setting is FairFareDB.streamMark, switched in Settings > This window)
+-- API: (none: the setting is JourneyRidesDB.streamMark, switched in Settings > This window)
 -- Internals: Mod.SIZE, Mod.COLOURS, Mod.Show, Mod.Hide, Mod.IsShown, Mod.frame, Mod.layout
 -- Uses: (none: Core via W)
 -- Later: (none)
@@ -54,7 +54,7 @@ local function make()
 	if Mod.frame then return Mod.frame end
 	-- the world frame stays when the player hides the interface (Alt+Z); the UI parent is the fallback
 	local parent = WorldFrame or UIParent
-	local f = CreateFrame("Frame", "FairFareStreamMark", parent)
+	local f = CreateFrame("Frame", "JourneyRidesStreamMark", parent)
 	f:SetFrameStrata("TOOLTIP")
 	f:SetFrameLevel(10000)
 	f:EnableMouse(false)

@@ -212,7 +212,7 @@ end
 -- Typos
 ---------------------------------------------------------------------------
 
--- (the edit distance and the typo allowance are Core.Places': the rider's "/fairfare <place>" uses the same)
+-- (the edit distance and the typo allowance are Core.Places': the rider's "/ride <place>" uses the same)
 local distance = W.EditDistance
 DR.Distance = distance
 

@@ -196,7 +196,7 @@ end
 
 -- [draw]
 
-local LIFT_OVER = { "FairFareFrame", "FairFareDriveButton", "FairFareDriveMini", "FairFareGoButton" } -- the overlays the setup goes above
+local LIFT_OVER = { "JourneyRidesFrame", "JourneyRidesDriveButton", "JourneyRidesDriveMini", "JourneyRidesGoButton" } -- the overlays the setup goes above
 local SETUP_W, SMALL_W = 440, 312 -- (312: over the phone's own screen, 328 wide on the smallest display, or where only so much is left beside it)
 local ART, SMALL_ART = 60, 32
 local EDGE = 12 -- from the phone and the screen's edge
@@ -215,7 +215,7 @@ end
 
 -- the Wuber window's screen and its handset (bezel, status bar, home strip), from that corner; nil while it is shut
 local function phoneBoxes()
-	local win = UI and UI.state and UI.state.win or rawget(_G, "FairFareFrame")
+	local win = UI and UI.state and UI.state.win or rawget(_G, "JourneyRidesFrame")
 	if not (win and win:IsShown()) then return nil end
 	local ue, we = N(UIParent:GetEffectiveScale()), N(win:GetEffectiveScale())
 	local l, r, b, t = N(win:GetLeft()), N(win:GetRight()), N(win:GetBottom()), N(win:GetTop())
@@ -307,7 +307,7 @@ end
 local setup
 local function buildSetup()
 	if setup then return setup end
-	local c = UI.Float("FairFareYouDecide", { near = "window", at = stand, width = SETUP_W, title = W.L["You Drive, You Decide"],
+	local c = UI.Float("JourneyRidesYouDecide", { near = "window", at = stand, width = SETUP_W, title = W.L["You Drive, You Decide"],
 		closeTip = W.L["Keeps every setting as it is now. Run the setup again any time from Settings, Driving."],
 		onClose = function(byPlayer)
 			if byPlayer then return UI.Act(Mod, "done") end

@@ -482,7 +482,7 @@ local function BadgeInfo(id)
 	if type(e) ~= "table" then e = { name = W.Str(e) } end
 	local tex = e.tex or e.texture or e.icon
 	-- W.BADGES names a bare file ("badge_skull"): make it a full Media path, or the pin draws blank (white)
-	if type(tex) == "string" and tex ~= "" and not tex:find("[\\/]") then tex = "Interface\\AddOns\\FairFare\\Media\\" .. tex end
+	if type(tex) == "string" and tex ~= "" and not tex:find("[\\/]") then tex = "Interface\\AddOns\\JourneyRides\\Media\\" .. tex end
 	return { id = id, name = W.Str(e.name) or id, tex = tex }
 end
 

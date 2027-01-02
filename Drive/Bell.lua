@@ -3,7 +3,7 @@
 -- API: W.Drive, DR.bell, DR.BellCanSend, DR.BellActive, DR.BellHello, DR.Ring, DR.BellAlert,
 --   DR.BellDismiss, DR.BellClear, DR.BellSet, DR.BellTest, DR.BellForget,
 --   DR.AlertWindow, DR.SetAlertWindow, DR.ALERT_POPUP (2.9.9), DR.GlowBellLine (2.9.0 GLOW UP: quiet chat lines, never rung)
--- Saved: FairFareDB.drive.bell = { name, team, lead, service, count, mine (2.9.9: the windows the player calls theirs),
+-- Saved: JourneyRidesDB.drive.bell = { name, team, lead, service, count, mine (2.9.9: the windows the player calls theirs),
 --   old (2.9.9: the team a version up to 2.9.8 saved, not asked about yet) }
 -- Internals: (none)
 -- Uses: (none)
@@ -621,7 +621,7 @@ local function trust(key, sender, hello)
 	learn(key, hello or { svc = clean(W.Full(sender), 30), keys = { key }, lead = "" })
 end
 
-DR.ALERT_POPUP = "FAIRFARE_ALERT_WINDOW"
+DR.ALERT_POPUP = "JOURNEYRIDES_ALERT_WINDOW"
 local question -- the one being asked: { key, sender, old, up, hello, text, lead, at }
 local refused, asked = {}, 0
 local function notCrew()
@@ -859,7 +859,7 @@ end
 
 local function buildBanner()
 	if banner then return banner end
-	local f = CreateFrame("Button", "FairFareBell", UIParent)
+	local f = CreateFrame("Button", "JourneyRidesBell", UIParent)
 	banner = f
 	f:SetFrameStrata("FULLSCREEN_DIALOG")
 	f:SetFrameLevel(100)
@@ -895,7 +895,7 @@ end
 
 local function buildCounter()
 	if counter then return counter end
-	local f = CreateFrame("Button", "FairFareBellCount", UIParent)
+	local f = CreateFrame("Button", "JourneyRidesBellCount", UIParent)
 	counter = f
 	f:SetFrameStrata("FULLSCREEN_DIALOG")
 	f:SetFrameLevel(99)

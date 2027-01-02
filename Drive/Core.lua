@@ -71,7 +71,7 @@ DR.OPT_DEFAULTS = {
 	watchPublic = true, autoPublic = false,
 	-- (2.4, the author's yes of 21 Nov 2026) one whisper back to a clear public request for your place
 	-- (Drive.AutoReply); off: such a line only waits as a lead
-	autoReply = false, -- (FairFare: off until switched on; Core.Base's quietMessages)
+	autoReply = false, -- (Journey: off until switched on; Core.Base's quietMessages)
 	-- (#209) also count mage portal requests for your place as summon requests (same whisper, same invite) while autoReply is on
 	answerPortals = true,
 	-- (skip below price) a public request that names a price below yours is not invited and not whispered; on for everyone
@@ -275,7 +275,7 @@ end
 -- Inviting public chat buyers: on only after a warning
 ---------------------------------------------------------------------------
 
-DR.PUBLIC_POPUP = "FAIRFARE_AUTO_PUBLIC"
+DR.PUBLIC_POPUP = "JOURNEYRIDES_AUTO_PUBLIC"
 -- (the channel names stay in the sentence: a translation names the client's own channels)
 function DR.PublicWarning() return W.L["Wuber reads public chat channels (Trade, LookingForGroup, Services, World, General) and invites players who seem to want your place. It can misread messages, so set your place and stations correctly first, and expect the odd wrong invite. Turn it on?"] end
 W.LWords(function() DR.PUBLIC_WARNING = DR.PublicWarning() end) -- a string other files read at use: set again when the language changes
@@ -307,7 +307,7 @@ function DR.QuestionBack(pop)
 end
 
 function DR.QuestionFront(pop)
-	local win, rank = rawget(_G, "FairFareFrame"), W.Mod("UI.Kit").StrataRank
+	local win, rank = rawget(_G, "JourneyRidesFrame"), W.Mod("UI.Kit").StrataRank
 	if type(pop) ~= "table" or type(win) ~= "table" or not win:IsShown() or not (rank and pop.GetFrameStrata) then return false end
 	local strata, level = W.Str(pop:GetFrameStrata()), W.Num(pop:GetFrameLevel())
 	local over = W.Str(win:GetFrameStrata())
@@ -334,7 +334,7 @@ function DR.RestorePublicWarning(pop)
 end
 
 function DR.PlacePublicWarning(pop)
-	local phone = rawget(_G, "FairFareFrame")
+	local phone = rawget(_G, "JourneyRidesFrame")
 	if type(pop) ~= "table" or type(phone) ~= "table" or not phone:IsShown() then
 		DR.RestorePublicWarning(pop)
 		return false
@@ -1424,7 +1424,7 @@ function DR.MergeRetired()
 	return true
 end
 
--- The old addon's per-character settings (account-wide in its saved data), kept in FairFareDB
+-- The old addon's per-character settings (account-wide in its saved data), kept in JourneyRidesDB
 -- whenever its data is loaded: a Warlock alt that logs in after
 -- the old addon was switched off still gets them. 90 days.
 local SEED_KEYS = { "price", "service", "dest", "destWords", "caster", "paused" }

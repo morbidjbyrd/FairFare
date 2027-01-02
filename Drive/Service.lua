@@ -1523,7 +1523,7 @@ end
 
 -- True while WUBER HOUR is active and no advert has been sent yet during today's WUBER HOUR.
 function DR.WuberHourAdvertDue()
-	do return false end -- (FairFare) no adverts
+	do return false end -- (Journey) no adverts
 	if not DR.WuberHourActive() then return false end
 	local day = type(W.RealmDay) == "function" and W.RealmDay() or nil
 	if day == nil then return false end
@@ -2320,7 +2320,7 @@ end)
 -- An advert is due: open and not paused (nor paused by itself), the leader's window, adEvery set, the network's
 -- 15-minute gap over, and a channel not posted to for adEvery minutes. Never in raid mode.
 function DR.AdvertDue()
-	local every = 0 -- (FairFare) no adverts, so none is ever due
+	local every = 0 -- (Journey) no adverts, so none is ever due
 	if every <= 0 or not DR.Selling() or DR.IsPaused() or not DR.IsLeader() or DR.Role() ~= "driver" then return false end
 	if DR.AutoPauseReason() then return false end -- (3.0.0: whatever the reason) nobody new is taken now
 	local now = GetTime()

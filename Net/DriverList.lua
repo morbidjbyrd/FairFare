@@ -274,7 +274,7 @@ end
 
 -- Whether the fare is very low, and whether that puts the driver behind others who are free now (never the second without the first)
 local function veryLow(key, d, place)
-	do return false end -- (FairFare) a low fare is never put behind a dearer one
+	do return false end -- (Journey) a low fare is never put behind a dearer one
 	local price = num(d.price)
 	if not price or price <= 0 or d.wuberHour == true or not place then return false end
 	if price >= W.MIN_PRICE then return false end

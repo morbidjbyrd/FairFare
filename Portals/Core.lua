@@ -1,6 +1,6 @@
 -- Module: Portals.Core
 -- Purpose: (FairFare 2.1.0) Mage portals, everything but the screen: a Mage offers the city portals they know for a fee, a rider asks one of
---   them for a portal, the Mage says yes and invites the rider, and both sides follow it until the rider has arrived. New in FairFare;
+--   them for a portal, the Mage says yes and invites the rider, and both sides follow it until the rider has arrived. New in Journey;
 --   Wuber has nothing like it. Wuber and FairFare 2.0.0 and older do not know the message kind MP and drop it unread (W.Decode).
 -- API: W.Portals, P.CITIES, P.K, P.CityName, P.Cities, P.IsMage, P.Known, P.Runes, P.Fee, P.SetFee, P.Offering, P.SetOffering, P.Pause,
 --   P.MagesFor, P.Ask, P.Looking, P.Live, P.Order, P.Why, P.Place, P.Cancel, P.Dismiss, P.Requests, P.Accept, P.Decline, P.Stop, P.InviteRider, P.Unheard

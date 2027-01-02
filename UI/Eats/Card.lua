@@ -114,7 +114,7 @@ local function rowOffer(card, ended)
 		return way
 	end
 	local words, why = Eats.CONSOLE_WORDS, Eats.PauseReason()
-	way.label, way.foot = "FairFare Eats", why == "instance" and words.inside or why and words.paused or words.on
+	way.label, way.foot = "Journey Eats", why == "instance" and words.inside or why and words.paused or words.on
 	return way
 end
 
@@ -296,9 +296,9 @@ local function courier(parent, size)
 end
 Mod.Courier = courier
 
--- "FairFare Eats", the name players learn: never translated, "Eats" in the gold of a fare, which each theme and look keeps readable
+-- "Journey Eats", the name players learn: never translated, "Eats" in the gold of a fare, which each theme and look keeps readable
 local function nameIt(fs)
-	local function paint() fs:SetText("FairFare " .. T.Code("fare") .. "Eats|r") end
+	local function paint() fs:SetText("Journey " .. T.Code("fare") .. "Eats|r") end
 	paint()
 	T.OnTheme(fs, paint)
 end
@@ -631,7 +631,7 @@ end
 Mod.Page = pageOf
 
 local function buildTab(body)
-	local page = UI.Page(body, { title = "FairFare Eats", foot = true, root = true, onBack = function(self)
+	local page = UI.Page(body, { title = "Journey Eats", foot = true, root = true, onBack = function(self)
 		self.frame.shop.goBack()
 		Eats.RefreshCard()
 		return true

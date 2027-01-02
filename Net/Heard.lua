@@ -19,7 +19,7 @@
 -- NETK.HEARD_TTL seconds after the sender's last line. The rows live in this file's own table: never in W.db, never sent to anyone,
 -- gone at a /reload or logout. "Hide" is the same (this session only).
 -- What it sends: nothing. No addon message of any kind. The one thing that can leave is a whisper from the rider's own real click
--- (UI.Secure's FairFareHeardButton): W.Heard.Whisper(key) gives its words and the name, built from the event's sender, Wuber's own
+-- (UI.Secure's JourneyRidesHeardButton): W.Heard.Whisper(key) gives its words and the name, built from the event's sender, Wuber's own
 -- place table and W.Money only; no character of the seller's text is in it. W.Heard.Whispered(key) books the click.
 -- With the switch off no line is read at all; with it on a line is read only when it holds "sum" or "taxi", at most
 -- NETK.HEARD_READ_RATE lines a second, and a line over NETK.HEARD_LINE_MAX bytes is not read.
@@ -288,7 +288,7 @@ end
 ---------------------------------------------------------------------------
 
 -- The player's own words (they press Enter): a thank you, never an advert. English, as the request whisper above.
-Heard.THANKS = "Thanks for the summon! I found you with the FairFare addon."
+Heard.THANKS = "Thanks for the summon! I found you with the Journey Rides addon."
 
 local function changed() W.Fire("HEARD_THANKS") end
 

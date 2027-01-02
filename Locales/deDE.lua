@@ -1848,7 +1848,7 @@ L["{service}: we summon to {places}. Where would you like to go? Whisper me the 
 L["{summoner}: please summon {name}"] = "{summoner}: bitte {name} beschwören"
 L["Summon coming from {caster} - accept it when it pops"] = "Beschwörung von {caster} kommt - nimm sie an, wenn sie erscheint"
 L["Summoning {name} - click the portal please"] = "Beschwöre {name} - bitte klickt das Portal"
-L["Thanks for riding with me! You can also book me with the FairFare addon."] = "Danke, dass du mit mir gefahren bist! Du kannst mich auch mit dem Wuber-Addon buchen."
+L["Thanks for riding with me! You can also book me with the Journey Rides addon."] = "Danke, dass du mit mir gefahren bist! Du kannst mich auch mit dem Journey Rides-Addon buchen."
 L["Sorry {name}, I've moved to {dest} - no summon to {from} right now."] = "Tut mir leid, {name}, ich bin jetzt in {dest} - gerade keine Beschwörung nach {from}."
 L["You can still pay by mail, {name}: send {due} to {payto} by mail, subject Wuber."] = "Du kannst trotzdem per Post zahlen, {name}: Schicke {due} per Post an {payto}, Betreff Wuber."
 L["You're next, {name}. I'll invite you as soon as there is room."] = "Du bist als Nächstes dran, {name}. Ich lade dich ein, sobald Platz ist."

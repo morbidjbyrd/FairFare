@@ -44,7 +44,7 @@ local Mod = W.Module("FX.Effects", {})
 local FX = {}
 W.FX = FX
 
-local MEDIA = "Interface\\AddOns\\FairFare\\Media\\fx\\"
+local MEDIA = "Interface\\AddOns\\JourneyRides\\Media\\fx\\"
 local FPS = 20
 local STEP = 1 / FPS
 local MAX_LIVE = 12           -- flipbooks animating at once (cards, pins, plates)
@@ -1480,7 +1480,7 @@ end
 -- fast screen as on a slow one. What cannot be seen (the specks of a shut portal) is not turned.
 -- Until the game was restarted the grey pictures are not there (T.HasArt): the old violet portal, in its own colours.
 do
-	local OLD = "Interface\\AddOns\\FairFare\\Media\\"
+	local OLD = "Interface\\AddOns\\JourneyRides\\Media\\"
 	local V3 = OLD .. "v3\\"
 	local RING, DISC, SWIRL = 220, 146, 146 * 1.16 -- the drawing's sizes, in its own units
 	local TURN, abs = pi * 2, math.abs

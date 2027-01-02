@@ -95,7 +95,7 @@ function W.HiddenByMe(key)
 	return key ~= nil and h[key] == true
 end
 
--- (FairFare) A driver who asks less than 1g is shown like any other, down to the 50s every Wuber accepts (Wuber 3.0.1 hides
+-- (Journey) A driver who asks less than 1g is shown like any other, down to the 50s every Wuber accepts (Wuber 3.0.1 hides
 -- them): whether this row asks less than that. Never in WUBER HOUR, which has a lower fare of
 -- its own. A row known from others' tables carries no mark of that hour: then the hour's price in that hour says enough.
 function Mod.tooLow(d)
@@ -1303,7 +1303,7 @@ end
 function W.VigStanding(d, shown)
 	local DL = W.DriverList
 	if not shown and DL and W.GuildRideWith(d) and DL.FreeOnly(type(d.raw) == "table" and d.raw or d) then return 0 end
-	return 4 -- (FairFare) the hour changes no place: its fare is what counts
+	return 4 -- (Journey) the hour changes no place: its fare is what counts
 end
 
 -- Whether a goes before b (both open) before their price is compared: true, false, or nil (no difference: compare on). Their

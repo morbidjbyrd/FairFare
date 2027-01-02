@@ -15,7 +15,7 @@
 -- Who gets one: ONLY a name on the shipped list (W.PioneerKind, Core.Base). No network field, saved
 -- value or other player's claim can ever give an emblem. With the shipped lists empty nothing is
 -- made: no frame, no model, no ticker, nothing sent. The founders (W.IsCreator) keep their crown and
--- never get an emblem. A Pioneer can hide their own: FairFareDB.myEmblem = false hides it over their own
+-- never get an emblem. A Pioneer can hide their own: JourneyRidesDB.myEmblem = false hides it over their own
 -- head and adds a hide-only flag ("0") to the messages they already send (driver beacon field 20,
 -- the Q ping's field 2). The flag can only ever hide an emblem the list already gives.
 --
@@ -32,7 +32,7 @@
 -- swirl's whole turn (the disc stays still); the holder steps them with SetTexCoord at the look's spin (radians a second), held still
 -- when effects are off (FX.Mode, as the crown). Only if the atlas won't load is Wuber's flat ring.tga
 -- turned instead. The look (LOOKS 1-3: size, height, speed; default 2, the Orb, the author's pick) is
--- picked with "/fairfare emblem 1|2|3"; "/fairfare emblem preview" shows the emblem over your own head
+-- picked with "/ride emblem 1|2|3"; "/ride emblem preview" shows the emblem over your own head
 -- (and your target's nameplate) for two minutes, on this screen only.
 --
 --   W.Emblem.Kind(key), .Added(unit), .Removed(unit), .Sweep(), .ReleaseAll(), .Count(), .Look(),
@@ -50,7 +50,7 @@ local EffectsMod = W.Mod("FX.Effects")
 local E = {}
 W.Emblem = E
 
-local MEDIA = "Interface\\AddOns\\FairFare\\Media\\"
+local MEDIA = "Interface\\AddOns\\JourneyRides\\Media\\"
 local MAX_FRAMES = 6
 local GAP = 2               -- px between the plate's top and the emblem
 local PREVIEW_SECS = 120
@@ -70,7 +70,7 @@ function E.Colour(kind)
 end
 
 -- The three looks (size and lift in px, spin in radians a second). the author picked 2, the Orb:
--- it is the default; the others stay for "/fairfare emblem 1|3".
+-- it is the default; the others stay for "/ride emblem 1|3".
 E.LOOKS = W.LWords(function() return {
 	{ name = W.L["Ring"], desc = W.L["a small portal just above the name, quicker"], size = 44, lift = 4, spin = 0.9, alpha = 1, glow = 1.5 },
 	{ name = W.L["Orb"], desc = W.L["Wuber's portal, bigger and higher up"], size = 64, lift = 18, spin = 0.6, alpha = 1, glow = 1.7 },
@@ -561,7 +561,7 @@ local function syncSettings()
 	if type(UI) == "table" and type(UI.UpdateSettings) == "function" then W.Safe("emblem settings", UI.UpdateSettings) end
 end
 
--- "/fairfare emblem [1|2|3|preview [driver]|stop|on|off|mine on|off]"
+-- "/ride emblem [1|2|3|preview [driver]|stop|on|off|mine on|off]"
 function E.Command(text)
 	local a, b = (W.Str(text) or ""):lower():match("^(%S*)%s*(%S*)")
 	local n = tonumber(a)
@@ -599,7 +599,7 @@ function E.Command(text)
 	else
 		local s = E.Status()
 		say(s.on and W.Lf("Pioneer emblems: on, look %s. Art: %s.", lookLine(s.look), s.model) or W.Lf("Pioneer emblems: off, look %s. Art: %s.", lookLine(s.look), s.model))
-		say(W.L["/fairfare emblem 1|2|3 picks the look; /wuber emblem preview [driver] shows it over your head; on|off; mine on|off."])
+		say(W.L["/ride emblem 1|2|3 picks the look; /wuber emblem preview [driver] shows it over your head; on|off; mine on|off."])
 	end
 end
 

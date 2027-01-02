@@ -13,7 +13,7 @@
 --   trade window open with somebody who is not the order's Mage: Eats.TradeWarning says whom to pay, and a toast once. The
 --   stars after a delivery: the rating t goes only after this client saw the delivery (Eats.Rate). Open trade on proven
 --   builds only (design U6, Eats.TradeOpenable: Eats.PROVEN_BUILDS or W.IsProven("trade-open"), never when blocked).
---   A small tally in FairFareDB.eats (counts plus pairs, which saves for 7 days which buyers have rated; no positions, no ids).
+--   A small tally in JourneyRidesDB.eats (counts plus pairs, which saves for 7 days which buyers have rated; no positions, no ids).
 --   Eats never calls W.AddTrip: an order is not a ride.
 -- API: Eats.PROVEN_BUILDS, Eats.TradeOpenable, Eats.ByHandText, Eats.TradeTicks, Eats.TradeWarning, Eats.ActiveOrder,
 --   Eats.GotIt, Eats.Refused, Eats.ClearRefused, Eats.Seen, Eats.Rate, Eats.Rated, Eats.Tally, Eats.TAGS,
@@ -81,7 +81,7 @@ local function dayOf(at)
 	return math.floor(at / 86400)
 end
 
--- FairFareDB.eats: { got (the buyer's orders received), delivered, verified, stars (sum), rated, pairs = { [mage|buyer] = time() } (7 days: which buyers have rated) }
+-- JourneyRidesDB.eats: { got (the buyer's orders received), delivered, verified, stars (sum), rated, pairs = { [mage|buyer] = time() } (7 days: which buyers have rated) }
 local function tally()
 	local db = W.db
 	if type(db) ~= "table" then return nil end

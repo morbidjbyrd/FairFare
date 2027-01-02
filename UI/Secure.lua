@@ -1,9 +1,9 @@
 -- Module: UI.Secure
 -- Purpose: The secure Request/Cancel macro buttons, the advert/go overlays and the share overlay
---   (FairFareShareButton): macros, overlay placement, UI.SyncSecure, combat lock handling. (2.6.0) A third advert overlay,
---   FairFareEatsAdvertButton (which = "eats"), over the Mage's "Advertise deliveries" pill (W.Eats, guarded: made only when
+--   (JourneyRidesShareButton): macros, overlay placement, UI.SyncSecure, combat lock handling. (2.6.0) A third advert overlay,
+--   JourneyRidesEatsAdvertButton (which = "eats"), over the Mage's "Advertise deliveries" pill (W.Eats, guarded: made only when
 --   Wuber Eats is built in, never shown in combat; the line is set only in the click itself from Eats.AdvertPlan).
---   (2.9.2) FairFareEatsTargetButton (which = "eatsTarget") over the Mage's "Target <buyer>" pill: "/target <buyer>" from
+--   (2.9.2) JourneyRidesEatsTargetButton (which = "eatsTarget") over the Mage's "Target <buyer>" pill: "/target <buyer>" from
 --   Eats.TargetMacro, set only in the click, out of combat.
 --   (3.0.0) Slots: a page says which button it drew for an act that asks, spends, casts or posts, and what that button shows
 --   (UI.Slot). Every way in then goes by what was shown (UI.StillTrue): the whisper made before the click, the request sent after
@@ -16,7 +16,7 @@
 --   ownScript, mouseOn, standsOver, hookPillEnter, animHolds, mouseFoci, frameLabel, clickBlocker
 --   (an overlay whose pill moved looks again every 0.1 s for half a second, so it follows a rising sheet)
 -- Uses: UI.Kit
--- Later: UI.Share (Target, Macro, Shared: the share pill under FairFareShareButton), UI.Rider.HeardRows (UI.HeardBlock.Target, Key: the Whisper pill under FairFareHeardButton), Net.Heard (W.Heard.Whisper, Whispered)
+-- Later: UI.Share (Target, Macro, Shared: the share pill under JourneyRidesShareButton), UI.Rider.HeardRows (UI.HeardBlock.Target, Key: the Whisper pill under JourneyRidesHeardButton), Net.Heard (W.Heard.Whisper, Whispered)
 -- Events: listens On UI_SCALE_CHANGED, On DISPLAY_SIZE_CHANGED, On PLAYER_MONEY; fires WINDOW_DRAG (UI.RequestMissed: a drag left hanging)
 -- Standalone: no
 -- Test: tests/ui/secure_test.lua
@@ -1374,7 +1374,7 @@ end
 local function ensureScrollKickButton()
 	if secure.scrollKick then return end
 	if not (isDriverOrCrew() or overlayTarget("scrollKick") ~= nil) then return end
-	secure.scrollKick = makeSecure("FairFareScrollKickButton", "kick", function(self, _, down)
+	secure.scrollKick = makeSecure("JourneyRidesScrollKickButton", "kick", function(self, _, down)
 		self.armed, self.why = nil, nil
 		if down or inCombat() then return end
 		self:SetAttribute("macrotext", "")
@@ -1399,7 +1399,7 @@ local function ensureScrollKickButton()
 end
 local function ensureScrollHopButton()
 	if secure.scrollHop or W.SCROLL_HOP_ON ~= true then return end
-	secure.scrollHop = makeSecure("FairFareScrollHopButton", "scroll", function(self, _, down)
+	secure.scrollHop = makeSecure("JourneyRidesScrollHopButton", "scroll", function(self, _, down)
 		self.armed, self.why = nil, nil
 		if down or inCombat() then return end
 		self:SetAttribute("macrotext", "")
@@ -1526,7 +1526,7 @@ local function buildSecure()
 		if W.AfterCombat then W.AfterCombat(buildSecure) end
 		return
 	end
-	secure.request = makeSecure("FairFareRequestButton", "request", function(self, _, down)
+	secure.request = makeSecure("JourneyRidesRequestButton", "request", function(self, _, down)
 		self.armed, self.why = nil, nil
 		if down or inCombat() then return end
 		self:SetAttribute("macrotext", "")
@@ -1573,7 +1573,7 @@ local function buildSecure()
 			refuse(self.why, true, self.pill and Slots.recs[self.pill])
 		end
 	end)
-	secure.cancel = makeSecure("FairFareCancelButton", "cancel", function(self, _, down)
+	secure.cancel = makeSecure("JourneyRidesCancelButton", "cancel", function(self, _, down)
 		self.armed, self.why = nil, nil
 		if down or inCombat() then return end
 		self:SetAttribute("macrotext", "")
@@ -1636,14 +1636,14 @@ local function buildSecure()
 			UI.Refresh(true)
 		end)
 	end
-	secure.go = advertButton("FairFareGoButton", "go")
-	secure.advert = advertButton("FairFareAdvertButton", "advert")
+	secure.go = advertButton("JourneyRidesGoButton", "go")
+	secure.advert = advertButton("JourneyRidesAdvertButton", "advert")
 	-- (2.6.0) the Mage's Eats advert: only when Wuber Eats is built in (its code switch, Eats/Switch.lua)
-	if type(W.Eats) == "table" then secure.eats = advertButton("FairFareEatsAdvertButton", "eats") end
+	if type(W.Eats) == "table" then secure.eats = advertButton("JourneyRidesEatsAdvertButton", "eats") end
 	-- (2.9.2) the Mage's "Target <buyer>": "/target <buyer>" (W.Eats.TargetMacro), set only in the click itself, emptied after;
 	-- never in combat. Targeting needs a secure button: Wuber never calls TargetUnit.
 	if type(W.Eats) == "table" then
-		secure.eatsTarget = makeSecure("FairFareEatsTargetButton", "eatsTarget", function(self, _, down)
+		secure.eatsTarget = makeSecure("JourneyRidesEatsTargetButton", "eatsTarget", function(self, _, down)
 			self.armed, self.why = nil, nil
 			if down or inCombat() then return end
 			self:SetAttribute("macrotext", "")
@@ -1665,7 +1665,7 @@ local function buildSecure()
 	end
 	-- the share pills: "/p <line>", "/ra <line>", or "/g <line>" (guild pills),
 	-- set only in the click itself by UI.Share from the pill under it, emptied after; never in combat
-	secure.share = makeSecure("FairFareShareButton", "share", function(self, _, down)
+	secure.share = makeSecure("JourneyRidesShareButton", "share", function(self, _, down)
 		self.armed, self.why = nil, nil
 		if down or inCombat() then return end
 		self:SetAttribute("macrotext", "")
@@ -1706,7 +1706,7 @@ local function buildSecure()
 	end)
 	-- the Whisper pill of a heard seller (Heard in chat): "/w <name> WTB summon to <place>[ for <money>]", set only in the click itself
 	-- from W.Heard.Whisper (the sender, Wuber's own place and W.Money: nothing of the seller's text), emptied after; never in combat
-	secure.heard = makeSecure("FairFareHeardButton", "heard", function(self, _, down)
+	secure.heard = makeSecure("JourneyRidesHeardButton", "heard", function(self, _, down)
 		self.armed, self.why = nil, nil
 		if down or inCombat() then return end
 		self:SetAttribute("macrotext", "")
@@ -1764,7 +1764,7 @@ end
 -- In a fight the big button can't move out of the way and can't ask first: a frame outside of the window that lies over it goes
 -- above it. (A sheet inside the window goes there with the window: D.SyncDock.) Back in its own layer after the fight.
 local function liftCovers()
-	local big = rawget(_G, "FairFareDriveButton")
+	local big = rawget(_G, "JourneyRidesDriveButton")
 	if type(big) ~= "table" or big:IsVisible() ~= true then return end
 	local l, b, r, t = edgesOf(big)
 	if not l then return end
@@ -1924,7 +1924,7 @@ local function mouseFoci()
 	return nil
 end
 
--- a frame's name for /wuber status: its own, else its nearest named parent's and its kind ("FairFareFrame > Button")
+-- a frame's name for /wuber status: its own, else its nearest named parent's and its kind ("JourneyRidesFrame > Button")
 local function frameLabel(f)
 	if type(f) ~= "table" then return "?" end
 	local okn, name = pcall(function() return f:GetName() end)
@@ -2012,7 +2012,7 @@ function UI.RequestButtonState()
 		local wr = KitMod.StrataRank(S(call(win.GetFrameStrata, win)))
 		local wl = N(call(win.GetFrameLevel, win)) or 0
 		if wr > br or (wr == br and wl >= bl) then
-			return "covered", (win.GetName and win:GetName()) or "FairFareFrame"
+			return "covered", (win.GetName and win:GetName()) or "JourneyRidesFrame"
 		end
 	end
 	-- (2.9.1) the pointer is on the button and the game says another frame is on top there: name it

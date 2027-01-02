@@ -31,10 +31,10 @@
 --
 --   status line        Open / Paused / Closed / In combat, "50s to Undercity" (tap: the price
 --                      and place sheet), today's rides and gold
---   the big button     FairFareDriveButton (Drive_Button.lua) docks over the slot here; its title
+--   the big button     JourneyRidesDriveButton (Drive_Button.lua) docks over the slot here; its title
 --                      always says what its next click does. A Skip pill sits beside it.
---   control row        Open / Close (the secure FairFareGoButton lies over it when going online
---                      also posts the advert), Pause / Resume, Advertise (FairFareAdvertButton)
+--   control row        Open / Close (the secure JourneyRidesGoButton lies over it when going online
+--                      also posts the advert), Pause / Resume, Advertise (JourneyRidesAdvertButton)
 --   Ready to drive     only while something needs fixing, each with one fix pill
 --   the queue          rows of riders (click, ctrl, right, shift-right, hold or "..." menu)
 --   the crew strip     one chip per crew member in the group
@@ -456,7 +456,7 @@ end
 -- The switch from selling to raid summons with riders still listed asks first: "2 riders are still with you. Stop anyway?" Yes
 -- switches, Cancel leaves the sale open. Grey lead rows and finished rides are not riders. (3.0.3) Stop itself asks nothing: the driver is
 -- closed at that click (DR.StopWaiting: who only waits is told and goes, the others get their ride).
-local CLOSE_ASK = "FAIRFARE_CLOSE_RIDERS"
+local CLOSE_ASK = "JOURNEYRIDES_CLOSE_RIDERS"
 function D.RidersListed()
 	if type(DR.UnfinishedCount) == "function" then return DR.UnfinishedCount() end
 	local n = 0
@@ -684,7 +684,7 @@ end
 
 ---------------------------------------------------------------------------
 -- Adverts (the line, the channel and the 15 min wait are Net.lua's W.AdvertPlan; the secure
--- macro buttons are UI.lua's FairFareGoButton and FairFareAdvertButton)
+-- macro buttons are UI.lua's JourneyRidesGoButton and JourneyRidesAdvertButton)
 ---------------------------------------------------------------------------
 
 local WHY_TEXT = W.LWords(function() return { combat = W.L["Not in combat"], channel = W.L["Join Trade or General first"], text = W.L["Couldn't make the advert"],
@@ -696,7 +696,7 @@ local WHY_TEXT = W.LWords(function() return { combat = W.L["Not in combat"], cha
 -- line with it ("off" else; Open opens all the same), whatever was true when the invisible button was laid over the drawn one.
 local openPosts
 function D.AdvertPlan(which)
-	return nil, "off" -- (FairFare) no adverts, so no click ever posts one
+	return nil, "off" -- (Journey) no adverts, so no click ever posts one
 end
 
 function D.AdvertWhy(why, wait)
@@ -711,7 +711,7 @@ function D.AdvertWhy(why, wait)
 end
 
 local function advertOn()
-	return false -- (FairFare) no adverts
+	return false -- (Journey) no adverts
 end
 
 -- The frame a secure advert button lies over now, or nil: "go" (the Open pill while closed,
@@ -1221,10 +1221,10 @@ local function rowData(out)
 				W.L["Pick which Warlocks in your raid summon, and in what order. Each one with Wuber gets a card to say yes."], W.L["Warlocks"],
 				#List("Summoners") > 0 and "dark" or "violet")
 		else
-			out.advert = nil -- (FairFare) no adverts: Pause has the room
+			out.advert = nil -- (Journey) no adverts: Pause has the room
 		end
 	end
-	out.posts = out.go ~= nil and false -- (FairFare) no adverts
+	out.posts = out.go ~= nil and false -- (Journey) no adverts
 	out.flash = out.advert ~= nil and open and dr("WuberHourAdvertDue") == true
 	-- Skip, or Gift ride once the ride it is about is under way (D.PillKind)
 	local kind = D.PillKind()

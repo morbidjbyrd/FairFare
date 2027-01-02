@@ -10,8 +10,8 @@
 -- From: Drive_Commands.lua 1-638 (Wuber 2.2.1)
 --
 -- Wuber Drive: typed commands (agent B). Ritual Rides' /rr commands, as
--- "/fairfare drive <command>". Not advertised anywhere except one line at the bottom of
--- Settings > Driving: everything here is also a tap in the app. "/fairfare drive" alone opens
+-- "/ride drive <command>". Not advertised anywhere except one line at the bottom of
+-- Settings > Driving: everything here is also a tap in the app. "/ride drive" alone opens
 -- the Drive tab.
 
 local ADDON, W = ...
@@ -183,7 +183,7 @@ end
 function C.price(arg)
 	local copper = W.ParseMoney(arg)
 	if not copper then
-		say(W.Lf("Your price is %s. Change it like this: %s", W.Money(price()), Y .. "/fairfare drive price 1g" .. R))
+		say(W.Lf("Your price is %s. Change it like this: %s", W.Money(price()), Y .. "/ride drive price 1g" .. R))
 		return
 	end
 	if copper < W.MIN_PRICE then
@@ -258,8 +258,8 @@ end
 function C.bind(arg)
 	if arg == "" then
 		local key = W.db and W.db.drive and W.db.drive.button and W.db.drive.button.key
-		say(key and W.Lf("The big button is on %s. %s removes it.", key, Y .. "/fairfare drive bind none" .. R)
-			or W.Lf("No key is set. Example: %s", Y .. "/fairfare drive bind F5" .. R))
+		say(key and W.Lf("The big button is on %s. %s removes it.", key, Y .. "/ride drive bind none" .. R)
+			or W.Lf("No key is set. Example: %s", Y .. "/ride drive bind F5" .. R))
 		return
 	end
 	if arg:lower() == "none" then
@@ -277,7 +277,7 @@ end
 
 function C.add(arg)
 	if arg == "" then
-		say(W.Lf("%s puts a player on the list and invites them.", Y .. "/fairfare drive add <name>" .. R))
+		say(W.Lf("%s puts a player on the list and invites them.", Y .. "/ride drive add <name>" .. R))
 		return
 	end
 	if not call("IsOpen") then
@@ -317,7 +317,7 @@ end
 
 function C.block(arg)
 	if arg == "" then
-		say(Y .. "/fairfare drive block <name> - <reason>" .. R)
+		say(Y .. "/ride drive block <name> - <reason>" .. R)
 		return
 	end
 	-- "Dan Miller - never paid": the reason after a dash
@@ -330,7 +330,7 @@ end
 
 function C.unblock(arg)
 	if arg == "" then
-		say(Y .. "/fairfare drive unblock <name>" .. R)
+		say(Y .. "/ride drive unblock <name>" .. R)
 		return
 	end
 	if W.Key(arg) == nil then return end
@@ -402,7 +402,7 @@ function C.msg(arg)
 	local kind, text = arg:match("^(%S+)%s*(.*)$")
 	kind = kind and kind:lower()
 	if not kind or not (DR.TEMPLATES and DR.TEMPLATES[kind]) then
-		say(W.Lf("%s - the kinds: %s", Y .. "/fairfare drive msg <kind> <text>" .. R, table.concat(DR.TEMPLATE_ORDER or {}, ", ")))
+		say(W.Lf("%s - the kinds: %s", Y .. "/ride drive msg <kind> <text>" .. R, table.concat(DR.TEMPLATE_ORDER or {}, ", ")))
 		return
 	end
 	text = trim(text)
@@ -475,7 +475,7 @@ function C.bell(arg)
 	local low = arg:lower()
 	if low == "" then
 		local b = W.db and W.db.drive and W.db.drive.bell
-		if b and b.name ~= "" then say(W.Lf("Your alert character is %s.", b.name)) else say(W.Lf("No alert character. %s", Y .. "/fairfare drive bell <name>" .. R)) end
+		if b and b.name ~= "" then say(W.Lf("Your alert character is %s.", b.name)) else say(W.Lf("No alert character. %s", Y .. "/ride drive bell <name>" .. R)) end
 	elseif low == "off" or low == "none" then
 		call("BellSet", "")
 		say(W.L["No alert character."])
@@ -624,7 +624,7 @@ function C.show()
 end
 function C.hide()
 	if DR.Button and DR.Button.SetShown then DR.Button.SetShown(false) end
-	say(W.Lf("The big button is hidden. %s brings it back.", Y .. "/fairfare drive show" .. R))
+	say(W.Lf("The big button is hidden. %s brings it back.", Y .. "/ride drive show" .. R))
 end
 function C.lock()
 	if DR.Button and DR.Button.SetLocked then DR.Button.SetLocked(true) end
@@ -693,7 +693,7 @@ local function run(line)
 			end
 			if toggle.shared and DR.SendConfig then call("SendConfig") end
 		elseif v ~= "" then
-			say(W.Lf("%s, or %s", Y .. "/fairfare drive " .. cmd .. " on" .. R, Y .. "off" .. R))
+			say(W.Lf("%s, or %s", Y .. "/ride drive " .. cmd .. " on" .. R, Y .. "off" .. R))
 			return
 		end
 		local cur
@@ -713,10 +713,10 @@ local function run(line)
 		call("Changed")
 		return
 	end
-	say(W.Lf("Unknown: %s. %s lists the commands.", cmd, Y .. "/fairfare drive help" .. R))
+	say(W.Lf("Unknown: %s. %s lists the commands.", cmd, Y .. "/ride drive help" .. R))
 end
 
--- Runs one typed driving command ("price 1g", "pause"...), as after "/fairfare drive".
+-- Runs one typed driving command ("price 1g", "pause"...), as after "/ride drive".
 function DR.Command(line)
-	W.Safe("/fairfare drive", run, line)
+	W.Safe("/ride drive", run, line)
 end

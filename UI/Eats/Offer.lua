@@ -5,13 +5,13 @@
 -- API: Mod.Mark, Mod.MarkTip, Mod.RefreshMark
 -- Internals: st, call, num, buildMark, placeMark
 -- Uses: Eats.Core, Eats.Switch, Eats.Mage, Eats.Order
--- Later: UI.Minimap (FairFareMinimapButton): looked up when used
+-- Later: UI.Minimap (JourneyRidesMinimapButton): looked up when used
 -- Events: listens login, Listen EATS, SETTINGS; fires (none)
 -- Standalone: no
 -- Test: tests/eats/eats_offer_test.lua
 -- From: new in Wuber 2.7.7
 --
--- Setting (FairFareDB): eatsMark ("Show when Mages are delivering"; default on), under Wuber Eats in Settings.
+-- Setting (JourneyRidesDB): eatsMark ("Show when Mages are delivering"; default on), under Wuber Eats in Settings.
 local _, W = ...
 local Eats = W.Mod("Eats.Core")
 local Mod = W.Module("UI.Eats.Offer", { "Eats.Core", "Eats.Switch", "Eats.Mage", "Eats.Order" })
@@ -46,7 +46,7 @@ local function buildMark()
 	local mm = rawget(_G, "Minimap")
 	if type(mm) ~= "table" then return nil end
 	-- (3.0.0) a part of Wuber's own button: an addon that gathers the minimap's buttons (EllesmereUI) took the mark for one more
-	local f = CreateFrame("Button", "FairFareEatsMinimapMark", rawget(_G, "FairFareMinimapButton") or mm)
+	local f = CreateFrame("Button", "JourneyRidesEatsMinimapMark", rawget(_G, "JourneyRidesMinimapButton") or mm)
 	f:SetSize(22, 22)
 	f:SetFrameStrata("DIALOG")
 	f:SetFrameLevel(9)
@@ -64,7 +64,7 @@ local function buildMark()
 	f.count = T.Text(f.badge, "caption", "ink", "CENTER", "bold", "OVERLAY")
 	f.count:SetPoint("CENTER", f.badge, "CENTER", 0, 0)
 	f:SetScript("OnClick", function() Eats.Safe("offer-mark", function() Eats.OpenOrder(nil) end) end)
-	f:SetScript("OnEnter", function(self) W.Safe("offer-mark-tip", T.TipShow, self, "FairFare Eats", { { Mod.MarkTip(), "white" } }, "ANCHOR_LEFT") end)
+	f:SetScript("OnEnter", function(self) W.Safe("offer-mark-tip", T.TipShow, self, "Journey Eats", { { Mod.MarkTip(), "white" } }, "ANCHOR_LEFT") end)
 	f:SetScript("OnLeave", function(self) W.Safe("offer-mark-tip", T.TipHide, self) end)
 	f:Hide()
 	return f
@@ -103,7 +103,7 @@ end
 -- beside Wuber's minimap button, outward from the minimap's middle (never over the round minimap), turned a little either
 -- way when another button or the screen's edge is there; false when no place is clear
 local function placeMark(f)
-	local mm, btn = rawget(_G, "Minimap"), rawget(_G, "FairFareMinimapButton")
+	local mm, btn = rawget(_G, "Minimap"), rawget(_G, "JourneyRidesMinimapButton")
 	if type(mm) ~= "table" or type(btn) ~= "table" then return false end
 	if W.Plain(call(btn.IsShown, btn)) ~= true or call(btn.GetParent, btn) ~= mm then return false end
 	local bx, by = call(btn.GetCenter, btn)

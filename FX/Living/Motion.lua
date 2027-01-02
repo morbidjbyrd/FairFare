@@ -36,7 +36,7 @@ end
 local M = {}
 FX.Motion = M
 
-local SKIN_DIR = "Interface\\AddOns\\FairFare\\Media\\skins\\"
+local SKIN_DIR = "Interface\\AddOns\\JourneyRides\\Media\\skins\\"
 local SHEET = SKIN_DIR .. "particles_sheet"
 local TEX = {
 	liquidWave = SKIN_DIR .. "liquid_wave_mask",
@@ -3285,7 +3285,7 @@ end
 
 function PhoneArtProto:onHostHide() end
 
--- win: the app's screen (FairFareFrame); ph: the handset outline (UI.Phone's ph). Returns the handle
+-- win: the app's screen (JourneyRidesFrame); ph: the handset outline (UI.Phone's ph). Returns the handle
 -- (win.wuberPhoneArt), or nil when the window is missing. Its only textures are the 2 px living edge.
 function M.AttachPhoneArt(win, ph)
 	if not win or not ph then return nil end

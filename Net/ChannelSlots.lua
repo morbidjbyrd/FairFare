@@ -87,7 +87,7 @@
 --   2.9.17, many riders at once: the drivers' whispered answers run out within seconds, so one driver says a D on the name for
 --   everybody nothing reached (coldPublic, Mod.publicLook), the others hear it and are silent, and who asks later gets the next
 --   one. A rider listens first and lets the others' question count for hers too (coldHold).
---   Saved per world (FairFareDB.chanCycle.worlds[world], beside Net.Channels' dead names; the Helper reads it after logout):
+--   Saved per world (JourneyRidesDB.chanCycle.worlds[world], beside Net.Channels' dead names; the Helper reads it after logout):
 --   live / liveAt (a driver's note) and heardLive / heardAt (a rider's), server times.
 --   The channel log for the test addon (W.ChannelLogOn, set by it only; nil for players): the last K.LOG_MAX events.
 -- API: W.CHANNEL_SLOTS_ON (the switch, on), W.ChannelSlots (diagnostics), W.ChannelWalkLine (netreport), W.ChannelLog,
@@ -1261,7 +1261,7 @@ function Mod.noteVersion(key, kind, f)
 	end
 	if not S.oldAt then say("old_heard", kind) end
 	S.oldAt = now()
-	if not Mod.on() then return end -- (slots off: nothing saved; FairFareDB gets no chanCycle from this alone)
+	if not Mod.on() then return end -- (slots off: nothing saved; JourneyRidesDB gets no chanCycle from this alone)
 	local ws = worldState() -- (the rider's bridge: her look in later sessions, K.OLD_DAYS)
 	if type(ws) == "table" then ws.oldHeardAt = clock() end
 end
@@ -1635,7 +1635,7 @@ end
 ---------------------------------------------------------------------------
 
 -- B9 v3: the last name on which her OWN message came back, written as live / liveAt (server time) in the world's table
--- (FairFareDB.chanCycle.worlds[world], which the Helper reads after logout): a note only, nothing starts from it.
+-- (JourneyRidesDB.chanCycle.worlds[world], which the Helper reads after logout): a note only, nothing starts from it.
 local function provenLive(l)
 	if W.CHANNEL_CYCLE_ON ~= true or not l or l ~= lower(W.CHANNEL) then return end
 	local C = chan()
@@ -2729,7 +2729,7 @@ function Mod.maySend(kind, ...)
 	-- window, no budget of their own: the shades going on ("1", "2", "4" with their seconds; the "4" reminder comes at most
 	-- every W.BALLER_SHADES_EVERY and never in combat, an instance or while this account cannot send) and coming off
 	-- ("0" undo, "3" hidden). Any other flag stays off the channel.
-	local side = kind == "H" or kind == "W" or kind == "E" or kind == "MP" -- (MP: FairFare's Mage portals, one a minute)
+	local side = kind == "H" or kind == "W" or kind == "E" or kind == "MP" -- (MP: Journey's Mage portals, one a minute)
 	if kind == "U" then
 		local flag = select(2, ...)
 		side = flag == "0" or flag == "1" or flag == "2" or flag == "3" or flag == "4"

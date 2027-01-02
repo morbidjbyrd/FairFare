@@ -1556,7 +1556,7 @@ local function newShare(card)
 	return l
 end
 
--- "Post to party": the secure FairFareShareButton (UI.Share) lies over it and posts the line it was drawn with, on the player's own
+-- "Post to party": the secure JourneyRidesShareButton (UI.Share) lies over it and posts the line it was drawn with, on the player's own
 -- click, once per card. Its size is made for both its words (T.Reserve): the overlay never has to grow in a fight.
 local function newPost(s, sh, c)
 	local post = T.Pill(c.body, W.L["Post to party"], "primary", 156, 46)

@@ -1,5 +1,5 @@
 -- Module: Net.Outreach
--- Purpose: hears other drivers' "[Wuber]" lines in public chat (W.HeardChatLine) and draws the [Book] chat link. (FairFare)
+-- Purpose: hears other drivers' "[Wuber]" lines in public chat (W.HeardChatLine) and draws the [Book] chat link. (Journey)
 --   It posts no advert of its own: everything Wuber had for that is gone. No community invites (CX.tickInvites is a no-op).
 -- API: W.net.advertsHeard, W.ChannelBase, W.HeardChatLine, W.BookChatFilter, W.BookLinkClick, W.NetStatus,
 --   W.NetStatusLines, CX.tickInvites
@@ -42,7 +42,7 @@ local amFounder = W.AmFounder
 local plain, str, num = W.Plain, W.Str, W.Num
 
 do
--- FairFare posts no adverts. It still hears the ones other drivers' Wuber posts (below), so those drivers are found.
+-- Journey posts no adverts. It still hears the ones other drivers' Wuber posts (below), so those drivers are found.
 W.net.advertsHeard = 0  -- tagged lines heard this session
 
 -- The game names its own channels in the client's language: "Allgemein - Dalaran" on a German

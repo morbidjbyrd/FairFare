@@ -229,7 +229,7 @@ function Mod.Data(arg, out)
 			out.bags = { label = WORDS.inBags, line = bagsLine(s) }
 		end
 		out.fee = WORDS.fee
-		out.advert = nil -- (FairFare) no adverts
+		out.advert = nil -- (Journey) no adverts
 	end
 	if arg.more then
 		out.make, out.cap = makeData(), WORDS.feeCap
@@ -626,7 +626,7 @@ function Eats.RefreshConsole()
 	syncSecure()
 end
 
--- (FairFare) no adverts, so no click ever posts one
+-- (Journey) no adverts, so no click ever posts one
 function Eats.AdvertTarget() return nil end
 
 -- a buyer who takes the order back: said for a while, until the next order

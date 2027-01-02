@@ -8,7 +8,7 @@
 -- Internals: maybeCoach, stopCoachForNow
 -- Uses: UI.Kit, UI.Window
 -- Later: UI.Fold (Apply, when the guide starts or stops); UI.Secure (UI.SlotButtons), UI.Driver.Mini (UI.DriveSlot); the guide waits while
---   UI.Tips' card shows (the frame FairFareTipCard, read by its name).
+--   UI.Tips' card shows (the frame JourneyRidesTipCard, read by its name).
 --   The common rules (combat, a cinematic, the first seconds after login, another card up) are UI.MayOpen("coach") (UI.Kit); its own
 --   rules are that the player asked for it, Home in the Ride tab, no ride and no summon.
 -- Events: listens MAYOPEN_CLOSED, EATS, On CONFIRM_SUMMON; fires SETTINGS
@@ -86,7 +86,7 @@ local dock -- the big button's place on the Drive page, as last told (under a co
 function Mod.StandsOn(card, over)
 	if not seenRect(card, mine) then return nil end
 	dock = type(UI.DriveSlot) == "function" and call(UI.DriveSlot) or dock
-	if on(dock) or on(rawget(_G, "FairFareDriveButton")) or on(rawget(_G, "FairFareDriveMini")) then return "button" end
+	if on(dock) or on(rawget(_G, "JourneyRidesDriveButton")) or on(rawget(_G, "JourneyRidesDriveMini")) then return "button" end
 	for _, b in pairs(type(UI.SlotButtons) == "function" and call(UI.SlotButtons) or {}) do if on(b) then return "button" end end
 	for _, name in ipairs(GAME) do if on(rawget(_G, name)) then return "button" end end
 	if not over and on(ui.phone or ui.win) then return "window" end
@@ -152,13 +152,13 @@ local taken
 function Mod.Escape(card, on)
 	local list = rawget(_G, "UISpecialFrames")
 	if type(list) ~= "table" then return end
-	local name, from, to = card.name, "FairFareFrame", nil
+	local name, from, to = card.name, "JourneyRidesFrame", nil
 	if on then
 		if taken then return end
 		to = name
 	else
 		if taken ~= name then return end
-		from, to = name, "FairFareFrame"
+		from, to = name, "JourneyRidesFrame"
 	end
 	for i = 1, #list do
 		if list[i] == from then
@@ -387,7 +387,7 @@ end
 local cards, make = {}, {}
 
 function make.guide()
-	local c = UI.Float("FairFareGuideCard", { near = "window", width = Mod.CARD_W,
+	local c = UI.Float("JourneyRidesGuideCard", { near = "window", width = Mod.CARD_W,
 		closeTip = W.L["Hide these tips. Settings > Help > Replay shows them again."],
 		onClose = function(byPlayer) if byPlayer and ui.coaching then UI.Act(Mod, "skip") end end })
 	Mod.Face(c, { step = true, tallest = function()

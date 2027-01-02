@@ -390,7 +390,7 @@ function PAGES.riding()
 		else
 			rows[2] = switch("eatsMark", W.L["Show when Mages are delivering"], "", "", { hidden = not Mod.OnlyChanged("eatsMark", db().eatsMark == false) })
 		end
-		groups[#groups + 1] = { id = "eats", title = "FairFare Eats", rows = rows } -- (its name, never translated)
+		groups[#groups + 1] = { id = "eats", title = "Journey Eats", rows = rows } -- (its name, never translated)
 	end
 	local extras = {}
 	-- (2.7.0) Stowaways, only when it is built
@@ -565,7 +565,7 @@ end
 local function aboutText()
 	local v = type(W.NewerVersion) == "function" and S(call(W.NewerVersion)) or nil
 	if v then return W.Lf("Wuber %s · Wuber %s is out. Get it on CurseForge.\n/wuber opens this app.", tostring(W.VERSION or ""), v) end
-	return W.Lf("FairFare %s · a modified copy of Wuber %s by Anita Lift\n/fairfare opens this app.", W.FAIRFARE, tostring(W.VERSION or ""))
+	return W.Lf("Journey Rides %s · a modified copy of Wuber %s by Anita Lift\n/ride opens this app.", W.JOURNEYRIDES, tostring(W.VERSION or ""))
 end
 
 -- [acts]

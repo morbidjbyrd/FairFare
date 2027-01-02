@@ -380,7 +380,7 @@ W.RANKS = W.LWords(function() return {
 	{ at = 5000, title = "Knows a Shortcut", label = W.L["Knows a Shortcut"] }, -- the shelf draws it as a row that wraps (Shelf.lua T.ParaFit)
 	{ at = 10000, title = "Card Machine's Broken", label = W.L["Card Machine's Broken"] }, -- the shelf draws it as a row that wraps (Shelf.lua T.ParaFit)
 	{ at = 20000, title = "High Mileage", label = W.L["High Mileage"] }, -- the shelf draws it as a row that wraps (Shelf.lua T.ParaFit)
-	{ at = 30000, title = "Epic FairFare Driver", label = W.L["Epic Wuber Driver"] }, -- the shelf draws it as a row that wraps (Shelf.lua T.ParaFit)
+	{ at = 30000, title = "Epic Journey Driver", label = W.L["Epic Wuber Driver"] }, -- the shelf draws it as a row that wraps (Shelf.lua T.ParaFit)
 	{ at = 40000, title = "The Dispatcher", label = W.L["The Dispatcher"] }, -- the shelf draws it as a row that wraps (Shelf.lua T.ParaFit)
 	{ at = 50000, title = "Lord of the Rift", label = W.L["Lord of the Rift"] }, -- the shelf draws it as a row that wraps (Shelf.lua T.ParaFit)
 	{ at = 75000, title = "Cosmic Cabbie", label = W.L["Cosmic Cabbie"] }, -- the shelf draws it as a row that wraps (Shelf.lua T.ParaFit)

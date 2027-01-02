@@ -291,7 +291,7 @@ local copyFrame
 
 local function buildCopyName()
 	local boxW, boxH = 230, 38
-	local f = CreateFrame("Frame", "FairFareCopyName", UIParent)
+	local f = CreateFrame("Frame", "JourneyRidesCopyName", UIParent)
 	f:SetSize(boxW, boxH)
 	f:SetFrameStrata("DIALOG")
 	f:SetClampedToScreen(true)

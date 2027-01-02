@@ -171,7 +171,7 @@ local function skinMaterialPath(sid, info)
 		end
 	end
 	if type(info) == "table" and type(info.materialTex) == "string" then
-		return "Interface\\AddOns\\FairFare\\Media\\skins\\" .. info.materialTex, info.materialAlpha or 0.5, info.materialAnim or "swirl"
+		return "Interface\\AddOns\\JourneyRides\\Media\\skins\\" .. info.materialTex, info.materialAlpha or 0.5, info.materialAnim or "swirl"
 	end
 	return nil, 0.5, "swirl"
 end
@@ -943,7 +943,7 @@ local STAGE_ROUND = 12
 local function buildTestFrame()
 	if testFrame then return testFrame end
 	local W0, H0 = 360, 304
-	local f = CreateFrame("Frame", "FairFareThemeTestFrame", UIParent)
+	local f = CreateFrame("Frame", "JourneyRidesThemeTestFrame", UIParent)
 	f:SetWidth(W0)
 	f:SetHeight(H0)
 	f:SetPoint("CENTER", UIParent, "CENTER", 0, 40)
@@ -1023,7 +1023,7 @@ local function buildTestFrame()
 	swirl:SetPoint("LEFT", slideCard, "LEFT", 10, 0)
 	local cAcc = T.C and T.C.accent or { 0.66, 0.45, 0.96 }
 	if swirl.SetTexture then
-		pcall(swirl.SetTexture, swirl, "Interface\\AddOns\\FairFare\\Media\\skins\\glow_halo")
+		pcall(swirl.SetTexture, swirl, "Interface\\AddOns\\JourneyRides\\Media\\skins\\glow_halo")
 		if swirl.SetBlendMode then pcall(swirl.SetBlendMode, swirl, "ADD") end
 		if swirl.SetVertexColor then pcall(swirl.SetVertexColor, swirl, cAcc[1], cAcc[2], cAcc[3], 0.85) end
 	end
@@ -1033,7 +1033,7 @@ local function buildTestFrame()
 	local logo = type(T.Tex) == "function" and T.Tex(slideCard, "crest", "ARTWORK", 2) or slideCard:CreateTexture(nil, "ARTWORK", nil, 2)
 	if logo then
 		if type(T.Tex) ~= "function" and logo.SetTexture then
-			pcall(logo.SetTexture, logo, (T.MEDIA or "Interface\\AddOns\\FairFare\\Media\\") .. "crest")
+			pcall(logo.SetTexture, logo, (T.MEDIA or "Interface\\AddOns\\JourneyRides\\Media\\") .. "crest")
 		end
 		logo:SetWidth(28)
 		logo:SetHeight(28)
@@ -1135,9 +1135,9 @@ local function buildTestFrame()
 	if type(UISpecialFrames) == "table" and not W.GamepadUI() then
 		local found = false
 		for i = 1, #UISpecialFrames do
-			if UISpecialFrames[i] == "FairFareThemeTestFrame" then found = true break end
+			if UISpecialFrames[i] == "JourneyRidesThemeTestFrame" then found = true break end
 		end
-		if not found then UISpecialFrames[#UISpecialFrames + 1] = "FairFareThemeTestFrame" end
+		if not found then UISpecialFrames[#UISpecialFrames + 1] = "JourneyRidesThemeTestFrame" end
 	end
 
 	-- the stage, cards, bar and particle dots take the active skin's colours: now, and on every theme change

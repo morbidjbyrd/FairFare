@@ -109,7 +109,7 @@ end
 -- What a rider's booking compares before the price (W.VigStanding and the quiet fares of Net.DriverList), as another driver can know it:
 -- the smaller goes first. The rider's own price limit is not known here: the one everybody starts with.
 local function standing(price, hour)
-	return 4 -- (FairFare) by the fare alone
+	return 4 -- (Journey) by the fare alone
 end
 
 -- The free drivers of this place whom I heard myself and who can answer a call, best first for this rider; me: my own row, or nil.

@@ -27,9 +27,9 @@
 --
 -- The language gate: a client shows its own language when that language is switched on for players in Locale.ON
 -- (2.5.0: all nine), from the moment the files load. A player who wants English anyway saves that
--- (FairFareDB.showEnglish: the Settings row "Show Wuber in English", or /wuber language off); it is read at
+-- (JourneyRidesDB.showEnglish: the Settings row "Show Wuber in English", or /wuber language off); it is read at
 -- ADDON_LOADED and takes effect after a /reload. A language taken off Locale.ON shows English again; for testing
--- such a language, one saved switch (FairFareDB.languageTest, set by /wuber language on) shows it after a /reload.
+-- such a language, one saved switch (JourneyRidesDB.languageTest, set by /wuber language on) shows it after a /reload.
 
 local _, W = ...
 local Mod = W.Module("Core.Locale", {})
@@ -38,26 +38,23 @@ local type, rawget, pairs, pcall, select, tostring, tonumber = type, rawget, pai
 local format = string.format
 
 -- The translations: a key is the English text, and a missing key renders as itself.
--- (FairFare) Wuber's name in a shown text is drawn as FairFare's. The keys keep Wuber's words, so its translations still fit and
+-- (Journey) Wuber's name in a shown text is drawn as Journey's. The keys keep Wuber's words, so its translations still fit and
 -- its later fixes still merge. Only what is drawn goes through here: message prefixes, channel names and the "[Wuber]" tag
 -- are the network's own and stay. KEEP: texts that really mean Wuber.
 local KEEP = {}
 for _, key in ipairs({
-	"FairFare is a modified copy of Wuber by Anita Lift, shared under the GNU GPL v3. Please send bug reports about FairFare to FairFare, not to Wuber.",
-	"FairFare %s \194\183 a modified copy of Wuber %s by Anita Lift\n/fairfare opens this app.",
-	"You see every open driver on your realm who uses FairFare or Wuber. The cheapest is listed first.",
+	"Journey Rides is a modified copy of Wuber by Anita Lift, shared under the GNU GPL v3. Please send bug reports about Journey Rides to Journey Rides, not to Wuber.",
+	"Journey Rides %s \194\183 a modified copy of Wuber %s by Anita Lift\n/ride opens this app.",
+	"You see every open driver on your realm who uses Journey or Wuber. The cheapest is listed first.",
 	"List me in Wuber's starter list", "Wuber has ended, so no new list is planned.",
 	"The original Wuber came with a short list of drivers for new riders to ask. Off: your driver messages ask to be left out of it, and of riders' \"Seen in the last 48 hours\" counts.",
 	"You can still pay by mail, {name}: send {due} to {payto} by mail, subject Wuber.", -- (every Wuber knows the mail by that word)
 	"no Wuber", "%s's Wuber is older than 2.7.5", "%s runs Wuber %s, this window %s - update the older one.",
-	"FairFare and Wuber do the same job, so only one can run at a time. FairFare is standing by.\n\nUse FairFare instead? This turns Wuber off.",
-	"FairFare and Wuber do the same job, so only one can run at a time. FairFare is standing by.\n\nUse FairFare instead? This copies your Wuber settings and history and turns Wuber off.",
-	"Keep Wuber",
 }) do KEEP[key] = true end
 local function brand(text)
 	if type(text) ~= "string" or not text:find("[Ww][Uu][Bb][Ee][Rr]") then return text end
 	text = text:gsub("Wuber Helper", "\001"):gsub("WuberNet", "\002"):gsub("wuber%.io", "\003")
-	text = text:gsub("WUBER HOUR", "HAPPY HOUR"):gsub("%f[/%w]/wuber", "/fairfare"):gsub("Wuber", "FairFare"):gsub("WUBER", "FAIRFARE")
+	text = text:gsub("WUBER HOUR", "HAPPY HOUR"):gsub("%f[/%w]/wuber", "/ride"):gsub("Wuber", "Journey"):gsub("WUBER", "JOURNEYRIDES")
 	return (text:gsub("\001", "Wuber Helper"):gsub("\002", "WuberNet"):gsub("\003", "wuber.io"))
 end
 W.Brand = brand
@@ -175,7 +172,7 @@ function Locale.Offered()
 	return Locale.ON[client] == true or W.languageOnForTests == true
 end
 
--- The language Wuber shows on this client (db: FairFareDB, nil while the files load): its own when that is switched
+-- The language Wuber shows on this client (db: JourneyRidesDB, nil while the files load): its own when that is switched
 -- on for players, unless the player saved "Show Wuber in English"; for a language that is not switched on, its
 -- own only while the saved test switch is on; English otherwise.
 function Locale.Wanted(db)

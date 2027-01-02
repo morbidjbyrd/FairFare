@@ -8,7 +8,7 @@
 --   Eats.TargetMacro, Eats.TargetClicked; the block "eatslive" of the pages "ride" and "finding"
 -- Internals: WORDS, READY, WAIT, mages, mageOrder, plainCall, keyOf, targetIsBuyer, inRange, near, sayMage, sayBuyer, DEAL, dealPicture, paintDeal, LATER, placed
 -- Uses: Eats.Core, Eats.Switch, Eats.Net, Eats.Order, Eats.Handover, UI.Eats.Console
--- Later: UI.Eats.Shop (the act of "Order again", the note of its page), UI.Eats.Card (the page), UI.Secure (FairFareEatsTargetButton)
+-- Later: UI.Eats.Shop (the act of "Order again", the note of its page), UI.Eats.Card (the page), UI.Secure (JourneyRidesEatsTargetButton)
 -- Events: listens PLAYER_TARGET_CHANGED, Listen EATS; fires (none)
 -- Standalone: no
 -- Test: tests/v3_slots_eats/trade_test.lua
@@ -377,7 +377,7 @@ end
 -- the live line on the pages of a ride: a small row, last in the part that scrolls
 local function liveLine(parent)
 	local row = T.ItemRow(parent, { left = "avatar", right = { "chevron" } })
-	row.item = { who = "FairFare Eats", kind = "raised" }
+	row.item = { who = "Journey Eats", kind = "raised" }
 	row.face = row.lead:CreateTexture(nil, "OVERLAY")
 	row.face:SetTexture(T.MEDIA .. "eats_head")
 	row.face:SetAllPoints(row.lead)

@@ -177,7 +177,7 @@ end
 function UI.FlexText(rv)
 	if not rv or not S(rv.dest) then return nil end
 	local who = rv.summoner or rv.short
-	local line = "Summoned to " .. rv.dest .. " by " .. who .. " with FairFare"
+	local line = "Summoned to " .. rv.dest .. " by " .. who .. " with Journey Rides"
 	local saved = N(rv.saved)
 	if saved and saved >= 60 then
 		local how = rv.raw and S(rv.raw.savedHow)

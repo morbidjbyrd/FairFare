@@ -98,7 +98,7 @@ end
 
 -- (r49 D) Every shown Wuber frame a pin must not lie over: the window (whichever of win, phone, top shows) and the
 -- small named frames the player sees beside it (the drive button and its mini card, the crew offer, the bell).
-local WUBER_FRAMES = { "FairFareDriveButton", "FairFareDriveMini", "FairFareDriveFrame", "FairFareCrewOffer", "FairFareBell" }
+local WUBER_FRAMES = { "JourneyRidesDriveButton", "JourneyRidesDriveMini", "JourneyRidesDriveFrame", "JourneyRidesCrewOffer", "JourneyRidesBell" }
 
 local function shownRect(f)
 	if type(f) ~= "table" or type(f.IsVisible) ~= "function" then return nil end
@@ -249,7 +249,7 @@ end
 
 local function getHolder()
 	if not holder then
-		holder = CreateFrame("Frame", "FairFareFlightPins", UIParent)
+		holder = CreateFrame("Frame", "JourneyRidesFlightPins", UIParent)
 		holder:EnableMouse(false)
 		holder:Hide()
 	end

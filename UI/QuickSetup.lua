@@ -284,7 +284,7 @@ end
 
 local function buildFrame()
 	if qsFrame then return qsFrame end
-	local f = CreateFrame("Frame", "FairFareQuickSetupFrame", UIParent)
+	local f = CreateFrame("Frame", "JourneyRidesQuickSetupFrame", UIParent)
 	f:SetSize(FRAME_W, 500)
 	f:SetPoint("BOTTOM", UIParent, "CENTER", 0, LOW)
 	f:SetFrameStrata("DIALOG")
@@ -344,8 +344,8 @@ local function buildFrame()
 	T.OnTheme(f, function() if f:IsShown() then draw() end end)
 
 	local known = false
-	for _, name in ipairs(UISpecialFrames or {}) do known = known or name == "FairFareQuickSetupFrame" end
-	if type(UISpecialFrames) == "table" and not known and not W.GamepadUI() then UISpecialFrames[#UISpecialFrames + 1] = "FairFareQuickSetupFrame" end
+	for _, name in ipairs(UISpecialFrames or {}) do known = known or name == "JourneyRidesQuickSetupFrame" end
+	if type(UISpecialFrames) == "table" and not known and not W.GamepadUI() then UISpecialFrames[#UISpecialFrames + 1] = "JourneyRidesQuickSetupFrame" end
 	qsFrame = f
 	return f
 end
@@ -386,6 +386,6 @@ W.On("PLAYER_REGEN_DISABLED", function()
 	if qsFrame and qsFrame:IsShown() then qsFrame:Hide() end
 end)
 
--- Skins are opt-in: nothing opens this card by itself. It opens from "/fairfare theme setup" (QS.Open).
+-- Skins are opt-in: nothing opens this card by itself. It opens from "/ride theme setup" (QS.Open).
 
 Mod.MOTION_PRESETS = MOTION_PRESETS

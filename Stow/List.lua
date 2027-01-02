@@ -9,7 +9,7 @@
 -- Test: tests/stow/list_test.lua
 -- From: new in Wuber 2.7.0
 --
--- FairFareDB.stow.list[id] = { n = times, first = server time, where = place, best = seconds, clean = true once ever }.
+-- JourneyRidesDB.stow.list[id] = { n = times, first = server time, where = place, best = seconds, clean = true once ever }.
 -- W.Char().stow.got[day .. ":" .. slot] = true. Days older than yesterday are dropped at login. Nothing is written until a
 -- pickup, so a player who never picks one up has no saved key.
 local _, W = ...

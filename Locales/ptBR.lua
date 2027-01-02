@@ -1854,7 +1854,7 @@ L["{service}: we summon to {places}. Where would you like to go? Whisper me the 
 L["{summoner}: please summon {name}"] = "{summoner}: evoque {name}, por favor"
 L["Summon coming from {caster} - accept it when it pops"] = "Evocação a caminho de {caster} - aceite quando aparecer"
 L["Summoning {name} - click the portal please"] = "Evocando {name} - clique no portal, por favor"
-L["Thanks for riding with me! You can also book me with the FairFare addon."] = "Obrigado por viajar comigo! Você também pode me reservar com o addon Wuber."
+L["Thanks for riding with me! You can also book me with the Journey Rides addon."] = "Obrigado por viajar comigo! Você também pode me reservar com o addon Journey Rides."
 L["Sorry {name}, I've moved to {dest} - no summon to {from} right now."] = "Desculpe, {name}, mudei para {dest} - sem evocação para {from} agora."
 L["You can still pay by mail, {name}: send {due} to {payto} by mail, subject Wuber."] = "Você ainda pode pagar por correio, {name}: envie {due} para {payto} por correio, assunto Wuber."
 L["You're next, {name}. I'll invite you as soon as there is room."] = "Você é o próximo, {name}. Convido você assim que houver espaço."

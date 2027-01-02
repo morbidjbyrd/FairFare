@@ -1,7 +1,7 @@
 -- Module: Stow.Core
 -- Purpose: Stowaways (2.7.0, little portal creatures to pick up at places around the world), the fail-safe core: the code
 --   switch (Stow.ENABLED, the first code line), the Stow table (published as W.Stow only when the switch is on), the error
---   budget (Stow.Safe), the saved switches (FairFareDB.stowOff, FairFareDB.stowEasy), the server clock and the player's side.
+--   budget (Stow.Safe), the saved switches (JourneyRidesDB.stowOff, JourneyRidesDB.stowEasy), the server clock and the player's side.
 --   Nothing is ever sent: there is no net kind, no chat line and no message of any sort.
 -- API: Stow.ENABLED, Stow.Safe, Stow.IsOn, Stow.State, Stow.SetOn, Stow.Easy, Stow.SetEasy, Stow.Now, Stow.Side, Stow.Built,
 --   Stow.TUNE, Stow.errors, Stow.broken, W.Stow
@@ -56,7 +56,7 @@ end
 
 function Stow.IsOn() return Stow.Built() and Stow.State() == "on" end
 
--- The saved switch (nil is on, the default; true in FairFareDB.stowOff is off). Fires STOW when Stowaways really turns on or
+-- The saved switch (nil is on, the default; true in JourneyRidesDB.stowOff is off). Fires STOW when Stowaways really turns on or
 -- off and SETTINGS when the saved value changed.
 function Stow.SetOn(on)
 	on = on and true or false

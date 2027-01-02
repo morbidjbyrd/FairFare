@@ -728,7 +728,7 @@ local function typedPlace(text)
 	return place or choices[1], choices.whole and choices[2] or nil
 end
 
--- plain: text "/fairfare <words>" could not tell a place from, searched as written until the player changes it.
+-- plain: text "/ride <words>" could not tell a place from, searched as written until the player changes it.
 local function applySearch(text, final, plain)
 	text = S(text)
 	if text then text = text:gsub("^%s+", ""):gsub("%s+$", "") end
