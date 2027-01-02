@@ -33,7 +33,7 @@ local Mod = W.Module("Theme.Tokens", {})
 local T = {}
 W.Theme = T
 
-T.MEDIA = "Interface\\AddOns\\JourneyRides\\Media\\"
+T.MEDIA = "Interface\\AddOns\\TheJourney\\Media\\"
 -- Inter (SIL Open Font License, Media/fonts/OFL.txt): three Latin-only files with equal-width digits, made by
 -- tools/fonts/make_inter.py from Inter's release. Arial Narrow if it can't be loaded.
 T.FONTS = {
@@ -485,7 +485,7 @@ local ownFontCount = 0
 function T.OwnFont(eb)
 	if type(eb) ~= "table" or eb.wuberOwnFont or type(CreateFont) ~= "function" then return false end
 	ownFontCount = ownFontCount + 1
-	local okMake, obj = pcall(CreateFont, "JourneyRidesEditFont" .. ownFontCount)
+	local okMake, obj = pcall(CreateFont, "TheJourneyEditFont" .. ownFontCount)
 	if not okMake or type(obj) ~= "table" then return false end
 	local okGet, path, size, flags = pcall(method, eb, "GetFont")
 	if okGet and path ~= MISSING and path then pcall(method, obj, "SetFont", path, size, flags or "") end
@@ -3238,7 +3238,7 @@ local function allowed(name, v)
 	return math.max(r.from, math.min(name == "glass" and glassTop or r.to, r.from + math.floor((v - r.from) / r.step + 0.5) * r.step))
 end
 
--- The player's own looks: JourneyRidesDB.looks = { own = { [id] = { title =, of = a built-in look, set = { name = value }, n = } },
+-- The player's own looks: TheJourneyDB.looks = { own = { [id] = { title =, of = a built-in look, set = { name = value }, n = } },
 -- pick = { [character] = id }, last = the last number given out }. Nothing older reads it, and nothing older changes.
 local MOST = 20 -- so many named looks
 local function saved(write)

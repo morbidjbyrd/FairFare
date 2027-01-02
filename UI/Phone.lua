@@ -209,7 +209,7 @@ end
 
 ---------------------------------------------------------------------------
 -- The phone: a handset drawn round the window (bezel, Dynamic Island, status bar, home
--- indicator). JourneyRidesFrame stays the app's screen (360 x 600), so every screen, the secure
+-- indicator). TheJourneyFrame stays the app's screen (360 x 600), so every screen, the secure
 -- overlays and the tests keep their places; the phone's parts hang outside it.
 ---------------------------------------------------------------------------
 
@@ -293,7 +293,7 @@ end
 local function dragFrom(f)
 	f:EnableMouse(true)
 	f:RegisterForDrag("LeftButton")
-	if not f.wuberTip then T.Tip(f, "Journey", W.L["Drag here to move the app."]) end
+	if not f.wuberTip then T.Tip(f, "The Journey", W.L["Drag here to move the app."]) end
 	safeScript(f, "OnDragStart", function()
 		ui.moving = true
 		hideOverlays()
@@ -392,7 +392,7 @@ local LINE = { strip = STATUS_H + 3, y = STATUS_H - 10, clock = 28, right = 24, 
 ---------------------------------------------------------------------------
 -- (3.0.0) The window as glass: what the approved Riding screen has, at any size, corner, frame and scale
 ---------------------------------------------------------------------------
--- One box round the window (JourneyRidesFrame) with its status line above it and its home strip below: a shadow, a dark outline, the
+-- One box round the window (TheJourneyFrame) with its status line above it and its home strip below: a shadow, a dark outline, the
 -- glass (its own two colours, a fine grain, a shine, the living theme's colours, the portal's light, and the shade that keeps
 -- words readable), the frame, and the line of light on the frame's edge. Everything lies on whole screen pixels and is laid
 -- again when the window, the interface or the screen gets another size (Glass.Shape) or the look or the theme changes
@@ -850,7 +850,7 @@ do
 	Glass.Snap, Glass.Line = snap, line
 	function Glass.Even(v) return max(2, 2 * floor(v * s / 2 + 0.5)) / s end
 
-	-- how much of the window's own picture stands above JourneyRidesFrame: the status line, or in a look without one just what the
+	-- how much of the window's own picture stands above TheJourneyFrame: the status line, or in a look without one just what the
 	-- round corners need, so that no page's square corner stands out beside them
 	local function lineHeight(R, fr)
 		if T.Look("clock") or T.Look("island") ~= "off" then return LINE.strip end
@@ -863,7 +863,7 @@ do
 	local SHINE = { round = 9, size = 240, bloom = 190, strength = 0.75, soft = 0.20, rise = 1.5 }
 	-- the outline and the grain: the same in every look
 	local OUTLINE = { dark = { 8 / 255, 5 / 255, 24 / 255, 0.50 }, light = { 60 / 255, 40 / 255, 110 / 255, 0.30 } }
-	-- where the portal of a page stands, down from JourneyRidesFrame's top, and how strong its light is on a page that has none. (Words
+	-- where the portal of a page stands, down from TheJourneyFrame's top, and how strong its light is on a page that has none. (Words
 	-- keep 100 units from the middle of a full one, tests/v3_foundation/glass_table_test.lua; at half its strength they may lie
 	-- anywhere on it)
 	local HALO = { x = 180, y = 134, r = 220 * 128 / 127, rest = 0.5 }
@@ -1084,7 +1084,7 @@ do
 		glass.fresh = nil
 	end
 
-	-- the portal's light lies on the glass where a page's portal stands: x, y from JourneyRidesFrame's top left, k its strength (1: words
+	-- the portal's light lies on the glass where a page's portal stands: x, y from TheJourneyFrame's top left, k its strength (1: words
 	-- keep 100 units from its middle). from, to: between these two heights, down from the same top, the page has no words at all, on
 	-- its whole width: there the dark layer behind the words is taken away (without them it is even, and words may stand anywhere).
 	-- No numbers: as on a page without a portal. Makes nothing (but four pictures for the first place without words), so a page may

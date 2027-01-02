@@ -590,7 +590,7 @@ local function offerRow(f)
 end
 
 local function buildOffer()
-	local f = CreateFrame("Frame", "JourneyRidesCrewOffer", UIParent)
+	local f = CreateFrame("Frame", "TheJourneyCrewOffer", UIParent)
 	f:SetSize(OFFER_W, OFFER_H)
 	f:SetFrameStrata("FULLSCREEN_DIALOG")
 	f:EnableMouse(true)
@@ -781,7 +781,7 @@ local function paintNote(b, d, width)
 end
 
 local function buildMini()
-	local f = CreateFrame("Frame", "JourneyRidesDriveMini", UIParent)
+	local f = CreateFrame("Frame", "TheJourneyDriveMini", UIParent)
 	f:SetSize(300, 60)
 	f:SetFrameStrata("MEDIUM")
 	f:SetClampedToScreen(true)
@@ -1029,7 +1029,7 @@ do
 
 	-- (Escape) The list has a place of its own among what Escape closes, and the window's too while it is open: the first Escape closes the
 	-- list, the next one the window. Swapped in place, and given back a moment later: the game walks that table while the frames hide.
-	local WINDOWS = { JourneyRidesFrame = true, JourneyRidesDriveFrame = true }
+	local WINDOWS = { TheJourneyFrame = true, TheJourneyDriveFrame = true }
 	local seats = {} -- [place] = the window's name
 	local function escapes(on)
 		local list = rawget(_G, "UISpecialFrames")
@@ -1386,11 +1386,11 @@ local function buttonBoxes(icon)
 	local out = {}
 	local ue = N(Try(UIParent, "GetEffectiveScale"))
 	if not (ue and ue > 0) then return nil end
-	for _, name in ipairs({ "JourneyRidesDriveButton", "JourneyRidesDriveMini", "JourneyRidesTipCard", "JourneyRidesDriveFrame", "JourneyRidesFrame" }) do
+	for _, name in ipairs({ "TheJourneyDriveButton", "TheJourneyDriveMini", "TheJourneyTipCard", "TheJourneyDriveFrame", "TheJourneyFrame" }) do
 		addBox(out, ue, rawget(_G, name))
 	end
 	addBox(out, ue, st.pop)
-	addBox(out, ue, rawget(_G, "JourneyRidesWeeklyCard"))
+	addBox(out, ue, rawget(_G, "TheJourneyWeeklyCard"))
 	if icon then addBox(out, ue, icon) end
 	return #out > 0 and out or nil
 end

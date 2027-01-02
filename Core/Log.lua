@@ -17,7 +17,7 @@
 -- Never chat text, a guild, a word a player typed, a code. What Wuber thinks of a player (trust, badges, the order of the list) has one
 -- word only: "not shown here".
 --
--- Saved in JourneyRidesDB.log = { v, chars = { [key] = { at, n, live, old } }, marks }:
+-- Saved in TheJourneyDB.log = { v, chars = { [key] = { at, n, live, old } }, marks }:
 --   live  the last rows, LIVE at most, as one flat list of plain values: written over again and again, so a row costs no new table
 --   old   full lists before that, each packed into one text; the oldest goes when all of them are over OWN bytes
 -- It is in the saved table from the start: a /reload, a logout or a crash of the addon needs no last save.

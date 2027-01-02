@@ -275,7 +275,7 @@ end
 -- Inviting public chat buyers: on only after a warning
 ---------------------------------------------------------------------------
 
-DR.PUBLIC_POPUP = "JOURNEYRIDES_AUTO_PUBLIC"
+DR.PUBLIC_POPUP = "THEJOURNEY_AUTO_PUBLIC"
 -- (the channel names stay in the sentence: a translation names the client's own channels)
 function DR.PublicWarning() return W.L["Wuber reads public chat channels (Trade, LookingForGroup, Services, World, General) and invites players who seem to want your place. It can misread messages, so set your place and stations correctly first, and expect the odd wrong invite. Turn it on?"] end
 W.LWords(function() DR.PUBLIC_WARNING = DR.PublicWarning() end) -- a string other files read at use: set again when the language changes
@@ -307,7 +307,7 @@ function DR.QuestionBack(pop)
 end
 
 function DR.QuestionFront(pop)
-	local win, rank = rawget(_G, "JourneyRidesFrame"), W.Mod("UI.Kit").StrataRank
+	local win, rank = rawget(_G, "TheJourneyFrame"), W.Mod("UI.Kit").StrataRank
 	if type(pop) ~= "table" or type(win) ~= "table" or not win:IsShown() or not (rank and pop.GetFrameStrata) then return false end
 	local strata, level = W.Str(pop:GetFrameStrata()), W.Num(pop:GetFrameLevel())
 	local over = W.Str(win:GetFrameStrata())
@@ -334,7 +334,7 @@ function DR.RestorePublicWarning(pop)
 end
 
 function DR.PlacePublicWarning(pop)
-	local phone = rawget(_G, "JourneyRidesFrame")
+	local phone = rawget(_G, "TheJourneyFrame")
 	if type(pop) ~= "table" or type(phone) ~= "table" or not phone:IsShown() then
 		DR.RestorePublicWarning(pop)
 		return false
@@ -1424,7 +1424,7 @@ function DR.MergeRetired()
 	return true
 end
 
--- The old addon's per-character settings (account-wide in its saved data), kept in JourneyRidesDB
+-- The old addon's per-character settings (account-wide in its saved data), kept in TheJourneyDB
 -- whenever its data is loaded: a Warlock alt that logs in after
 -- the old addon was switched off still gets them. 90 days.
 local SEED_KEYS = { "price", "service", "dest", "destWords", "caster", "paused" }

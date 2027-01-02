@@ -79,7 +79,7 @@ local function mageData(out)
 	local on, pause = P.Offering(), P.Pause()
 	out.line = not on and W.L["You set the price, and riders pay you by trade."]
 		or pause == "instance" and W.L["Paused: in an instance"] or pause and W.L["Paused while you are Away."]
-		or P.Unheard() and W.L["Journey can't reach its channel, so riders can't see you yet. It keeps trying."]
+		or P.Unheard() and W.L["The Journey can't reach its channel, so riders can't see you yet. It keeps trying."]
 		or W.L["Riders can see you."]
 	out.switch = { label = on and W.L["Stop offering portals"] or W.L["Offer portals"], act = "offering", arg = not on, style = on and "dark" or "primary" }
 	local names = {}
@@ -166,7 +166,7 @@ function Mod.Data(out)
 	end
 	if #out.mages == 0 then
 		out.empty = P.Looking() and W.L["Looking for Mages..."]
-			or W.L["No Mage is offering this right now. Only Mages who use Journey Rides or FairFare 2.1.0 show up here."]
+			or W.L["No Mage is offering this right now. Only Mages who use The Journey or FairFare 2.1.0 show up here."]
 	end
 	return out
 end

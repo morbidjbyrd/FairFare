@@ -41,7 +41,7 @@
 -- functions, each guarded, so a missing piece never raises an error.
 --
 -- The Request and Cancel chat whispers need a hardware click on a secure macro button.
--- Those buttons (JourneyRidesRequestButton, JourneyRidesCancelButton) are parented to UIParent and laid
+-- Those buttons (TheJourneyRequestButton, TheJourneyCancelButton) are parented to UIParent and laid
 -- over the visible pill out of combat, never parented or anchored to the window: a
 -- protected child would lock the window in combat.
 
@@ -55,7 +55,7 @@ local UI = {}
 W.UI = UI
 
 local WIN_W, WIN_H, TOP_H = 360, 600, 56
--- The phone round the window (JourneyRidesFrame is the app's screen; the handset is drawn round it):
+-- The phone round the window (TheJourneyFrame is the app's screen; the handset is drawn round it):
 -- the status bar above it, the home indicator below, a bezel all round.
 local STATUS_H, HOME_H, BEZEL = 26, 15, 8
 local PHONE_W, PHONE_H = WIN_W + BEZEL * 2, WIN_H + STATUS_H + HOME_H + BEZEL * 2
@@ -1069,13 +1069,13 @@ GATE.up = {
 		return type(m) == "table" and type(m.Card) == "function" and frameUp(call(m.Card)) or false
 	end,
 	splash = function() return ui.splashing and true or false end,
-	tip = function() return namedUp("JourneyRidesTipCard") end,
+	tip = function() return namedUp("TheJourneyTipCard") end,
 	coach = function() return ui.coaching and true or false end,
 	-- (frames asked by name or by what a module says it shows: asking a module for its card could build it; IsVisible, because the
 	-- report sits inside the window)
 	rank = function() return visibleUp(ui.rankCard) end,
-	crew = function() return visibleUp(rawget(_G, "JourneyRidesCrewOffer")) end,
-	bug = function() return visibleUp(rawget(_G, "JourneyRidesBug")) or visibleUp(rawget(_G, "JourneyRidesFeedback")) or visibleUp(rawget(_G, "JourneyRidesClaim")) end,
+	crew = function() return visibleUp(rawget(_G, "TheJourneyCrewOffer")) end,
+	bug = function() return visibleUp(rawget(_G, "TheJourneyBug")) or visibleUp(rawget(_G, "TheJourneyFeedback")) or visibleUp(rawget(_G, "TheJourneyClaim")) end,
 	wrapped = function()
 		local m = W.Mod("UI.Rider.Wrapped")
 		return type(m) == "table" and type(m.Shown) == "function" and call(m.Shown) == true or false
@@ -1209,7 +1209,7 @@ end
 -- (2.7.7) the one list of Wuber's cards that stand outside its window, by their frame names (asking a module for its card could
 -- build it): a toast and another card keep clear of them. UI.OtherCardUp(except) -> the name of one that is on screen (never the except
 -- one), or nil. (3.0.0) One of them comes by itself, from another person: the crew invitation.
-UI.SELF_CARDS = { "JourneyRidesHelperCopyBox", "JourneyRidesTitleCard", "JourneyRidesWeeklyCard", "JourneyRidesCrewOffer", "JourneyRidesTipCard" }
+UI.SELF_CARDS = { "TheJourneyHelperCopyBox", "TheJourneyTitleCard", "TheJourneyWeeklyCard", "TheJourneyCrewOffer", "TheJourneyTipCard" }
 function UI.OtherCardUp(except)
 	for _, name in ipairs(UI.SELF_CARDS) do
 		if name ~= except and namedUp(name) then return name end
@@ -1324,9 +1324,9 @@ do
 		return x.l < y.r and y.l < x.r and x.b < y.t and y.b < x.t
 	end
 
-	-- the big round button (the driver's JourneyRidesDriveButton) and its console, while they show: { frame, rect } for each.
+	-- the big round button (the driver's TheJourneyDriveButton) and its console, while they show: { frame, rect } for each.
 	-- Whatever the player dragged them onto, no part of the card may lie under them.
-	local BIG_PIECES = { "JourneyRidesDriveButton", "JourneyRidesDriveMini" }
+	local BIG_PIECES = { "TheJourneyDriveButton", "TheJourneyDriveMini" }
 	local function bigPieces()
 		local out = {}
 		for _, name in ipairs(BIG_PIECES) do
@@ -1533,8 +1533,8 @@ do
 	-- goes away. UI.SlotButtons() (UI.Secure) names them all, in a fight too. Until it is there: .pill of the invisible buttons,
 	-- the drawn one each was last laid over, and by name the Request and Cancel buttons of the pages, because in a fight nothing
 	-- is laid over anything, and those two work in a fight.
-	local SLOTS = { "JourneyRidesRequestButton", "JourneyRidesCancelButton", "JourneyRidesGoButton", "JourneyRidesAdvertButton", "JourneyRidesEatsAdvertButton",
-		"JourneyRidesEatsTargetButton", "JourneyRidesHeardButton", "JourneyRidesScrollHopButton", "JourneyRidesScrollKickButton", "JourneyRidesShareButton" }
+	local SLOTS = { "TheJourneyRequestButton", "TheJourneyCancelButton", "TheJourneyGoButton", "TheJourneyAdvertButton", "TheJourneyEatsAdvertButton",
+		"TheJourneyEatsTargetButton", "TheJourneyHeardButton", "TheJourneyScrollHopButton", "TheJourneyScrollKickButton", "TheJourneyShareButton" }
 	local DRAWN = { { "confirm", "request" }, { "finding", "cancel" }, { "found", "cancel" } }
 	-- how hard it tries to stand clear of a thing: a smaller number is given up later
 	local TIER = { slot = 1, big = 1, console = 2, window = 3, other = 4, bars = 5 }
@@ -1621,8 +1621,8 @@ do
 		slots(card)
 		dock = type(UI.DriveSlot) == "function" and call(UI.DriveSlot) or dock
 		add(card, dock, TIER.slot)
-		add(card, rawget(_G, "JourneyRidesDriveButton"), TIER.big)
-		add(card, rawget(_G, "JourneyRidesDriveMini"), TIER.console)
+		add(card, rawget(_G, "TheJourneyDriveButton"), TIER.big)
+		add(card, rawget(_G, "TheJourneyDriveMini"), TIER.console)
 		if card.near ~= "window" then add(card, ui.phone or ui.win, TIER.window) end
 	end
 	local function others(card)

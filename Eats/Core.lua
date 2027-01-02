@@ -66,7 +66,7 @@ end
 
 function Eats.IsOn() return Eats.Built() and Eats.State() == "on" end
 
--- the Ride home card's state: "hidden" (the card setting JourneyRidesDB.eatsCard == false) or Eats.State()
+-- the Ride home card's state: "hidden" (the card setting TheJourneyDB.eatsCard == false) or Eats.State()
 function Eats.CardState()
 	local db = W.db
 	if type(db) == "table" and db.eatsCard == false then return "hidden" end

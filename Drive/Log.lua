@@ -58,7 +58,7 @@ W.Module("Drive.Log", {})
 W.Drive = W.Drive or {}
 local DR = W.Drive
 
--- Caps (2.2, review #27: a smaller JourneyRidesDB, so logout and /reload stay quick): rides keep the
+-- Caps (2.2, review #27: a smaller TheJourneyDB, so logout and /reload stay quick): rides keep the
 -- earnings history; crew lines and public asks are only for the recent views. The hourly maps
 -- keep 120 days.
 local MAX_LINES = { rides = 10000, team = 2500, asks = 2500, ratings = 500, thanks = 50 }

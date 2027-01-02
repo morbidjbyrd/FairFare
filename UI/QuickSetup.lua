@@ -284,7 +284,7 @@ end
 
 local function buildFrame()
 	if qsFrame then return qsFrame end
-	local f = CreateFrame("Frame", "JourneyRidesQuickSetupFrame", UIParent)
+	local f = CreateFrame("Frame", "TheJourneyQuickSetupFrame", UIParent)
 	f:SetSize(FRAME_W, 500)
 	f:SetPoint("BOTTOM", UIParent, "CENTER", 0, LOW)
 	f:SetFrameStrata("DIALOG")
@@ -344,8 +344,8 @@ local function buildFrame()
 	T.OnTheme(f, function() if f:IsShown() then draw() end end)
 
 	local known = false
-	for _, name in ipairs(UISpecialFrames or {}) do known = known or name == "JourneyRidesQuickSetupFrame" end
-	if type(UISpecialFrames) == "table" and not known and not W.GamepadUI() then UISpecialFrames[#UISpecialFrames + 1] = "JourneyRidesQuickSetupFrame" end
+	for _, name in ipairs(UISpecialFrames or {}) do known = known or name == "TheJourneyQuickSetupFrame" end
+	if type(UISpecialFrames) == "table" and not known and not W.GamepadUI() then UISpecialFrames[#UISpecialFrames + 1] = "TheJourneyQuickSetupFrame" end
 	qsFrame = f
 	return f
 end

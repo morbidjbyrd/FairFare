@@ -80,7 +80,7 @@ local function handlerLabel(tag, fn)
 		local ok, info = pcall(dbg.getinfo, fn, "Sl")
 		if ok and type(info) == "table" and type(info.short_src) == "string" and tonumber(info.linedefined) then
 			local src = info.short_src:gsub("\\", "/")
-			local rel = src:match("JourneyRides/(.+)$") or src:match("([^/]+)$") or "?"
+			local rel = src:match("TheJourney/(.+)$") or src:match("([^/]+)$") or "?"
 			if #rel > 18 then rel = rel:match("([^/]+)$") or rel end
 			return name .. " (" .. rel .. ":" .. info.linedefined .. ")"
 		end

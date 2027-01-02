@@ -32,7 +32,7 @@ end
 local function newMark(button)
 	local ok, t = pcall(button.CreateTexture, button, nil, "OVERLAY")
 	if not ok or not t then return nil end
-	t:SetTexture("Interface\\AddOns\\JourneyRides\\Media\\icon")
+	t:SetTexture("Interface\\AddOns\\TheJourney\\Media\\icon")
 	t:SetWidth(SIZE)
 	t:SetHeight(SIZE)
 	return t
@@ -50,5 +50,5 @@ function Mod.Start()
 	done = true
 	-- the top right corner (Baganator puts nothing there itself), after whatever the player has in it; true: the answer is
 	-- quick, so it is never put off to a later frame
-	return (pcall(api.RegisterCornerWidget, "Journey", "journeyrides_mark", wants, newMark, { corner = "top_right", priority = 99 }, true))
+	return (pcall(api.RegisterCornerWidget, "The Journey", "thejourney_mark", wants, newMark, { corner = "top_right", priority = 99 }, true))
 end

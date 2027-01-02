@@ -1,12 +1,12 @@
 ## Interface: 16001
-## Title: Journey Rides
+## Title: The Journey
 ## Notes: Find a Warlock's summon, see the prices and book it in one tap. The cheapest driver is listed first. Works with drivers and riders who use Wuber. A modified copy of Wuber by Anita Lift.
-## Author: Anita Lift (Wuber), modified by the Journey Rides project
+## Author: Anita Lift (Wuber), modified by The Journey project
 ## X-License: GPL-3.0-only
 ## Version: 2.2.0
-## IconTexture: Interface\AddOns\JourneyRides\Media\icon
-## SavedVariables: JourneyRidesDB
-## OptionalDeps: OpenMap, FairFare
+## IconTexture: Interface\AddOns\TheJourney\Media\icon
+## SavedVariables: TheJourneyDB
+## OptionalDeps: OpenMap
 ## Category: Transportation
 ## X-Category: Transportation
 

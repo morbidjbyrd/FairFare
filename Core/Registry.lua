@@ -98,7 +98,7 @@ end
 
 -- Defines a module; returns its private table (the same table W.Mod(name) gives anyone).
 function W.Module(name, deps, opts)
-	if W.modules[name] then error("Journey Rides: module " .. tostring(name) .. " is defined twice", 2) end
+	if W.modules[name] then error("The Journey: module " .. tostring(name) .. " is defined twice", 2) end
 	order[#order + 1] = name
 	W.modules[name] = { seq = #order, deps = deps or {}, opts = opts or {} }
 	return slot(name)

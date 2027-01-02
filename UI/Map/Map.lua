@@ -643,7 +643,7 @@ local function FreeCorner(b, sc)
 	local sl, sr, sb, st = Edge(sc, "GetLeft", scale), Edge(sc, "GetRight", scale), Edge(sc, "GetBottom", scale), Edge(sc, "GetTop", scale)
 	if not (sl and sr and sb and st) then return 1 end
 	local edge, w, h = BTN.edge * scale, b.w * scale, b.h * scale
-	local win, games = type(_G) == "table" and rawget(_G, "JourneyRidesFrame") or nil, WorldMapFrame.overlayFrames
+	local win, games = type(_G) == "table" and rawget(_G, "TheJourneyFrame") or nil, WorldMapFrame.overlayFrames
 	for i, c in ipairs(CORNERS) do
 		local l = c[2] < 0 and sr - edge - w or sl + edge
 		local low = c[3] > 0 and sb + edge or st - edge - h
@@ -963,7 +963,7 @@ local function DungeonSection(info)
 		local d = place and NearestDriver(place)
 		if d then
 			local name = W.ShowName(W.Str(d.name) or "?", "driver", "as")
-			return "Journey Rides", { W.Lf("Nearest driver: %s · %s · %s", name, W.PlaceLabel(W.Str(d.dest) or "?"),
+			return "The Journey", { W.Lf("Nearest driver: %s · %s · %s", name, W.PlaceLabel(W.Str(d.dest) or "?"),
 				T.Code("fare") .. W.Money(W.Num(d.price)) .. "|r") }
 		end
 	end
@@ -978,7 +978,7 @@ local function SetupOpenMap()
 	if not api then return end
 	omDone = true
 	if type(api.RegisterMenuToggle) == "function" then
-		W.Safe("map menu", api.RegisterMenuToggle, "Journey Rides", {
+		W.Safe("map menu", api.RegisterMenuToggle, "The Journey", {
 			id = "drivers",
 			label = W.L["Wuber drivers"],
 			icon = MEDIA .. "pin",
@@ -990,7 +990,7 @@ local function SetupOpenMap()
 		})
 	end
 	if type(api.RegisterDungeonSection) == "function" then
-		W.Safe("map dungeon card", api.RegisterDungeonSection, "Journey Rides", function(info)
+		W.Safe("map dungeon card", api.RegisterDungeonSection, "The Journey", function(info)
 			local ok, title, lines = pcall(DungeonSection, info)
 			if ok then return title, lines end
 			return nil

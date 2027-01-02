@@ -1,9 +1,0 @@
-## Interface: 16001
-## Title: FairFare (old settings for Journey Rides)
-## Notes: FairFare is now called Journey Rides. This only lets Journey Rides copy your old FairFare settings, and runs nothing else. You can delete it once Journey Rides has started on your account.
-## Author: the Journey Rides project
-## X-License: GPL-3.0-only
-## Version: 2.2.0
-## SavedVariables: FairFareDB
-
-Moved.lua

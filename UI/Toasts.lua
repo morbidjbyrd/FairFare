@@ -409,8 +409,8 @@ end
 
 -- the game's own windows whose buttons take a summon or pay: Accept, Trade, Send
 local GAME_BUTTONS = { "StaticPopup1", "StaticPopup2", "StaticPopup3", "StaticPopup4", "TradeFrame", "SendMailFrame" }
-local OVERPAY_CARDS = { "JourneyRidesOverpayCard", "JourneyRidesOverpayNote" }
-local WUBER_BUTTONS = { "JourneyRidesDriveButton", "JourneyRidesDriveMini" }
+local OVERPAY_CARDS = { "TheJourneyOverpayCard", "TheJourneyOverpayNote" }
+local WUBER_BUTTONS = { "TheJourneyDriveButton", "TheJourneyDriveMini" }
 
 local function addBox(list, f, ue)
 	local box = seen(f) and boxOf(f, ue)
@@ -722,7 +722,7 @@ local function buildToast()
 		if fn then return fn() end
 		openPhone()
 	end)
-	T.Tip(t, "Journey", function(self)
+	T.Tip(t, "The Journey", function(self)
 		if self.tip then return self.tip end
 		if self.onClick then return W.L["Click to see this driver and book a ride."] end
 		return W.L["Click to open Wuber."]

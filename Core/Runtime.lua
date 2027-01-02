@@ -25,7 +25,7 @@ local Mod = W.Module("Core.Runtime", {})
 function W.Print(...)
 	local parts = { ... }
 	for i = 1, #parts do parts[i] = tostring(parts[i]) end
-	local text = "|cffffffffJourney|r: " .. table.concat(parts, " ")
+	local text = "|cffffffffThe Journey|r: " .. table.concat(parts, " ")
 	local f = DEFAULT_CHAT_FRAME
 	if f and f.AddMessage then
 		if not pcall(f.AddMessage, f, text) then print(text) end
@@ -59,8 +59,8 @@ function W.Error(where, err)
 	remember(W.errorLog, 10, sameError, { at = type(GetTime) == "function" and GetTime() or 0, where = tostring(where), text = err, n = 1 })
 	local file, rest = err:match("([%w_]+[/\\][%w_/\\%.]*%.lua:%d+): ?(.*)$")
 	file = file and file:gsub("\\", "/")
-	if file and not file:find("JourneyRides/", 1, true) and not file:find("AddOns/", 1, true) then file = file:match("[^/]+$") end -- (a folder of this PC)
-	W.Log("error", (file or tostring(where)):gsub("^.*JourneyRides/", ""), nil, rest or err)
+	if file and not file:find("TheJourney/", 1, true) and not file:find("AddOns/", 1, true) then file = file:match("[^/]+$") end -- (a folder of this PC)
+	W.Log("error", (file or tostring(where)):gsub("^.*TheJourney/", ""), nil, rest or err)
 	if seenErrors[err] or errorCount >= 5 then return end
 	seenErrors[err] = true
 	errorCount = errorCount + 1
@@ -803,7 +803,7 @@ local function block(cap, func, guess)
 	W.Fire("BLOCKED", cap, func)
 end
 
--- the everyday capabilities whose clean W.Try is not remembered in JourneyRidesDB.provenBuild: nothing asks W.IsProven about
+-- the everyday capabilities whose clean W.Try is not remembered in TheJourneyDB.provenBuild: nothing asks W.IsProven about
 -- them, and a chat line, whisper, invite or summon accept must change no saved setting
 local NOT_PROVEN = { accept = true, bell = true, chat = true, comm = true, decline = true, invite = true, leave = true, promote = true,
 	["trade-item"] = true, ["trade-item-click"] = true }
@@ -842,7 +842,7 @@ function W.Try(cap, fn, ...)
 	return true, result
 end
 
--- Whether a W.Try of `cap` returned with no block on this build (JourneyRidesDB.provenBuild[build][cap]; any path). Kept by
+-- Whether a W.Try of `cap` returned with no block on this build (TheJourneyDB.provenBuild[build][cap]; any path). Kept by
 -- W.RetryBlocked: a refusal later on the same build still wins (W.IsBlocked is asked first by the callers).
 function W.IsProven(cap)
 	local db = W.db
@@ -879,7 +879,7 @@ local function ownLine()
 		local path, n = line:match("([%w_/\\%.%-]+%.lua)[\"%]]*:(%d+)")
 		local file, pos = nil, 1
 		while path do
-			local s, e = path:find("JourneyRides[/\\]", pos)
+			local s, e = path:find("TheJourney[/\\]", pos)
 			if not s then break end
 			if s == 1 or path:sub(s - 1, s - 1):find("[/\\]") then file = path:sub(e + 1) end
 			pos = e + 1
@@ -931,7 +931,7 @@ local function noteBlocked(func)
 	lastHandled = at
 	local gh = type(geterrorhandler) == "function" and geterrorhandler() or nil
 	if type(gh) == "function" then
-		pcall(gh, "Journey Rides: the game blocked " .. func .. (where and (" (from " .. where .. ")") or ""))
+		pcall(gh, "The Journey: the game blocked " .. func .. (where and (" (from " .. where .. ")") or ""))
 	end
 end
 
@@ -1020,12 +1020,11 @@ end
 -- the saved choice of English and the language gate's saved test switch (Core/Locale.lua): the game hands saved settings over only
 -- now. (3.0.0) Before W.InitDB, which saves the first thank-you line in the language that shows.
 local function savedLanguage()
-	if type(W.Locale) == "table" and type(W.Locale.Saved) == "function" then W.Safe("locale", W.Locale.Saved, rawget(_G, "JourneyRidesDB")) end
+	if type(W.Locale) == "table" and type(W.Locale.Saved) == "function" then W.Safe("locale", W.Locale.Saved, rawget(_G, "TheJourneyDB")) end
 end
 
 W.On("ADDON_LOADED", function(name)
 	if W.Plain(name) ~= ADDON then return end
-	W.Safe("old settings", W.BringFairFare)
 	savedLanguage()
 	W.InitDB()
 	pruneOldBuilds(W.db)
@@ -1066,12 +1065,11 @@ end
 
 W.On("PLAYER_LOGIN", function()
 	if not W.db then
-		W.Safe("old settings", W.BringFairFare)
 		savedLanguage()
 		W.InitDB()
 		pruneOldBuilds(W.db)
 	end
-	W.db.lived = true -- (Journey) used at least once: Wuber's or FairFare's settings are never copied over it any more
+	W.db.lived = true -- (Journey) used at least once: Wuber's settings are never copied over it any more
 	learnName()
 	if W.CheckModules then W.Safe("modules", W.CheckModules) end
 	for i = 1, #loginFns do
@@ -1080,5 +1078,5 @@ W.On("PLAYER_LOGIN", function()
 	end
 	W.loggedIn = true
 	-- (asked for last: after all that the others save at logout)
-	W.On("PLAYER_LOGOUT", function() W.Safe("saved file", readable, type(JourneyRidesDB) == "table" and JourneyRidesDB or {}, {}) end)
+	W.On("PLAYER_LOGOUT", function() W.Safe("saved file", readable, type(TheJourneyDB) == "table" and TheJourneyDB or {}, {}) end)
 end)

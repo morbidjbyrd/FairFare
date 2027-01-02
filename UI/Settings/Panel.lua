@@ -1,7 +1,7 @@
 -- Module: UI.Settings.Panel
 -- Purpose: The shell of Settings and of Help: the pages that slide over the window, their heads and scrolls, which section shows, how
 --   they open and close; and the Help page itself ("How Wuber finds drivers").
--- Options page: at login one plain frame "JourneyRidesOptionsPage" (a line and an "Open Wuber settings" button) goes into the
+-- Options page: at login one plain frame "TheJourneyOptionsPage" (a line and an "Open Wuber settings" button) goes into the
 --   game's Options > AddOns list (Settings.RegisterCanvasLayoutCategory, else InterfaceOptions_AddCategory, else nothing).
 --   The button opens Wuber's own settings beside the game's window; it never closes or hooks the game's window, and in
 --   combat it only says so. Mod.optionsFrame() returns the page (nil when the client has no such list).
@@ -305,8 +305,8 @@ local optionsPage
 function Mod.optionsFrame() return optionsPage end
 
 local function buildOptionsPage()
-	local f = CreateFrame("Frame", "JourneyRidesOptionsPage", UIParent)
-	f.name = "Journey Rides"
+	local f = CreateFrame("Frame", "TheJourneyOptionsPage", UIParent)
+	f.name = "The Journey"
 	f:SetSize(600, 200)
 	f:Hide() -- the game's list shows the page when its row is chosen; until then it must never be drawn on the screen itself
 	f.wuberOptionsPage = true
@@ -348,7 +348,7 @@ W.OnLogin(function()
 	local done
 	if hasNew then
 		done = pcall(function()
-			local cat = api.RegisterCanvasLayoutCategory(f, "Journey Rides")
+			local cat = api.RegisterCanvasLayoutCategory(f, "The Journey")
 			api.RegisterAddOnCategory(cat)
 		end)
 	else
@@ -403,7 +403,7 @@ UI.HELP = {
 	{ icon = "bell", title = "",
 		text = W.L["Nobody there? Click Ping drivers, or Tell me when a driver opens."] },
 	{ icon = "pulse", title = "",
-		text = W.L["You see every open driver on your realm who uses Journey or Wuber. The cheapest is listed first."] },
+		text = W.L["You see every open driver on your realm who uses The Journey or Wuber. The cheapest is listed first."] },
 	{ icon = "check", title = "",
 		text = W.L["Whispers are the backup, so a driver may show a few seconds late. A driver's price comes only from that driver's own character."] },
 	{ icon = "lock", title = "",
@@ -589,7 +589,7 @@ function Mod.Data(arg)
 		-- the note that says a newer Wuber is out opens Help here: say how to turn it off (the typed command)
 		address = { title = W.L["Where to get Wuber"], url = Mod.address(),
 			boxTip = W.L["Click the box, then press Ctrl+C to copy the address."],
-			note = W.L["Journey Rides is a modified copy of Wuber by Anita Lift, shared under the GNU GPL v3. Please send bug reports about Journey Rides to Journey Rides, not to Wuber."] } }
+			note = W.L["The Journey is a modified copy of Wuber by Anita Lift, shared under the GNU GPL v3. Please send bug reports about The Journey to The Journey, not to Wuber."] } }
 	for i, one in ipairs(UI.HELP) do out.lines[i] = one.text end
 	out.rows = {
 		{ id = "coach", act = "replay", title = W.L["How Wuber works"], sub = W.L["Five short tips: find a driver, pay, sell summons."], label = W.L["Replay"],

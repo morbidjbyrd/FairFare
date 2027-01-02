@@ -4,11 +4,11 @@
 --   3: no new traffic), trusts a newer one when the founder says it (W.IsFounder on the message's
 --   real sender key, never a name in a payload) or when a third of the players who said a newer one in the last 24 h (2 at
 --   least) said it or higher (2.9.6: that may lower a saved one too; never one more than U.AHEAD above ours in its first
---   number; the founder's word goes before others'), keeps it in JourneyRidesDB.newer = { ver, at, sure, told }, and says so in one
+--   number; the founder's word goes before others'), keeps it in TheJourneyDB.newer = { ver, at, sure, told }, and says so in one
 --   line in the player's own chat window once the player is idle (2.9.19: no toast): once per session, and at most once a day
 --   per account (told = { ver, at }, the last line; a still newer version may be told the same day). /wuber updates off
---   (JourneyRidesDB.updateNotes, nil = on) turns the line off. A saved version not heard again for 14 days is forgotten.
---   And the one line in the player's own chat window at Christmas (JourneyRidesDB.xmasSaid: when it was last said).
+--   (TheJourneyDB.updateNotes, nil = on) turns the line off. A saved version not heard again for 14 days is forgotten.
+--   And the one line in the player's own chat window at Christmas (TheJourneyDB.xmasSaid: when it was last said).
 -- API: W.ParseVersion, W.CompareVersions, W.HeardVersion, W.NewerVersion, W.UPDATE_URL, Mod.Why, Mod.Christmas
 --   Why(): nil, or the line /wuber why prints while a known newer version's notice is held back; read-only.
 -- Internals: U, parse, parseCompare, splitChunks, comparePre, mine, news, saved, trust, agreed, prune, forgetAbove, busy, noticeOn, toldToday, tryNotice, schedule; for
@@ -49,7 +49,7 @@ local U = {
 	DAY = 86400,   -- the line comes at most once in this long, on all of the account's characters
 	RETRY = 15,    -- while in combat, on a ride or summoning: look again this often
 	AHEAD = 1,     -- a version is believed up to this many above ours in its first number
-	URL = "curseforge.com/wow/search?search=journey+rides",
+	URL = "curseforge.com/wow/search?search=the+journey",
 }
 Mod.U = U
 W.UPDATE_URL = U.URL
@@ -189,7 +189,7 @@ local function busy()
 end
 
 local shown, waiting = false, false
-local told -- the last line, { ver, at }: JourneyRidesDB.newer.told, read at login and saved again with every newer version
+local told -- the last line, { ver, at }: TheJourneyDB.newer.told, read at login and saved again with every newer version
 local schedule
 
 -- version n was told less than a day ago, here or on another character (a newer one than was told may come)

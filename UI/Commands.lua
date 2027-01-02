@@ -19,9 +19,9 @@
 --
 -- "/wuber tips" shows a short tip: none comes by itself.
 -- "/wuber advanced" switches Advanced mode on or off (W.SetAdvanced; also the switch at the top of Settings).
--- "/wuber fx [off|light|on]" sets the effects level (JourneyRidesDB.fx: "off", "light", or "full"); alone, says which it is.
+-- "/wuber fx [off|light|on]" sets the effects level (TheJourneyDB.fx: "off", "light", or "full"); alone, says which it is.
 -- "/wuber theme [id|list|test|setup|cb on|off|particles off|low|medium|high]" switches Living Themes and effects.
--- "/wuber eats off" / "/wuber eats on" switches Wuber Eats off or on at once (JourneyRidesDB.eatsOff; also Settings > Riding).
+-- "/wuber eats off" / "/wuber eats on" switches Wuber Eats off or on at once (TheJourneyDB.eatsOff; also Settings > Riding).
 -- "/wuber why" lists what is hidden right now (Skip the bird, an invite, ...) and the first rule that hides each, one line each.
 --
 -- Older words still work, quietly, and are not advertised anywhere:
@@ -218,7 +218,7 @@ local function tips()
 	if ok and shown == false then say(m.NoTip(why)) end
 end
 
--- /wuber fx [off|light|on|full]: JourneyRidesDB.fx ("full" | "light" | "off"). Alone, says which it is.
+-- /wuber fx [off|light|on|full]: TheJourneyDB.fx ("full" | "light" | "off"). Alone, says which it is.
 local function fxCommand(rest)
 	local db = W.db or W.InitDB()
 	local v = (str(rest) or ""):gsub("^%s+", ""):gsub("%s+$", ""):lower()
@@ -369,7 +369,7 @@ local function status()
 	local count = 0
 	for _ in pairs(W.drivers) do count = count + 1 end
 	local idx = W.ChannelIndex()
-	say(W.Lf("version %s.", W.JOURNEYRIDES .. " (from Wuber " .. tostring(W.VERSION) .. ")"))
+	say(W.Lf("version %s.", W.THEJOURNEY .. " (from Wuber " .. tostring(W.VERSION) .. ")"))
 	if type(W.NetStatusLines) == "function" then
 		for _, line in ipairs(W.NetStatusLines()) do say(line) end -- network; drivers with their realms
 	else
@@ -413,7 +413,7 @@ local function mem()
 		return
 	end
 	pcall(update)
-	local ok, kb = pcall(get, "JourneyRides")
+	local ok, kb = pcall(get, "TheJourney")
 	kb = ok and num(kb) or nil
 	if not kb or kb < 0 then
 		say(W.L["Memory usage isn't available right now."])
@@ -845,7 +845,7 @@ local MOD_PARTS = { { "UI.Bird", "Show" }, { "UI.Tips", "ShowNow" }, { "UI.Rider
 -- nil counts, and only from a game that has a number for a picture every Wuber brings: a player with all files is never asked to restart.
 local NEWEST_PICTURE, OLD_PICTURE = "eats_sign", "icon"
 local function fileNumber(name)
-	testTexture:SetTexture("Interface\\AddOns\\JourneyRides\\Media\\" .. name)
+	testTexture:SetTexture("Interface\\AddOns\\TheJourney\\Media\\" .. name)
 	local id = testTexture:GetTextureFileID()
 	testTexture:SetTexture(nil)
 	return id
@@ -980,26 +980,26 @@ end)
 -- (PST-01 B) with the game's Gamepad UI on no slash command is registered (the chat box closes itself inside the addon's code)
 local noSlash = W.GamepadUI()
 if not noSlash then
-	SLASH_JOURNEYRIDES1 = "/journeyrides"
+	SLASH_THEJOURNEY1 = "/thejourney"
 	W.OnLogin(function() -- (only once this copy really runs: beside Wuber or FairFare these are theirs)
-		SLASH_JOURNEYRIDES2 = "/ride"
-		SLASH_JOURNEYRIDES3 = "/wuber"
-		SLASH_JOURNEYRIDES4 = "/fairfare"
+		SLASH_THEJOURNEY2 = "/ride"
+		SLASH_THEJOURNEY3 = "/wuber"
+		SLASH_THEJOURNEY4 = "/fairfare"
 	end)
 end
 
 -- The game's Key Bindings list (Wuber/Bindings.xml, which the game loads by itself): the heading and the two names.
 -- Short names (the list shows about 22 letters). The big button's key there is a CLICK binding on the secure
--- JourneyRidesDriveButton, a real key press; the Set row in Settings (Drive/Button.lua, an override binding) is a second way
+-- TheJourneyDriveButton, a real key press; the Set row in Settings (Drive/Button.lua, an override binding) is a second way
 -- to the same button: the override wins when both use one key, so one press is one click, and neither clears the other.
-BINDING_HEADER_JOURNEYRIDES = "Journey Rides"
+BINDING_HEADER_THEJOURNEY = "The Journey"
 W.LWords(function() -- (the game reads these two globals: set again when the language changes)
-	BINDING_NAME_JOURNEYRIDES_TOGGLE = W.L["Open or close Wuber"]
+	BINDING_NAME_THEJOURNEY_TOGGLE = W.L["Open or close Wuber"]
 	if type(_G) == "table" then
-		_G["BINDING_NAME_CLICK JourneyRidesDriveButton:LeftButton"] = W.L["Key for the big button"]
+		_G["BINDING_NAME_CLICK TheJourneyDriveButton:LeftButton"] = W.L["Key for the big button"]
 	end
 end)
 -- the handler stays with the Gamepad UI too: Bindings.xml's "Open or close Wuber" key calls it (no SLASH_ name: no chat command)
 if type(SlashCmdList) == "table" then
-	SlashCmdList["JOURNEYRIDES"] = function(msg) W.Safe("/wuber", run, msg) end
+	SlashCmdList["THEJOURNEY"] = function(msg) W.Safe("/wuber", run, msg) end
 end

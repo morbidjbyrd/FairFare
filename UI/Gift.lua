@@ -111,7 +111,7 @@ end
 Mod.TAKES = { "box", "portal", "wrap" }
 Mod.TAKE = "portal"
 
-local MEDIA = "Interface\\AddOns\\JourneyRides\\Media\\"
+local MEDIA = "Interface\\AddOns\\TheJourney\\Media\\"
 local GOLD, VIOLET, WHITE, DARK = { 1, 0.80, 0.30 }, { 0.58, 0.36, 1 }, { 1, 1, 1 }, { 0, 0, 0 } -- (light: the same in every theme)
 local INK = { 0.23, 0.09, 0.02 } -- (words on the gold ribbon)
 local BLOOM, RING, STREAK = { 0, 0.25, 0, 0.5 }, { 0.25, 0.5, 0, 0.5 }, { 0.5, 0.75, 0, 0.5 } -- of fx/parts

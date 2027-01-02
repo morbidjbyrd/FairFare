@@ -192,7 +192,7 @@ end
 local copyCard
 local function drawCopy()
 	if not copyCard then
-		copyCard = UI.Float("JourneyRidesHelperCopyBox", { near = "window", layer = "DIALOG", width = WIDE_W })
+		copyCard = UI.Float("TheJourneyHelperCopyBox", { near = "window", layer = "DIALOG", width = WIDE_W })
 		head(copyCard)
 		copyCard.column:Add(address(copyCard), { gap = "gap.big" })
 	end
@@ -256,7 +256,7 @@ function UI.ShowHelperCopy()
 	-- Escape closes it also when the address is not being typed in (with the gamepad UI that list would close it at once)
 	local special = rawget(_G, "UISpecialFrames")
 	if new and type(special) == "table" and not (type(W.GamepadUI) == "function" and W.GamepadUI()) then
-		table.insert(special, "JourneyRidesHelperCopyBox")
+		table.insert(special, "TheJourneyHelperCopyBox")
 	end
 	if not copyWinHooked and UI.state and UI.state.win and type(UI.state.win.HookScript) == "function" then
 		copyWinHooked = true

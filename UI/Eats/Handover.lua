@@ -8,7 +8,7 @@
 --   Eats.TargetMacro, Eats.TargetClicked; the block "eatslive" of the pages "ride" and "finding"
 -- Internals: WORDS, READY, WAIT, mages, mageOrder, plainCall, keyOf, targetIsBuyer, inRange, near, sayMage, sayBuyer, DEAL, dealPicture, paintDeal, LATER, placed
 -- Uses: Eats.Core, Eats.Switch, Eats.Net, Eats.Order, Eats.Handover, UI.Eats.Console
--- Later: UI.Eats.Shop (the act of "Order again", the note of its page), UI.Eats.Card (the page), UI.Secure (JourneyRidesEatsTargetButton)
+-- Later: UI.Eats.Shop (the act of "Order again", the note of its page), UI.Eats.Card (the page), UI.Secure (TheJourneyEatsTargetButton)
 -- Events: listens PLAYER_TARGET_CHANGED, Listen EATS; fires (none)
 -- Standalone: no
 -- Test: tests/v3_slots_eats/trade_test.lua

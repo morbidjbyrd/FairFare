@@ -325,7 +325,7 @@ end
 local function buildCard()
 	if card then return card end
 	local WR = W.Mod("UI.Rider.Wrapped")
-	local c = UI.Float("JourneyRidesWeeklyCard", { what = "weekly", near = "window", width = K.W, layer = "FULLSCREEN_DIALOG", closeTip = W.L["Hide this card."] })
+	local c = UI.Float("TheJourneyWeeklyCard", { what = "weekly", near = "window", width = K.W, layer = "FULLSCREEN_DIALOG", closeTip = W.L["Hide this card."] })
 	c.close = c.x
 	c.brand = WR.Brand(c.card)
 	c.brand:SetPoint("LEFT", c, "TOPLEFT", K.x, -20)

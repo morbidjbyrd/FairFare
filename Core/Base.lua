@@ -18,7 +18,7 @@
 --
 -- Rule for new code: read the game before logout, never at PLAYER_LOGOUT (the game answers wrongly then: no gold, no
 -- map, not resting). Saved data can also load empty while the file is intact: keep only preferences in it and work
--- the rest out from the live game (W.Ruleset does; an empty JourneyRidesDB is today taken for a new install).
+-- the rest out from the live game (W.Ruleset does; an empty TheJourneyDB is today taken for a new install).
 --
 -- Wuber: a "call a summon" network for WoW Forever.
 -- Core: the namespace every file shares, saved settings, events, timers, and the small
@@ -49,7 +49,7 @@ if not W.L then
 end
 local Mod = W.Module("Core.Base", {})
 W.ADDON = ADDON
-JourneyRides = W -- the one global (also read by tests and by /dump)
+TheJourney = W -- the one global (also read by tests and by /dump)
 
 -- Internal builds say "a.b.c-dev" (PLAN-2.3.2 release rule): the update notice's strict a.b.c
 -- parse ignores it, every version gate (W.VerAtLeast) reads it as a.b.c. Only the CurseForge build
@@ -57,7 +57,7 @@ JourneyRides = W -- the one global (also read by tests and by /dump)
 W.VERSION = "4.2.0"
 -- (Journey) W.VERSION above is the Wuber this copy was made from. It goes on the network, where every Wuber reads it to know what
 -- this copy understands: raise it only when a newer Wuber's changes are merged. Journey's own version, which players see:
-W.JOURNEYRIDES = "2.2.0"
+W.THEJOURNEY = "2.2.0"
 -- A TEST install (the build the maintainer looks at in the game before it is published) is marked by one toc line,
 -- "## X-Wuber-Test-Build: 1", that tools/test-build.py writes into the installed Wuber.toc only; the published zip
 -- never has it (tools/make_release_zip.py refuses one that does). W.VERSION stays the plain number, because Leylines
@@ -947,9 +947,9 @@ function W.CheckWuberHour()
 end
 W.BALLER_SHADES_SECS = 3 * 86400
 W.BALLER_SHADES_EVERY = 1200 -- s: the shades still worn are told to the channel at most this often (Net.Rides, kind U "4")
-W.BALLER_BADGE_TEX = "Interface\\AddOns\\JourneyRides\\Media\\badge_baller_silver"
-W.BALLER_SHADES_TEX = "Interface\\AddOns\\JourneyRides\\Media\\fx\\baller_shades"
-W.XMAS_HAT_TEX = "Interface\\AddOns\\JourneyRides\\Media\\fx\\xmas_hat"
+W.BALLER_BADGE_TEX = "Interface\\AddOns\\TheJourney\\Media\\badge_baller_silver"
+W.BALLER_SHADES_TEX = "Interface\\AddOns\\TheJourney\\Media\\fx\\baller_shades"
+W.XMAS_HAT_TEX = "Interface\\AddOns\\TheJourney\\Media\\fx\\xmas_hat"
 
 -- 2.9.0 Christmas hat: server time decides 24 & 25 Dec (falls back to local date if server time is missing),
 -- repeats every year, turns off on 26 Dec. Session-only preview override via /wuber xmas.
@@ -1020,8 +1020,8 @@ W.GLOW = {
 	NOVA_BACK = 6,         -- bars after SUPERNOVA burns out (BLAZING), and it builds again
 	TICK_CAP = 120,        -- most seconds one tick may add to the road clock
 	VER = "2.9.0",         -- the first Wuber that knows GLOW UP
-	TEX = "Interface\\AddOns\\JourneyRides\\Media\\fx\\glow_ui", -- the screens' atlas (rider sign, tier badges)
-	ART = "Interface\\AddOns\\JourneyRides\\Media\\fx\\glow_up\\", -- the over-head sheets (FX.Nameplates GL.SHEETS)
+	TEX = "Interface\\AddOns\\TheJourney\\Media\\fx\\glow_ui", -- the screens' atlas (rider sign, tier badges)
+	ART = "Interface\\AddOns\\TheJourney\\Media\\fx\\glow_up\\", -- the over-head sheets (FX.Nameplates GL.SHEETS)
 	STARS = 5,             -- gold stars over every lit driver, at every tier (never fewer)
 	STAR_BOOST = 1.25,     -- the stars drawn this much bigger and brighter than the art's own size and light
 	MAX_PLATES = 8,        -- at most this many glows over heads at once (pooled)
@@ -1131,8 +1131,8 @@ local function quietMessages(db)
 end
 
 function W.InitDB()
-	if type(JourneyRidesDB) ~= "table" then JourneyRidesDB = {} end
-	local db = JourneyRidesDB
+	if type(TheJourneyDB) ~= "table" then TheJourneyDB = {} end
+	local db = TheJourneyDB
 	local had = next(db) ~= nil -- saved data from before this load
 	fill(db, W.DEFAULTS)
 	for _, k in ipairs({ "chars", "rides", "favs", "watch", "hidden", "milestones", "toastAt", "blockedBuild", "directory", "tipsSeen", "feedback", "serverRuleset", "serverRulesetChosen", "serverRulesetHeard", "realmAsked" }) do

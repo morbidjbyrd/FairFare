@@ -1,4 +1,4 @@
-Journey Rides 2.2.0 (called FairFare before 2.2.0) is a modified copy of Wuber 4.2.0 by Anita Lift. It is not the official Wuber and is not made or
+The Journey 2.2.0 (called FairFare before 2.2.0) is a modified copy of Wuber 4.2.0 by Anita Lift. It is not the official Wuber and is not made or
 endorsed by its author. Changed on 31 December 2026 and 2 January 2027. Licensed under the GNU GPL v3, like the original (see LICENSE).
 The original: https://www.curseforge.com/wow/addons/wuber and https://github.com/WuberAddon/wuber
 
@@ -13,18 +13,18 @@ What was changed
   and group which drivers you know, and whispering back to people who ask for a summon in public chat. Driver setup asks
   about the last two. Settings from before are switched off once.
 - Wuber's own sound files are left out; the game's own sounds are played instead.
-- New name, logo, pictures with the name on them, commands (/ride; /journeyrides, /fairfare and /wuber work too) and saved settings of its own.
-- Beside Wuber or FairFare, Journey Rides stands by and asks which one to use. It can copy the other's settings and history over once.
+- New name, logo, pictures with the name on them, commands (/ride; /thejourney, /fairfare and /wuber work too) and saved settings of its own.
+- Beside Wuber or FairFare, The Journey stands by and asks which one to use. It can copy Wuber's settings and history over once.
 - Notices about newer Wuber versions, and links to Wuber's own site, Discord, Helper app and feedback, are gone. Bug reports go
   to https://github.com/morbidjbyrd/FairFare/issues.
 
 - New in 2.1.0: Mage portals, in a tab of their own (Portals/Core.lua and UI/Portals/Tab.lua). They use one new message kind, MP, on the
-  hidden network; Wuber and FairFare 2.0.0 and older ignore it, so portals work only between players with Journey Rides or FairFare 2.1.0.
-- New in 2.2.0: the addon is called Journey Rides ("Journey" in its own window) instead of FairFare, with a new logo, and has its own folder,
-  JourneyRides. The download also holds a nearly empty folder FairFare, which only hands over the settings saved under the old name.
+  hidden network; Wuber and FairFare 2.0.0 and older ignore it, so portals work only between players with The Journey or FairFare 2.1.0.
+- New in 2.2.0: the addon is called The Journey instead of FairFare, with a new logo and a folder of its own, TheJourney.
+  Settings saved under the old name are not carried over.
 
 What was kept on purpose
-- Journey Rides talks on the same hidden network as Wuber, so both see each other's drivers and riders. Inside the code the names
+- The Journey talks on the same hidden network as Wuber, so both see each other's drivers and riders. Inside the code the names
   of messages and channels, and many notes, still say Wuber for that reason. Some drawing code of the VIG look is left, unused.
 - The code still knows the names of the author's characters, only so that nobody else can pass as one of them.
 - One-tap booking treats close prices as equal, so riders are shared between drivers.

@@ -1,5 +1,5 @@
 -- Module: Drive.Button
--- Purpose: The secure JourneyRidesDriveButton: size, place, key binding, dock/float, paint, clicks, skin,
+-- Purpose: The secure TheJourneyDriveButton: size, place, key binding, dock/float, paint, clicks, skin,
 --   DR.BuildButton, Skip, start-up.
 -- API: DR.AutoScale, DR.Scale, DR.SetScale, DR.ResetPosition, DR.ApplyBinding, DR.SetKey, B.Place,
 --   B.Dock, B.Floating, B.Docked, B.Solo, B.MiniRows, B.SetShown, B.SetLocked, B.Locked, B.CanMove, B.StartDrag, B.StopDrag,
@@ -385,7 +385,7 @@ function DR.ApplyBinding()
 		if not active then return end
 		local key = btnDB().key
 		if type(key) == "string" and key ~= "" and type(SetOverrideBindingClick) == "function" then
-			SetOverrideBindingClick(b, true, key, "JourneyRidesDriveButton", "LeftButton")
+			SetOverrideBindingClick(b, true, key, "TheJourneyDriveButton", "LeftButton")
 		end
 	end)
 end
@@ -427,7 +427,7 @@ local function wanted()
 	return true
 end
 
--- The layer of the docked button: always one that no click in the window can lift the window into (JourneyRidesFrame is a toplevel
+-- The layer of the docked button: always one that no click in the window can lift the window into (TheJourneyFrame is a toplevel
 -- frame: the game raises it above every frame of its own strata whenever it is shown or clicked).
 --   the window in its usual layer: FULLSCREEN_DIALOG, a hundred levels above it, as its other secure overlays (the author 18 Nov);
 --   (3.0.0) the window in that layer itself (the world map is open, or it was opened from the game's Options), or the map at the
@@ -435,7 +435,7 @@ end
 --   there: at the last level (10000) nothing could, and its old place was a dead spot.
 local TOP_LEVEL = 0 -- (tips stand on TOOLTIP too, at level 1: they stay over the button)
 local function dockLayer()
-	local win, kit = JourneyRidesFrame, W.Mod("UI.Kit")
+	local win, kit = TheJourneyFrame, W.Mod("UI.Kit")
 	local wl = win and N(win:GetFrameLevel()) or 0
 	local strata, level = "FULLSCREEN_DIALOG", math.min(10000, wl + 100)
 	if not (kit and kit.OverMap and kit.StrataRank) then return strata, level end
@@ -483,7 +483,7 @@ end
 
 -- The floating button and the mini console under it (miniSize, at the
 -- button's scale) must stay on screen and clear of the open phone. The handset hangs outside
--- JourneyRidesFrame (bezel at the sides, status bar on top, home strip below), so its box is the
+-- TheJourneyFrame (bezel at the sides, status bar on top, home strip below), so its box is the
 -- window padded by UI.PHONE. In UIParent units; nil when the window is not shown.
 local winBoxBuf = {}
 local settledWinBox = {}
@@ -493,7 +493,7 @@ local function copyWinBox(live)
 	return settledWinBox
 end
 local function windowBox()
-	local win = JourneyRidesFrame
+	local win = TheJourneyFrame
 	if type(win) ~= "table" or type(win.IsShown) ~= "function" or not win:IsShown() then return nil end
 	local l, r, bt, tp = N(win:GetLeft()), N(win:GetRight()), N(win:GetBottom()), N(win:GetTop())
 	local we, ue = N(win:GetEffectiveScale()), N(UIParent:GetEffectiveScale())
@@ -512,7 +512,7 @@ end
 -- (round 244, HUNT-07) the phone's clickable controls now (every shown, mouse-taking Button or CheckButton under the
 -- window: its tabs, back arrows, the Me | Crew switch), in UIParent units { l, r, b, t }. Only asked for when no place is clear.
 local function phoneControls()
-	local out, win = {}, JourneyRidesFrame
+	local out, win = {}, TheJourneyFrame
 	local ue = N(UIParent:GetEffectiveScale())
 	if type(win) ~= "table" or not ue or ue <= 0 or type(win.GetChildren) ~= "function" then return out end
 	local function walk(f, depth)
@@ -569,13 +569,13 @@ local function minimapBox()
 	local ue = N(UIParent:GetEffectiveScale())
 	if not ue or ue <= 0 then return nil end
 	local has = addFrameBox(rawget(_G, "Minimap"), ue, false)
-	has = addFrameBox(rawget(_G, "JourneyRidesMinimapButton"), ue, has)
+	has = addFrameBox(rawget(_G, "TheJourneyMinimapButton"), ue, has)
 	return has and mmBox or nil
 end
 
 -- the console's height now (its own units), or nil while it is hidden
 local function miniHeight()
-	local m = rawget(_G, "JourneyRidesDriveMini")
+	local m = rawget(_G, "TheJourneyDriveMini")
 	return type(m) == "table" and type(m.IsShown) == "function" and m:IsShown() and N(m:GetHeight()) or nil
 end
 
@@ -840,7 +840,7 @@ local function shownBox(f)
 	return { l * k, r * k, bt * k, tp * k }
 end
 local function unionBox(b)
-	local a, m = shownBox(b), shownBox(rawget(_G, "JourneyRidesDriveMini"))
+	local a, m = shownBox(b), shownBox(rawget(_G, "TheJourneyDriveMini"))
 	if a and m then return { math.min(a[1], m[1]), math.max(a[2], m[2]), math.min(a[3], m[3]), math.max(a[4], m[4]) } end
 	return a
 end
@@ -910,11 +910,11 @@ local function placeFloating(b)
 	end
 	-- the window is HIGH: a floating button that has to overlap it goes above it,
 	-- as the docked one does, never under it
-	-- (prep-242 r3 H) and above the window's own FULLSCREEN_DIALOG layers too: the report sheet (UI.Bug, JourneyRidesBug at
+	-- (prep-242 r3 H) and above the window's own FULLSCREEN_DIALOG layers too: the report sheet (UI.Bug, TheJourneyBug at
 	-- level 400) lay over the button's foot (/wuber bug on the square screen,
 	-- window at the bottom right), and the header buttons lifted over a sheet's dim (UI.Window, 700) would too
 	if over then
-		local win = JourneyRidesFrame
+		local win = TheJourneyFrame
 		local strata, level = "FULLSCREEN_DIALOG", math.min(10000, math.max(OVER_LEVEL, ((win and N(win:GetFrameLevel())) or 0) + 100))
 		local kit = W.Mod("UI.Kit")
 		if kit and kit.OverMap then strata, level = kit.OverMap(strata, level) end
@@ -1221,7 +1221,7 @@ local function paint(b, plan, combat)
 		end
 	end
 	-- the minimap icon flashes gold while a click is due here and the window is closed
-	local win = JourneyRidesFrame
+	local win = TheJourneyFrame
 	local flash = pulse and not (win and win:IsShown())
 	if flash ~= state.flashing and W.UI and W.UI.FlashMinimap then
 		state.flashing = flash
@@ -1338,7 +1338,7 @@ end)
 -- placed). Out of a fight the button is placed again at once. In a fight it can't be lifted, so the window (a plain frame there, else
 -- it is left alone) goes back under it, unless the open map would then lie over the window.
 local function keepInFront()
-	local b, win, kit = DR.button, JourneyRidesFrame, W.Mod("UI.Kit")
+	local b, win, kit = DR.button, TheJourneyFrame, W.Mod("UI.Kit")
 	if not (b and win and kit and kit.StrataRank) or not state.dockedNow or state.combatHidden or state.following then return end
 	if not W.InCombat() then B.Place(true) return end
 	local bs, ws = kit.StrataRank(b:GetFrameStrata()), kit.StrataRank(win:GetFrameStrata())
@@ -1599,7 +1599,7 @@ local function text(parent, size, weight)
 	-- no theme: still Wuber's own font file (Arial Narrow under it, as T.SetFont does), never the game's serif
 	local fs = parent:CreateFontString(nil, "OVERLAY")
 	pcall(fs.SetFont, fs, "Fonts\\ARIALN.TTF", FALLBACK_PX[size] or size, "")
-	pcall(fs.SetFont, fs, "Interface\\AddOns\\JourneyRides\\Media\\fonts\\Inter-" .. (weight == "bold" and "Bold" or "Regular") .. ".ttf", FALLBACK_PX[size] or size, "")
+	pcall(fs.SetFont, fs, "Interface\\AddOns\\TheJourney\\Media\\fonts\\Inter-" .. (weight == "bold" and "Bold" or "Regular") .. ".ttf", FALLBACK_PX[size] or size, "")
 	pcall(fs.SetShadowOffset, fs, 1, -1)
 	pcall(fs.SetShadowColor, fs, 0, 0, 0, 0.45)
 	fs:SetJustifyH("LEFT")
@@ -1705,7 +1705,7 @@ function DR.BuildButton()
 		W.AfterCombat(DR.BuildButton)
 		return nil
 	end
-	local b = CreateFrame("Button", "JourneyRidesDriveButton", UIParent, "SecureActionButtonTemplate")
+	local b = CreateFrame("Button", "TheJourneyDriveButton", UIParent, "SecureActionButtonTemplate")
 	DR.button = b
 	b:SetSize(WIDTH, HEIGHT)
 	b:SetFrameStrata("MEDIUM")
@@ -1907,7 +1907,7 @@ local function unseen(b)
 	local mw, tall = miniSize()
 	local fits = math.max(mw, WIDTH) * s <= sw + 1 and (HEIGHT + tall) * s <= sh + 1
 	if r - l < 1 or tp - bt < 1 or (fits and (l < -1 or bt < -1 or r > sw + 1 or tp > sh + 1)) then return "off screen" end
-	local bx, win = windowBox(), JourneyRidesFrame
+	local bx, win = windowBox(), TheJourneyFrame
 	if bx and l < bx[2] and r > bx[1] and bt < bx[4] and tp > bx[3] then
 		local ws, bs = RANK[str(win:GetFrameStrata()) or ""] or 4, RANK[str(b:GetFrameStrata()) or ""] or 3
 		if bs < ws or (bs == ws and (N(b:GetFrameLevel()) or 0) <= (N(win:GetFrameLevel()) or 0)) then return "under the window" end

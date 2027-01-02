@@ -6,7 +6,7 @@
 --   D.Whom(kind) (everybody Skip or Gift ride can be about now), D.SkipClick(key, named), D.GiftClick(key, named) (key: the rider the
 --   button was drawn for, or the name the driver clicked; nobody else is skipped or given a ride), D.PillClick,
 --   D.DelistOnOffline, D.DecideScrollBanner, D.ScrollKickTarget, D.OnScrollKicked (the scroll warnings: Kick & Block is one button on a bar
---   pinned under the list, for the first Mage who cast; the secure JourneyRidesScrollKickButton lies over it and kicks the name beside it),
+--   pinned under the list, for the first Mage who cast; the secure TheJourneyScrollKickButton lies over it and kicks the name beside it),
 --   Mod.Data({ view = "place" | "page" | "scroll" }, out), Mod.Acts (gift, skip, the answers to a scroll warning),
 --   D.RefreshNow, D.Build, D.Toggle, D.WrapLines, D.WideLayout, D.FOLD.console (its side pane: UI.Driver.Draw), D.DrawReach (chained: the
 --   GLOW UP chip under Reach.lua's row)
@@ -450,7 +450,7 @@ local FOOT_AIR = 8 -- over and under the bar at the page's foot
 local PLACE, PAGE, SCROLL = { view = "place" }, { view = "page" }, { view = "scroll" }
 local said = { place = {}, page = {}, scroll = {} }
 
--- The hero card: the big button's slot at its top (the secure JourneyRidesDriveButton is laid over it) and, under it, the
+-- The hero card: the big button's slot at its top (the secure TheJourneyDriveButton is laid over it) and, under it, the
 -- Drive row (buildControls). The card's violet fill, line and glow are drawn here; docked, the button shows only its
 -- words and its accent line on top. (3.0.0) The card and its corners are the look's; the line round it has the colour of what the
 -- button says.
@@ -1341,7 +1341,7 @@ function D.Toggle()
 	end
 	local f = D.window
 	if not f then
-		f = CreateFrame("Frame", "JourneyRidesDriveFrame", UIParent)
+		f = CreateFrame("Frame", "TheJourneyDriveFrame", UIParent)
 		f:SetSize(KitMod.WIN_W, KitMod.WinH())
 		f:SetPoint("CENTER", UIParent, "CENTER", 0, 0)
 		f:SetFrameStrata("DIALOG")
@@ -1363,7 +1363,7 @@ function D.Toggle()
 		body:SetPoint("TOPLEFT", f, "TOPLEFT", 0, -56)
 		body:SetPoint("BOTTOMRIGHT", f, "BOTTOMRIGHT", 0, 0)
 		D.Build(body)
-		if type(UISpecialFrames) == "table" and not W.GamepadUI() then table.insert(UISpecialFrames, "JourneyRidesDriveFrame") end -- (PST-01 B)
+		if type(UISpecialFrames) == "table" and not W.GamepadUI() then table.insert(UISpecialFrames, "TheJourneyDriveFrame") end -- (PST-01 B)
 		f:Hide()
 		D.window = f
 	end

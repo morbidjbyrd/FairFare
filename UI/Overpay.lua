@@ -99,8 +99,8 @@ end
 
 -- [draw]
 local GAP, EVERY = 10, 0.5
-local CARD = { w = 300, name = "JourneyRidesOverpayCard" }
-local NOTE = { w = 420, name = "JourneyRidesOverpayNote", top = 120, unread = 0.45, life = 3 }
+local CARD = { w = 300, name = "TheJourneyOverpayCard" }
+local NOTE = { w = 420, name = "TheJourneyOverpayNote", top = 120, unread = 0.45, life = 3 }
 local card, note
 
 local function boxOf(f, ue)

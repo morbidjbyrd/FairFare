@@ -15,7 +15,7 @@
 -- Who gets one: ONLY a name on the shipped list (W.PioneerKind, Core.Base). No network field, saved
 -- value or other player's claim can ever give an emblem. With the shipped lists empty nothing is
 -- made: no frame, no model, no ticker, nothing sent. The founders (W.IsCreator) keep their crown and
--- never get an emblem. A Pioneer can hide their own: JourneyRidesDB.myEmblem = false hides it over their own
+-- never get an emblem. A Pioneer can hide their own: TheJourneyDB.myEmblem = false hides it over their own
 -- head and adds a hide-only flag ("0") to the messages they already send (driver beacon field 20,
 -- the Q ping's field 2). The flag can only ever hide an emblem the list already gives.
 --
@@ -50,7 +50,7 @@ local EffectsMod = W.Mod("FX.Effects")
 local E = {}
 W.Emblem = E
 
-local MEDIA = "Interface\\AddOns\\JourneyRides\\Media\\"
+local MEDIA = "Interface\\AddOns\\TheJourney\\Media\\"
 local MAX_FRAMES = 6
 local GAP = 2               -- px between the plate's top and the emblem
 local PREVIEW_SECS = 120

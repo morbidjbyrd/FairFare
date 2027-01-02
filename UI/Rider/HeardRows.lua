@@ -1,7 +1,7 @@
 -- Module: UI.Rider.HeardRows
 -- Purpose: The "Heard in chat" block on Home (setting heardSellers, off by default): sellers heard in public chat, one row
 --   each, under the drivers (or under the empty state's cards). They are not Wuber drivers: no card, no heart, no price
---   type, no map, no count, no ride. Each row has a Whisper button; the real click is on UI.Secure's JourneyRidesHeardButton.
+--   type, no map, no count, no ride. Each row has a Whisper button; the real click is on UI.Secure's TheJourneyHeardButton.
 -- API: UI.HeardBlock (Layout, Target, Key, Tick, Scrolled)
 -- Internals: buildBlock, fillRow, ageText, signature, capWords, wakeAfterCap
 -- Uses: UI.Kit

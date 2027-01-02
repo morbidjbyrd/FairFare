@@ -927,7 +927,7 @@ local function fadeHours(h, steps)
 end
 
 -- Whether a saved entry about a driver (seenDrivers, peers, rides) may be used on this character:
--- JourneyRidesDB is account-wide and whispers don't cross rulesets, so an entry tagged with another ruleset never counts
+-- TheJourneyDB is account-wide and whispers don't cross rulesets, so an entry tagged with another ruleset never counts
 -- (nor any tagged one while ours is unknown). An entry saved while the ruleset was unknown says which server heard it
 -- (.heardOn, 2.7.1): it counts on that server, and elsewhere only once that server is known to be of our ruleset.
 -- Untagged old entries without it count everywhere. (2.9.6) One whose tag is not the driver's own word, or that was saved while my
@@ -1398,7 +1398,7 @@ local function keepFreeWaiting()
 end
 
 -- (2.7.4 second look) A /reload is the same session and the game keeps the channel list through it. The wait's start
--- (GetTime runs on through a /reload) and whether this login gave a number back are kept in JourneyRidesDB from PLAYER_LOGOUT to
+-- (GetTime runs on through a /reload) and whether this login gave a number back are kept in TheJourneyDB from PLAYER_LOGOUT to
 -- the reload's PLAYER_ENTERING_WORLD; a fresh login starts both again. What a /reload does is decided once its list can be
 -- read (judgeReload; until then a join waits and nothing is given back):
 --   a name of ours in the list: kept, also on /1 or /2, and the old clock goes on (leaving it put a player who left

@@ -31,10 +31,10 @@
 --
 --   status line        Open / Paused / Closed / In combat, "50s to Undercity" (tap: the price
 --                      and place sheet), today's rides and gold
---   the big button     JourneyRidesDriveButton (Drive_Button.lua) docks over the slot here; its title
+--   the big button     TheJourneyDriveButton (Drive_Button.lua) docks over the slot here; its title
 --                      always says what its next click does. A Skip pill sits beside it.
---   control row        Open / Close (the secure JourneyRidesGoButton lies over it when going online
---                      also posts the advert), Pause / Resume, Advertise (JourneyRidesAdvertButton)
+--   control row        Open / Close (the secure TheJourneyGoButton lies over it when going online
+--                      also posts the advert), Pause / Resume, Advertise (TheJourneyAdvertButton)
 --   Ready to drive     only while something needs fixing, each with one fix pill
 --   the queue          rows of riders (click, ctrl, right, shift-right, hold or "..." menu)
 --   the crew strip     one chip per crew member in the group
@@ -456,7 +456,7 @@ end
 -- The switch from selling to raid summons with riders still listed asks first: "2 riders are still with you. Stop anyway?" Yes
 -- switches, Cancel leaves the sale open. Grey lead rows and finished rides are not riders. (3.0.3) Stop itself asks nothing: the driver is
 -- closed at that click (DR.StopWaiting: who only waits is told and goes, the others get their ride).
-local CLOSE_ASK = "JOURNEYRIDES_CLOSE_RIDERS"
+local CLOSE_ASK = "THEJOURNEY_CLOSE_RIDERS"
 function D.RidersListed()
 	if type(DR.UnfinishedCount) == "function" then return DR.UnfinishedCount() end
 	local n = 0
@@ -684,7 +684,7 @@ end
 
 ---------------------------------------------------------------------------
 -- Adverts (the line, the channel and the 15 min wait are Net.lua's W.AdvertPlan; the secure
--- macro buttons are UI.lua's JourneyRidesGoButton and JourneyRidesAdvertButton)
+-- macro buttons are UI.lua's TheJourneyGoButton and TheJourneyAdvertButton)
 ---------------------------------------------------------------------------
 
 local WHY_TEXT = W.LWords(function() return { combat = W.L["Not in combat"], channel = W.L["Join Trade or General first"], text = W.L["Couldn't make the advert"],

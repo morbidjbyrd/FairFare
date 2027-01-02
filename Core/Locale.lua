@@ -27,9 +27,9 @@
 --
 -- The language gate: a client shows its own language when that language is switched on for players in Locale.ON
 -- (2.5.0: all nine), from the moment the files load. A player who wants English anyway saves that
--- (JourneyRidesDB.showEnglish: the Settings row "Show Wuber in English", or /wuber language off); it is read at
+-- (TheJourneyDB.showEnglish: the Settings row "Show Wuber in English", or /wuber language off); it is read at
 -- ADDON_LOADED and takes effect after a /reload. A language taken off Locale.ON shows English again; for testing
--- such a language, one saved switch (JourneyRidesDB.languageTest, set by /wuber language on) shows it after a /reload.
+-- such a language, one saved switch (TheJourneyDB.languageTest, set by /wuber language on) shows it after a /reload.
 
 local _, W = ...
 local Mod = W.Module("Core.Locale", {})
@@ -43,18 +43,30 @@ local format = string.format
 -- are the network's own and stay. KEEP: texts that really mean Wuber.
 local KEEP = {}
 for _, key in ipairs({
-	"Journey Rides is a modified copy of Wuber by Anita Lift, shared under the GNU GPL v3. Please send bug reports about Journey Rides to Journey Rides, not to Wuber.",
-	"Journey Rides %s \194\183 a modified copy of Wuber %s by Anita Lift\n/ride opens this app.",
-	"You see every open driver on your realm who uses Journey or Wuber. The cheapest is listed first.",
+	"The Journey is a modified copy of Wuber by Anita Lift, shared under the GNU GPL v3. Please send bug reports about The Journey to The Journey, not to Wuber.",
+	"The Journey %s \194\183 a modified copy of Wuber %s by Anita Lift\n/ride opens this app.",
+	"You see every open driver on your realm who uses The Journey or Wuber. The cheapest is listed first.",
 	"List me in Wuber's starter list", "Wuber has ended, so no new list is planned.",
 	"The original Wuber came with a short list of drivers for new riders to ask. Off: your driver messages ask to be left out of it, and of riders' \"Seen in the last 48 hours\" counts.",
 	"You can still pay by mail, {name}: send {due} to {payto} by mail, subject Wuber.", -- (every Wuber knows the mail by that word)
 	"no Wuber", "%s's Wuber is older than 2.7.5", "%s runs Wuber %s, this window %s - update the older one.",
 }) do KEEP[key] = true end
-local function brand(text)
+-- the name is "The Journey"; after a word like "your", or before a noun it describes ("Journey drivers"), it goes without its "The".
+-- A translation has no such rule: there the name is always whole
+local ADJECTIVE, NOUN = {}, {}
+for w in ("the a an your my our their this that every another other no older newer original later full first last one own epic"):gmatch("%a+") do ADJECTIVE[w] = true end
+for w in ("player players driver drivers driving user users rider riders ride rides request requests summon summons window app button channel network "
+	.. "founder pioneer community settings sounds earnings list memory tip version drive rocks"):gmatch("%a+") do NOUN[w] = true end
+local function brand(text, translated)
 	if type(text) ~= "string" or not text:find("[Ww][Uu][Bb][Ee][Rr]") then return text end
 	text = text:gsub("Wuber Helper", "\001"):gsub("WuberNet", "\002"):gsub("wuber%.io", "\003")
-	text = text:gsub("WUBER HOUR", "HAPPY HOUR"):gsub("%f[/%w]/wuber", "/ride"):gsub("Wuber", "Journey"):gsub("WUBER", "JOURNEYRIDES")
+	text = text:gsub("WUBER HOUR", "HAPPY HOUR"):gsub("%f[/%w]/wuber", "/ride"):gsub("WUBER", "THE JOURNEY")
+	text = text:gsub("Wuber Eats", "Journey Eats"):gsub("Wuber%-", "Journey-"):gsub("%-Wuber", "-Journey")
+	if translated then text = text:gsub("Wuber", "The Journey") end
+	text = text:gsub("([%w%%']*)( ?)Wuber( ?)(%a*)", function(before, gap, gap2, after)
+		local noArticle = gap == " " and (ADJECTIVE[before:lower()] or before:find("'s$") or before:find("%d") or before == "%d") or gap2 == " " and NOUN[after:lower()]
+		return before .. gap .. (noArticle and "Journey" or "The Journey") .. gap2 .. after
+	end)
 	return (text:gsub("\001", "Wuber Helper"):gsub("\002", "WuberNet"):gsub("\003", "wuber.io"))
 end
 W.Brand = brand
@@ -172,7 +184,7 @@ function Locale.Offered()
 	return Locale.ON[client] == true or W.languageOnForTests == true
 end
 
--- The language Wuber shows on this client (db: JourneyRidesDB, nil while the files load): its own when that is switched
+-- The language Wuber shows on this client (db: TheJourneyDB, nil while the files load): its own when that is switched
 -- on for players, unless the player saved "Show Wuber in English"; for a language that is not switched on, its
 -- own only while the saved test switch is on; English otherwise.
 function Locale.Wanted(db)
@@ -288,7 +300,7 @@ local featureWords = {}
 local function addWords(words)
 	for _, loc in ipairs({ shown, FALLBACK[shown] }) do
 		for key, text in pairs(words[loc] or {}) do
-			if rawget(L, key) == nil then L[key] = KEEP[key] and text or brand(text) end
+			if rawget(L, key) == nil then L[key] = KEEP[key] and text or brand(text, true) end
 		end
 	end
 end
@@ -302,7 +314,7 @@ local function fillWords(loc)
 	local fn = packs[shown]
 	local ok = type(fn) == "function" and pcall(fn, L)
 	for key, text in pairs(L) do
-		if not KEEP[key] then L[key] = brand(text) end
+		if not KEEP[key] then L[key] = brand(text, true) end
 	end
 	for i = 1, #featureWords do addWords(featureWords[i]) end
 	return ok

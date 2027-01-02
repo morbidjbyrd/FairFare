@@ -1,6 +1,6 @@
 -- Module: UI.Share
 -- Purpose: the share pills (flex, wrapped, cut): a page registers its pill and the line it shares;
---   the secure JourneyRidesShareButton (UI.Secure) docks over the visible one and posts it to party/raid
+--   the secure TheJourneyShareButton (UI.Secure) docks over the visible one and posts it to party/raid
 --   on the player's click.
 -- API: UI.Share, UI.Share.InGuild, UI.Share.Register, UI.Share.Target, UI.Share.Sync, UI.Share.State, UI.Share.Macro,
 --   UI.Share.Shared, UI.Share.Hears

@@ -33,7 +33,7 @@ local function randInt(lo, hi)
 	return lo + floor(rand() * (hi - lo + 1))
 end
 
-local SPRITE_SHEET = "Interface\\AddOns\\JourneyRides\\Media\\skins\\particles_sheet"
+local SPRITE_SHEET = "Interface\\AddOns\\TheJourney\\Media\\skins\\particles_sheet"
 local SHEET_SIZE = 256
 local GRID_COLS = 4
 local CELL_PX = 64

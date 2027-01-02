@@ -1042,7 +1042,7 @@ local function verdicts(rows, L)
 			if file then bad = bad or { file, line } else errs = errs + 1 end
 		end
 		if bad then
-			say(bad[1]:find("^JourneyRides") and 12 or 70, ("the saved data in %s can't be read%s"):format(plainWord(bad[1]), bad[2] ~= "" and " (line " .. bad[2] .. ")" or ""),
+			say(bad[1]:find("^TheJourney") and 12 or 70, ("the saved data in %s can't be read%s"):format(plainWord(bad[1]), bad[2] ~= "" and " (line " .. bad[2] .. ")" or ""),
 				"if you need the old settings and earnings, first copy that file out of the folder SavedVariables. Then type /reload: the game writes it anew.")
 		end
 		if errs > 0 then say(71, ("%s in Wuber's own code since the last login or /reload (below)"):format(many(errs, "error")), "send this bug report; the mistake is Wuber's. A /reload may help until it is mended.") end
@@ -1096,7 +1096,7 @@ local function bare(text)
 	text = text:gsub("%a:[\\/][^\n:]-[Aa]dd[Oo]ns[\\/]", "AddOns/"):gsub("Interface[\\/]AddOns[\\/]", "AddOns/")
 	for _, from in ipairs({ "%a:[\\/]", "/[Uu]sers/", "/home/", "WTF[\\/]" }) do text = text:gsub(from .. "[^\n:]-SavedVariables[\\/]", "SavedVariables/") end
 	text = folders(folders(folders(text, "%f[%a]%a:[\\/]"), "/[Uu]sers/"), "/home/")
-	text = text:gsub("%S*\\%S*", function(w) return w:find("AddOns/", 1, true) and (w:gsub("\\", "/")) or w:find("^%p?JourneyRides\\") and (w:gsub("\\", "/")) or "<path>" end)
+	text = text:gsub("%S*\\%S*", function(w) return w:find("AddOns/", 1, true) and (w:gsub("\\", "/")) or w:find("^%p?TheJourney\\") and (w:gsub("\\", "/")) or "<path>" end)
 	text = text:gsub("(/[Ww][Uu][Bb][Ee][Rr] %a+) .*", "%1 <words>"):gsub("(/[Ff][Aa][Ii][Rr][Ff][Aa][Rr][Ee] %a+) .*", "%1 <words>"):gsub("%a+://%S+", "<link>"):gsub("%S+@%S+%.%a+", "<mail>"):gsub("Player%-%d+%-%x+", "<player>")
 	text = text:gsub("%f[%w][%u%d]+%-[%u%d%-]+", function(w) if #w >= 8 and w:find("%u") and (w:find("%d") or w:find("%-.*%-")) then return "<code>" end end)
 	text = text:gsub("%f[%w]%w+%-[%w%-]*%w", function(w) if codeLike(w) then return "<code>" end end)
@@ -1439,7 +1439,7 @@ local function addonNames()
 	for i = 1, okn and tonumber(n) or 0 do
 		local oki, name = pcall(info, i)
 		local okl, on = pcall(loaded, oki and name or i)
-		if oki and okl and type(name) == "string" and on and name ~= "JourneyRides" and not name:find("^Blizzard_") then
+		if oki and okl and type(name) == "string" and on and name ~= "TheJourney" and not name:find("^Blizzard_") then
 			names[#names + 1] = name
 		end
 	end
@@ -1628,8 +1628,8 @@ local function build()
 	end
 	local near = nearRows(rows)
 
-	add("Journey Rides bug report")
-	add("Journey Rides " .. W.JOURNEYRIDES .. " (network version " .. tostring(W.VERSION or "?") .. ")")
+	add("The Journey bug report")
+	add("The Journey " .. W.THEJOURNEY .. " (network version " .. tostring(W.VERSION or "?") .. ")")
 	add("Verdict:")
 	for _, line in ipairs(verdicts(rows, L)) do add(line) end
 	add("")
@@ -1712,5 +1712,5 @@ function Mod.text()
 	if ok then return text end
 	W.Error("bug report", text)
 	local okS, why = pcall(function() return bare(W.ScrubNames(tostring(text))) end)
-	return "Journey Rides bug report\nJourney Rides " .. W.JOURNEYRIDES .. "\nVerdict:\n- the report itself could not be made (" .. (okS and why or "nor can the reason be shown") .. ")\n"
+	return "The Journey bug report\nThe Journey " .. W.THEJOURNEY .. "\nVerdict:\n- the report itself could not be made (" .. (okS and why or "nor can the reason be shown") .. ")\n"
 end

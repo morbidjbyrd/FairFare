@@ -565,7 +565,7 @@ end
 local function aboutText()
 	local v = type(W.NewerVersion) == "function" and S(call(W.NewerVersion)) or nil
 	if v then return W.Lf("Wuber %s · Wuber %s is out. Get it on CurseForge.\n/wuber opens this app.", tostring(W.VERSION or ""), v) end
-	return W.Lf("Journey Rides %s · a modified copy of Wuber %s by Anita Lift\n/ride opens this app.", W.JOURNEYRIDES, tostring(W.VERSION or ""))
+	return W.Lf("The Journey %s · a modified copy of Wuber %s by Anita Lift\n/ride opens this app.", W.THEJOURNEY, tostring(W.VERSION or ""))
 end
 
 -- [acts]

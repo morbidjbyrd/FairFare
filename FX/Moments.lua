@@ -73,7 +73,7 @@ end
 -- What the moments over the game's screen share. They stand on LOW, under every window, and take no click.
 ---------------------------------------------------------------------------
 
-local MEDIA = "Interface\\AddOns\\JourneyRides\\Media\\"
+local MEDIA = "Interface\\AddOns\\TheJourney\\Media\\"
 local GOLD, SHINE = { 0.976, 0.773, 0.243 }, { 1, 0.93, 0.70 } -- (light, in every theme the same)
 
 local function screenHeight()
@@ -622,7 +622,7 @@ local GLOW_BADGE_CELL = { "badge1", "badge2", "badge3", "badge4" }
 
 local function glowCell(tex, name)
 	if type(tex) ~= "table" or not name then return false end
-	local tx = W.GLOW and W.GLOW.TEX or "Interface\\AddOns\\JourneyRides\\Media\\fx\\glow_ui"
+	local tx = W.GLOW and W.GLOW.TEX or "Interface\\AddOns\\TheJourney\\Media\\fx\\glow_ui"
 	pcall(tex.SetTexture, tex, tx)
 	pcall(tex.SetTexCoord, tex, FX.GlowCoords(name))
 	pcall(tex.SetVertexColor, tex, 1, 1, 1, 1)
