@@ -1,5 +1,5 @@
-FairFare 2.0.0 is a modified copy of Wuber 4.2.0 by Anita Lift. It is not the official Wuber and is not made or
-endorsed by its author. Changed on 31 December 2026. Licensed under the GNU GPL v3, like the original (see LICENSE).
+FairFare 2.1.0 is a modified copy of Wuber 4.2.0 by Anita Lift. It is not the official Wuber and is not made or
+endorsed by its author. Changed on 31 December 2026 and 2 January 2027. Licensed under the GNU GPL v3, like the original (see LICENSE).
 The original: https://www.curseforge.com/wow/addons/wuber and https://github.com/WuberAddon/wuber
 
 What was changed
@@ -17,6 +17,9 @@ What was changed
 - Beside Wuber, FairFare stands by and asks which one to use. It can copy Wuber's settings and history over once.
 - Notices about newer Wuber versions, and links to Wuber's own site, Discord, Helper app and feedback, are gone. Bug reports go
   to https://github.com/morbidjbyrd/FairFare/issues.
+
+- New in 2.1.0: Mage portals, in a tab of their own (Portals/Core.lua and UI/Portals/Tab.lua). They use one new message kind, MP, on the
+  hidden network; Wuber and older FairFare versions ignore it, so portals work between players with FairFare 2.1.0 or newer only.
 
 What was kept on purpose
 - FairFare talks on the same hidden network as Wuber, so both see each other's drivers and riders. Inside the code the names

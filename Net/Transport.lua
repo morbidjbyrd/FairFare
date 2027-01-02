@@ -55,7 +55,7 @@ local queue = {}
 -- What the messages between two players' Wubers are called in the log. The others (who drives where, who knows whom) come by the hundred:
 -- only what goes wrong with them is noted; how many went and came is in the figures of the last minutes.
 local WORDS = { R = "ride-request", A = "ride-yes", N = "ride-no", C = "ride-cancel", S = "ride-step", P = "place-in-line", T = "rating",
-	G = "portal-clicks", V = "no-summon-here", L = "landed", Y = "summon-accepted", J = "scroll", O = "food-order", W = "want-to-go" }
+	G = "portal-clicks", V = "no-summon-here", L = "landed", Y = "summon-accepted", J = "scroll", O = "food-order", W = "want-to-go", MP = "mage-portal" }
 Mod.WORDS = WORDS
 local function wordOf(kind) return WORDS[kind] or "kind-" .. tostring(kind) end
 local function dropped(kind, why, target)
@@ -879,7 +879,7 @@ end
 
 -- What a queued channel message of a kind is replaced by: a newer one of the same group
 -- (a beacon by a beacon, a Q is not doubled, a bounty by the rider's newer bounty).
-local COALESCE = { Q = "ping", W = "bounty", H = "clickers", E = "eats", U = "baller", VG = "proof" } -- (2.5.0) H: clickers wanted, never the beacon's key; (2.6.0) E: Wuber Eats courier beacon, never a driver's D; (2.8.2) U: BALLER shades, the newest state wins
+local COALESCE = { Q = "ping", W = "bounty", H = "clickers", E = "eats", U = "baller", VG = "proof", MP = "portals" } -- (2.5.0) H: clickers wanted, never the beacon's key; (2.6.0) E: Wuber Eats courier beacon, never a driver's D; (2.8.2) U: BALLER shades, the newest state wins
 local lastBeaconState -- the state of the last channel beacon handed to the queue (#19)
 
 -- Sends a message to everyone on the channel: W.SendChannel("D", dest, mapID, ...).

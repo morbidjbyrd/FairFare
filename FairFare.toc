@@ -3,7 +3,7 @@
 ## Notes: Find a Warlock's summon, see the prices and book it in one tap. The cheapest driver is listed first. Works with drivers and riders who use Wuber. A modified copy of Wuber by Anita Lift.
 ## Author: Anita Lift (Wuber), modified by the FairFare project
 ## X-License: GPL-3.0-only
-## Version: 2.0.0
+## Version: 2.1.0
 ## IconTexture: Interface\AddOns\FairFare\Media\icon
 ## SavedVariables: FairFareDB
 ## OptionalDeps: OpenMap
@@ -216,6 +216,8 @@ UI\Eats\Shop.lua
 UI\Eats\Handover.lua
 UI\Eats\Tracker.lua
 UI\Eats\Offer.lua
+Portals\Core.lua
+UI\Portals\Tab.lua
 Stow\Core.lua
 Stow\Data.lua
 Stow\Timetable.lua

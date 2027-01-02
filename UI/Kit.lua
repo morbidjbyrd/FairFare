@@ -1147,6 +1147,8 @@ W.OnLogin(function() GATE.loginAt = now() end)
 -- (2.8.2) UI.EatsLive() -> true while this client has a Wuber Eats order waiting or accepted: the Mage's offers
 -- (Eats.Offers lists only live ones) or the buyer's own order. Read only; false when Eats is not built.
 function UI.EatsLive()
+	local Po = W.Portals -- (FairFare 2.1.0: a portal on its way, or riders who wait for one, count alike)
+	if type(Po) == "table" and type(Po.Requests) == "function" and (#Po.Requests() > 0 or Po.Live(Po.Order())) then return true end
 	local E = W.Eats
 	if type(E) ~= "table" then return false end
 	if type(E.Offers) == "function" then

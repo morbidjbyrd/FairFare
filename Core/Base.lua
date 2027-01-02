@@ -57,7 +57,7 @@ FairFare = W -- the one global (also read by tests and by /dump)
 W.VERSION = "4.2.0"
 -- (FairFare) W.VERSION above is the Wuber this copy was made from. It goes on the network, where every Wuber reads it to know what
 -- this copy understands: raise it only when a newer Wuber's changes are merged. FairFare's own version, which players see:
-W.FAIRFARE = "2.0.0"
+W.FAIRFARE = "2.1.0"
 -- A TEST install (the build the maintainer looks at in the game before it is published) is marked by one toc line,
 -- "## X-Wuber-Test-Build: 1", that tools/test-build.py writes into the installed Wuber.toc only; the published zip
 -- never has it (tools/make_release_zip.py refuses one that does). W.VERSION stays the plain number, because Leylines

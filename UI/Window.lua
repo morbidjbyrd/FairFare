@@ -487,13 +487,14 @@ end
 -- the drawn label of a tab id: each word is written out so the key is a literal; any other tab a file adds takes W.L[name]
 local function tabWord(name)
 	return name == "Ride" and W.L["Ride"] or name == "Trips" and W.L["Trips"] or name == "Drive" and W.L["Drive"]
-		or name == "Eats" and "Eats" or W.L[name] -- (of "Wuber Eats", a name: never translated)
+		or name == "Eats" and "Eats" or name == "Portals" and W.L["Portals"] or W.L[name] -- (of "Wuber Eats", a name: never translated)
 end
 
 local TAB_TIPS = W.LWords(function() return {
 	["Ride"] = W.L["Find a Warlock and book a summon."],
 	["Trips"] = W.L["Your rides, your rider level and the milestones you've earned."],
 	["Drive"] = W.L["Sell summons: your driver console, crew, messages and earnings (Warlocks and their crews)."],
+	["Portals"] = W.L["Order a Mage's portal to one of your cities."], -- (FairFare 2.1.0: UI.Portals.Tab)
 	-- (3.0.0) Wuber Eats (UI.Eats.Card adds the tab at login)
 	-- (3.0.2) the Clickers tab stood here until 2.9: players look for it on this spot
 	["Eats"] = W.L["A Mage can bring you food and water."] .. "\n\n"
@@ -506,8 +507,8 @@ local HEAD = { h = 56, bar = 56, btn = 32, gap = 8, edge = 16, foldW = 48, hitGa
 UI.HEAD_H = HEAD.h
 UI.TABBAR_H = HEAD.bar
 UI.HEAD_ROW = HEAD.row
-local TAB_GLYPH = { ["Ride"] = "ride", ["Trips"] = "clock", ["Drive"] = "wheel", ["Eats"] = "eats_sign" }
-local TAB_PICTURE = { ["Eats"] = { 80, 40 } } -- (3.0.0) the painted sign, in its own colours: it says "Wuber Eats" itself, so no word is under it
+local TAB_GLYPH = { ["Ride"] = "ride", ["Trips"] = "clock", ["Drive"] = "wheel", ["Eats"] = "eats_sign", ["Portals"] = "summon" }
+local TAB_PICTURE = { ["Eats"] = { 68, 34 } } -- (3.0.0) the painted sign, in its own colours: it says "Wuber Eats" itself, so no word is under it
 local pushed = {}
 
 -- the header buttons right to left: the x, the cog, the fold button (no table made per look)

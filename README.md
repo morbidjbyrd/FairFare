@@ -2,7 +2,7 @@
 
 # FairFare
 
-A World of Warcraft Forever addon for finding and booking summons. Pick where you want to go, compare what each driver charges, and send your request with one tap. You pay the driver in the game, in gold. Warlocks can be drivers, and Mages can deliver conjured food and water.
+A World of Warcraft Forever addon for finding and booking summons. Pick where you want to go, compare what each driver charges, and send your request with one tap. You pay the driver in the game, in gold. Warlocks can be drivers, and Mages can deliver conjured food and water or sell portals to their cities.
 
 **This is a modified version of Wuber.** [Wuber](https://www.curseforge.com/wow/addons/wuber) was created by Anita Lift, who did the great majority of the work here ([source code](https://github.com/WuberAddon/wuber)). FairFare is unofficial. Please don't send FairFare problems to Wuber's author.
 
@@ -13,10 +13,11 @@ A World of Warcraft Forever addon for finding and booking summons. Pick where yo
 - The Advertise buttons, and the advert that could go out when a driver opened, are removed.
 - The thank-you whisper, the hidden messages telling your guild and group which drivers you know, and the automatic whisper to people asking for a summon in public chat all start switched off. You can switch each one on.
 - The game's own sounds are used instead of Wuber's sound files.
+- The Portals tab is new: a Mage offers the city portals they know at their own price, and a rider orders one. It only works between players who both have FairFare 2.1.0 or newer.
 - If Wuber is also installed, FairFare waits and asks which one you want to use.
 - Links to Wuber's website, Discord and Helper app, and Wuber's update notices, are removed.
 
-FairFare 2.0.0 is based on Wuber 4.2.0, which its author has called the last version.
+FairFare 2.1.0 is based on Wuber 4.2.0, which its author has called the last version.
 
 [MODIFIED.txt](MODIFIED.txt) has the full list.
 
@@ -24,7 +25,7 @@ FairFare 2.0.0 is based on Wuber 4.2.0, which its author has called the last ver
 
 - FairFare uses the same hidden network as Wuber, so you see drivers and riders from both addons. That is why many names inside the code still say Wuber.
 - The list puts available drivers first, then sorts by price. One-tap booking treats prices that are close together as equal, so riders are shared between drivers.
-- Version 2.0.0 is a test version and has only been tested outside the game so far, so please report anything odd.
+- Version 2.1.0 is a test version and has only been tested outside the game so far, so please report anything odd.
 
 ## Installing from here
 

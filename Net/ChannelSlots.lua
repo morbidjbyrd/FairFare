@@ -451,8 +451,10 @@ local function eatsListening()
 	return ok and on == true
 end
 
--- Whether this Mage is Delivering for Wuber Eats now.
+-- Whether this Mage is Delivering for Wuber Eats now, or (FairFare 2.1.0) offers portals: both hold the channel alike.
 local function delivering()
+	local Po = W.Portals
+	if type(Po) == "table" and type(Po.Offering) == "function" and Po.Offering() == true then return true end
 	local E = W.Eats
 	if type(E) ~= "table" or type(E.Delivering) ~= "function" then return false end
 	local ok, on = pcall(E.Delivering)
@@ -2727,7 +2729,7 @@ function Mod.maySend(kind, ...)
 	-- window, no budget of their own: the shades going on ("1", "2", "4" with their seconds; the "4" reminder comes at most
 	-- every W.BALLER_SHADES_EVERY and never in combat, an instance or while this account cannot send) and coming off
 	-- ("0" undo, "3" hidden). Any other flag stays off the channel.
-	local side = kind == "H" or kind == "W" or kind == "E"
+	local side = kind == "H" or kind == "W" or kind == "E" or kind == "MP" -- (MP: FairFare's Mage portals, one a minute)
 	if kind == "U" then
 		local flag = select(2, ...)
 		side = flag == "0" or flag == "1" or flag == "2" or flag == "3" or flag == "4"
