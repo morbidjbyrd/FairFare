@@ -16,7 +16,7 @@
 -- W.HelperChannelHint(world) -> name or nil. world is Net.Channels' key, "ruleset|H" or "ruleset|A"; without one, this
 -- character's. A name comes back only when the entry is at most K.MAX_AGE old, the name has the shape of that faction's
 -- walk (WuberNet, or Wuber + letters + the faction letter + an optional number) and this client has not itself saved
--- it as dead in that world (FairFareDB.chanCycle.worlds[world].dead). Read only: nothing is saved or sent. Without the
+-- it as dead in that world (TheJourneyDB.chanCycle.worlds[world].dead). Read only: nothing is saved or sent. Without the
 -- Helper it is always nil.
 -- For the caller: a driver starts no lower than this name's place in her walk (beside her own saved name); a rider
 -- uses it only when she has no saved name of her own.

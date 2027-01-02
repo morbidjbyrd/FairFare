@@ -28,7 +28,7 @@ local str, num = W.Str, W.Num
 -- account, Core.FlightTimes), "shared" (another Wuber user measured it), else "est" (the
 -- time worked out from the game's own flight splines, Core.FlightTimes; shown as "about"), or nil.
 --
--- The store: FairFareDB.flights["faction|from|to"] (review 2.2 #11: one side's prices; neutral
+-- The store: TheJourneyDB.flights["faction|from|to"] (review 2.2 #11: one side's prices; neutral
 -- towns have a flight master for each side) = { c = copper, at = time(), src, n,
 -- t = seconds, tat, tsrc, tn }:
 --   own:    read at a flight master on this account (TAXIMAP_OPENED: TaxiNodeCost, the game's
@@ -390,6 +390,7 @@ local function linked(id, s)
 	end
 	return false
 end
+FLY.Linked = linked
 
 -- The nearest flight point this side can use on a continent, to world x, y.
 local function nearestNode(cont, wx, wy, s)
@@ -515,7 +516,7 @@ FLY.NodePlace = nodePlace
 ---------------------------------------------------------------------------
 -- The flight map's node ids (C_TaxiMap, where the client has them)
 ---------------------------------------------------------------------------
--- FairFareDB.flightNodes[side][id] = place key: our own reading of the flight map.
+-- TheJourneyDB.flightNodes[side][id] = place key: our own reading of the flight map.
 
 local function nodesDB(s)
 	local d0 = W.db

@@ -1,9 +1,9 @@
 <Bindings>
-	<!-- FairFare's place in the game's own Key Bindings list. The game loads this file from the addon folder by itself: the TOC
-	     must not list it. The heading and the names are the globals BINDING_HEADER_FAIRFARE, BINDING_NAME_FAIRFARE_TOGGLE and
-	     BINDING_NAME_CLICK FairFareDriveButton:LeftButton (UI/Commands.lua). -->
-	<Binding name="FAIRFARE_TOGGLE" header="FAIRFARE" category="ADDONS">
-		if SlashCmdList and SlashCmdList["FAIRFARE"] then SlashCmdList["FAIRFARE"]("") end
+	<!-- Journey's place in the game's own Key Bindings list. The game loads this file from the addon folder by itself: the TOC
+	     must not list it. The heading and the names are the globals BINDING_HEADER_THEJOURNEY, BINDING_NAME_THEJOURNEY_TOGGLE and
+	     BINDING_NAME_CLICK TheJourneyDriveButton:LeftButton (UI/Commands.lua). -->
+	<Binding name="THEJOURNEY_TOGGLE" header="THEJOURNEY" category="ADDONS">
+		if SlashCmdList and SlashCmdList["THEJOURNEY"] then SlashCmdList["THEJOURNEY"]("") end
 	</Binding>
-	<Binding name="CLICK FairFareDriveButton:LeftButton" category="ADDONS"/>
+	<Binding name="CLICK TheJourneyDriveButton:LeftButton" category="ADDONS"/>
 </Bindings>

@@ -1,7 +1,7 @@
 -- Module: Eats.Switch
 -- Purpose: The two off switches of Wuber Eats. The code switch: Eats.ENABLED, the first code line below; false and Eats
 --   registers nothing (no event, no net kind, no card, no secure overlay, no saved key): one changed line and a small
---   release turn Eats off. The saved switch: FairFareDB.eatsOff (Settings "Wuber Eats: on/off", /wuber eats off | on), at
+--   release turn Eats off. The saved switch: TheJourneyDB.eatsOff (Settings "Wuber Eats: on/off", /wuber eats off | on), at
 --   once with no reload; EATS "off" / "on" tells the other Eats modules (cancel orders politely, stop beacons and
 --   positions, hide the advert overlay).
 -- API: Eats.ENABLED, Eats.RANKS, W.Eats, Eats.SetOn, Eats.Command
@@ -21,7 +21,7 @@ local Mod = W.Module("Eats.Switch", { "Eats.Core" })
 if not Eats.ENABLED then return end
 W.Eats = Eats -- the one public door: callers outside Eats look it up guarded (type(W.Eats) == "table")
 
--- Eats.SetOn(on): the saved switch (nil is on, the default; true in FairFareDB.eatsOff is off). Fires EATS when Eats really
+-- Eats.SetOn(on): the saved switch (nil is on, the default; true in TheJourneyDB.eatsOff is off). Fires EATS when Eats really
 -- turns on or off (not while it is unavailable on this client) and SETTINGS when the saved value changed.
 function Eats.SetOn(on)
 	on = on and true or false

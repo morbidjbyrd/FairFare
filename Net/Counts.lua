@@ -7,7 +7,7 @@
 -- Later: Core.Base (W.RulesetKnown, W.ServerId), Eats.Titles (Eats.TITLE_STEPS, Eats.TitleRank)
 -- Events: listens (none); fires (none)
 -- Standalone: no
--- Test: tests/net/counts_296_test.lua, tests/v297/counts_not_shown_test.lua
+-- Test: tests/net/counts_296_test.lua
 -- From: new in 2.9.6
 --
 -- An honest count (Drive.Rank) grows by one per rider per day, and only when that rider's own Wuber reports the arrival.

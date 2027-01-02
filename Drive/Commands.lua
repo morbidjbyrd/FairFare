@@ -10,8 +10,8 @@
 -- From: Drive_Commands.lua 1-638 (Wuber 2.2.1)
 --
 -- Wuber Drive: typed commands (agent B). Ritual Rides' /rr commands, as
--- "/fairfare drive <command>". Not advertised anywhere except one line at the bottom of
--- Settings > Driving: everything here is also a tap in the app. "/fairfare drive" alone opens
+-- "/ride drive <command>". Not advertised anywhere except one line at the bottom of
+-- Settings > Driving: everything here is also a tap in the app. "/ride drive" alone opens
 -- the Drive tab.
 
 local ADDON, W = ...
@@ -88,7 +88,6 @@ local TOGGLES = W.LWords(function() return {
 	autotrade = { key = "autoTrade", text = W.L["Opening the trade for a rider who landed"] },
 	public = { key = "watchPublic", text = W.L["Listing people who ask for a summon in public chat"] },
 	market = { key = "autoPublic", text = W.L["Inviting riders in the public chat channels you read who name your place"] },
-	oneatatime = { key = "oneAtATime", text = W.L["One rider at a time"] },
 	autoblock = { key = "autoBlock", text = W.L["Blocking riders who leave without paying"] },
 	tellblocked = { key = "tellBlocked", text = W.L["Telling blocked players why"] },
 	remind = { key = "remindPay", text = W.L["Reminding riders who haven't paid"] },
@@ -128,7 +127,7 @@ end
 
 local function open(on)
 	if not on and W.Driver and type(W.Driver.SetOnline) == "function" then
-		local ok, closed = pcall(W.Driver.SetOnline, false, nil, true)
+		local ok, closed = pcall(W.Driver.SetOnline, false)
 		if not ok then
 			W.Error("drive SetOnline", closed)
 			return
@@ -140,7 +139,7 @@ local function open(on)
 	if ok == false then
 		-- the Start button's sentence for the code (D.OPEN_WHY lives in UI, which loads later)
 		local table_ = W.Driver and W.Driver.OPEN_WHY
-		local line = why and why ~= "" and ((type(table_) == "table" and table_[why]) or tostring(why)) or nil
+		local line = why == "crew" and call("CrewLine") or why and why ~= "" and ((type(table_) == "table" and table_[why]) or tostring(why)) or nil
 		if line then say(line .. (line:find("[%.!?]$") and "" or "."))
 		elseif on then say(W.L["Can't open right now."])
 		else say(W.L["Can't close right now."]) end
@@ -184,24 +183,28 @@ end
 function C.price(arg)
 	local copper = W.ParseMoney(arg)
 	if not copper then
-		say(W.Lf("Your price is %s. Change it like this: %s", W.Money(price()), Y .. "/fairfare drive price 1g" .. R))
+		say(W.Lf("Your price is %s. Change it like this: %s", W.Money(price()), Y .. "/ride drive price 1g" .. R))
 		return
 	end
 	if copper < W.MIN_PRICE then
 		say(W.Lf("Wuber's lowest fare is %s, so that's your price.", W.Money(W.MIN_PRICE)))
 		copper = W.MIN_PRICE
 	end
-	if type(DR.SetPrice) == "function" then call("SetPrice", copper) else W.Char().price = copper end
+	if type(DR.SetPrice) == "function" then
+		if call("PriceFrom") then say(DR.PriceFromLine()) return end -- (3.0.0) a crew member's: the captain's counts
+		call("SetPrice", copper)
+	else W.Char().price = copper end
 	say(W.Lf("Price: %s (riders already in the group keep the price they were told).", W.Money(price())))
 end
 
 function C.dest(arg)
 	if arg == "" then
 		local d = W.Char().dest
-		if d == nil or d == "" then say(W.Lf("You summon to %s (where you stand).", dest())) else say(W.Lf("You summon to %s.", dest())) end
+		if (d == nil or d == "") and dest() == W.DestHere() then say(W.Lf("You summon to %s (where you stand).", dest())) else say(W.Lf("You summon to %s.", dest())) end
 		return
 	end
-	call("SetDest", arg:lower() == "auto" and "" or arg)
+	local place = arg:lower() == "auto" and "" or arg
+	call("SetDest", place, call("NamesFor", place))
 	say(W.Lf("You summon to %s.", dest()))
 end
 
@@ -224,6 +227,7 @@ function C.team(arg)
 end
 
 function C.caster(arg)
+	if not DR.ChoosesCaster() then say(W.L["Whoever clicks first summons."]) return end -- (3.0.0: "Choose who summons" is off)
 	if arg ~= "" then
 		local low = arg:lower()
 		if low == "any" or low == "anyone" then
@@ -236,11 +240,11 @@ function C.caster(arg)
 	end
 	local c = W.Char().caster
 	if c == "-" then
-		say(W.L["Whoever clicks first casts."])
+		say(W.L["Whoever clicks first summons."])
 	elseif c == nil or c == "" then
-		say(W.L["You are the main caster (the next Warlock takes over when you can't)."])
+		say(W.L["You summon first. The next Warlock takes over when you can't."])
 	else
-		say(W.Lf("Main caster: %s (the next Warlock takes over when they can't).", tostring(c)))
+		say(W.Lf("%s summons first. The next Warlock takes over when they can't.", tostring(c)))
 	end
 end
 
@@ -254,8 +258,8 @@ end
 function C.bind(arg)
 	if arg == "" then
 		local key = W.db and W.db.drive and W.db.drive.button and W.db.drive.button.key
-		say(key and W.Lf("The big button is on %s. %s removes it.", key, Y .. "/fairfare drive bind none" .. R)
-			or W.Lf("No key is set. Example: %s", Y .. "/fairfare drive bind F5" .. R))
+		say(key and W.Lf("The big button is on %s. %s removes it.", key, Y .. "/ride drive bind none" .. R)
+			or W.Lf("No key is set. Example: %s", Y .. "/ride drive bind F5" .. R))
 		return
 	end
 	if arg:lower() == "none" then
@@ -273,7 +277,7 @@ end
 
 function C.add(arg)
 	if arg == "" then
-		say(W.Lf("%s puts a player on the list and invites them.", Y .. "/fairfare drive add <name>" .. R))
+		say(W.Lf("%s puts a player on the list and invites them.", Y .. "/ride drive add <name>" .. R))
 		return
 	end
 	if not call("IsOpen") then
@@ -301,6 +305,7 @@ function C.paid(arg)
 		say(W.Lf("Nobody called \"%s\" is on the list.", arg))
 		return
 	end
+	if c.crewRide then say(c.name .. ": " .. W.L["Crew ride"]) return end -- (nothing to pay, so nothing is marked)
 	if type(DR.MarkPaid) == "function" then
 		call("MarkPaid", c)
 	else
@@ -312,7 +317,7 @@ end
 
 function C.block(arg)
 	if arg == "" then
-		say(Y .. "/fairfare drive block <name> - <reason>" .. R)
+		say(Y .. "/ride drive block <name> - <reason>" .. R)
 		return
 	end
 	-- "Dan Miller - never paid": the reason after a dash
@@ -325,7 +330,7 @@ end
 
 function C.unblock(arg)
 	if arg == "" then
-		say(Y .. "/fairfare drive unblock <name>" .. R)
+		say(Y .. "/ride drive unblock <name>" .. R)
 		return
 	end
 	if W.Key(arg) == nil then return end
@@ -397,7 +402,7 @@ function C.msg(arg)
 	local kind, text = arg:match("^(%S+)%s*(.*)$")
 	kind = kind and kind:lower()
 	if not kind or not (DR.TEMPLATES and DR.TEMPLATES[kind]) then
-		say(W.Lf("%s - the kinds: %s", Y .. "/fairfare drive msg <kind> <text>" .. R, table.concat(DR.TEMPLATE_ORDER or {}, ", ")))
+		say(W.Lf("%s - the kinds: %s", Y .. "/ride drive msg <kind> <text>" .. R, table.concat(DR.TEMPLATE_ORDER or {}, ", ")))
 		return
 	end
 	text = trim(text)
@@ -460,13 +465,17 @@ end
 
 C.spell = C.ritual -- (round 13, I8: the help says "spell"; the old word still works)
 
-function C.log() call("LogReport") end
+-- the earnings in a few lines, and the bug report (/wuber bug): whoever types "log" is asked for that one
+function C.log()
+	call("LogReport")
+	if type(W.SlashCommand) == "function" then W.SlashCommand("bug") end
+end
 
 function C.bell(arg)
 	local low = arg:lower()
 	if low == "" then
 		local b = W.db and W.db.drive and W.db.drive.bell
-		if b and b.name ~= "" then say(W.Lf("Your alert character is %s.", b.name)) else say(W.Lf("No alert character. %s", Y .. "/fairfare drive bell <name>" .. R)) end
+		if b and b.name ~= "" then say(W.Lf("Your alert character is %s.", b.name)) else say(W.Lf("No alert character. %s", Y .. "/ride drive bell <name>" .. R)) end
 	elseif low == "off" or low == "none" then
 		call("BellSet", "")
 		say(W.L["No alert character."])
@@ -540,6 +549,7 @@ local function keyOf(name)
 end
 
 function C.summoners(arg)
+	if DR.Mode() ~= "raid" and not DR.ChoosesCaster() then say(W.L["Whoever clicks first summons."]) return end
 	if arg ~= "" then
 		local list = {}
 		if arg:lower() ~= "clear" and arg:lower() ~= "none" then
@@ -614,7 +624,7 @@ function C.show()
 end
 function C.hide()
 	if DR.Button and DR.Button.SetShown then DR.Button.SetShown(false) end
-	say(W.Lf("The big button is hidden. %s brings it back.", Y .. "/fairfare drive show" .. R))
+	say(W.Lf("The big button is hidden. %s brings it back.", Y .. "/ride drive show" .. R))
 end
 function C.lock()
 	if DR.Button and DR.Button.SetLocked then DR.Button.SetLocked(true) end
@@ -683,7 +693,7 @@ local function run(line)
 			end
 			if toggle.shared and DR.SendConfig then call("SendConfig") end
 		elseif v ~= "" then
-			say(W.Lf("%s, or %s", Y .. "/fairfare drive " .. cmd .. " on" .. R, Y .. "off" .. R))
+			say(W.Lf("%s, or %s", Y .. "/ride drive " .. cmd .. " on" .. R, Y .. "off" .. R))
 			return
 		end
 		local cur
@@ -703,10 +713,10 @@ local function run(line)
 		call("Changed")
 		return
 	end
-	say(W.Lf("Unknown: %s. %s lists the commands.", cmd, Y .. "/fairfare drive help" .. R))
+	say(W.Lf("Unknown: %s. %s lists the commands.", cmd, Y .. "/ride drive help" .. R))
 end
 
--- Runs one typed driving command ("price 1g", "pause"...), as after "/fairfare drive".
+-- Runs one typed driving command ("price 1g", "pause"...), as after "/ride drive".
 function DR.Command(line)
-	W.Safe("/fairfare drive", run, line)
+	W.Safe("/ride drive", run, line)
 end

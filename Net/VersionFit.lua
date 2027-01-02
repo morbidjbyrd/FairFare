@@ -1,11 +1,11 @@
 -- Module: Net.VersionFit
 -- Purpose: leaves out of the rider's lists a driver whose own beacons name no Wuber version although they carry fields only
---   a newer Wuber sends: no release does that. (Modified copy: this was part of Net/Vig.lua; the VIG system that filled
+--   a newer Wuber sends: no release does that. (Journey: this was part of Net/Vig.lua; the VIG system that filled
 --   the rest of that file is removed, and so is the check on VIG claims.)
 -- API: W.LeftOut; Mod.fit (every D that takes a row: Net.Beacons heardBeacon), Mod.tick (Net.Inbox, every second)
 -- Internals: misfits, unfit, settle, reset
 -- Uses: Net.Base, Net.Beacons
--- Later: Net.Raincheck (ForDriver)
+-- Later: (none)
 -- Events: listens (none); fires (none); sets Net.Beacons.anyMarked
 -- Standalone: no
 --
@@ -15,8 +15,8 @@
 -- Left out is a driver whose newest D does not fit when an earlier one did not either: another message by its order number
 -- (one without a number: by its text, and the same text again after NETK.FIT_SAME s), NETK.FIT_GAP s or more before, and none
 -- that fits in between. Any D that fits, or that leaves a doubt, ends it at once, and so does an error here. Only the driver's
--- own D counts, under a name that can be nobody else's; not the community's channel, which crosses worlds. My own ride and
--- a raincheck they gave me stay as they are. Nothing is saved, sent or said.
+-- own D counts, under a name that can be nobody else's; not the community's channel, which crosses worlds. My own ride
+-- stays as it is. Nothing is saved, sent or said.
 
 local _, W = ...
 local Mod = W.Module("Net.VersionFit", { "Net.Base", "Net.Beacons" })
@@ -57,10 +57,7 @@ end
 local function leftOut(key)
 	local o = unfit[key]
 	if not (o and o.out) or now() - o.at > NETK.FIT_KEEP then return false end
-	local R = W.Raincheck
-	if type(R) ~= "table" or type(R.ForDriver) ~= "function" then return true end
-	local fine, theirs = pcall(R.ForDriver, key)
-	return fine and theirs == nil
+	return true
 end
 
 -- Whether this driver is left out of what offers drivers to a rider. Asked by W.IsHidden, which every list asks.
@@ -84,7 +81,7 @@ end
 
 function Mod.tick()
 	for key, o in pairs(unfit) do
-		if o.out then settle(key) end -- (my ride with them ended, or a raincheck was used)
+		if o.out then settle(key) end -- (my ride with them ended)
 	end
 end
 

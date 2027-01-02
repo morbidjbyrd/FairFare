@@ -15,7 +15,7 @@
 -- Who gets one: ONLY a name on the shipped list (W.PioneerKind, Core.Base). No network field, saved
 -- value or other player's claim can ever give an emblem. With the shipped lists empty nothing is
 -- made: no frame, no model, no ticker, nothing sent. The founders (W.IsCreator) keep their crown and
--- never get an emblem. A Pioneer can hide their own: FairFareDB.myEmblem = false hides it over their own
+-- never get an emblem. A Pioneer can hide their own: TheJourneyDB.myEmblem = false hides it over their own
 -- head and adds a hide-only flag ("0") to the messages they already send (driver beacon field 20,
 -- the Q ping's field 2). The flag can only ever hide an emblem the list already gives.
 --
@@ -32,12 +32,12 @@
 -- swirl's whole turn (the disc stays still); the holder steps them with SetTexCoord at the look's spin (radians a second), held still
 -- when effects are off (FX.Mode, as the crown). Only if the atlas won't load is Wuber's flat ring.tga
 -- turned instead. The look (LOOKS 1-3: size, height, speed; default 2, the Orb, the author's pick) is
--- picked with "/fairfare emblem 1|2|3"; "/fairfare emblem preview" shows the emblem over your own head
+-- picked with "/ride emblem 1|2|3"; "/ride emblem preview" shows the emblem over your own head
 -- (and your target's nameplate) for two minutes, on this screen only.
 --
 --   W.Emblem.Kind(key), .Added(unit), .Removed(unit), .Sweep(), .ReleaseAll(), .Count(), .Look(),
 --   .SetLook(n), .Preview(on, kind), .Previewing(), .Status(), .Command(text), .Active(), .Mine(),
---   .SelfHolder(), .LOOKS, .ATLAS, .FrameCoords(i), .Colour(kind), .PlateBottom(key), .PlateTop(key) (2.8.2: the
+--   .SelfHolder(), .LOOKS, .ATLAS, .FrameCoords(i), .Colour(kind), .Paint(), .PlateBottom(key), .PlateTop(key) (2.8.2: the
 --   over-head stack, FX.Nameplates P.StackBottom)
 --   W.EmblemHeard(nameOrKey, flag)   a heard message's hide flag ("0": hidden; anything else: shown)
 --   W.EmblemFlag()                   "0" when I am a Pioneer who hid my emblem, else nil
@@ -50,7 +50,7 @@ local EffectsMod = W.Mod("FX.Effects")
 local E = {}
 W.Emblem = E
 
-local MEDIA = "Interface\\AddOns\\FairFare\\Media\\"
+local MEDIA = "Interface\\AddOns\\TheJourney\\Media\\"
 local MAX_FRAMES = 6
 local GAP = 2               -- px between the plate's top and the emblem
 local PREVIEW_SECS = 120
@@ -58,17 +58,19 @@ local HEARD_TTL = 6 * 3600  -- s: a heard "emblem off" is forgotten after this
 local TICK = 1 / 30         -- s: the spin's frame step
 
 -- The colours: the Pioneer badge's own theme tokens (T.PIONEER[kind].colour: riders "glow" violet,
--- drivers "teal"), so badge and emblem are always one colour. Gold stays the founders'.
+-- drivers "teal"), so badge and emblem are one colour. Gold stays the founders'. (3.0.0) It is a light in the game world: a light
+-- theme's dark ink is as bright there as it takes to be seen (FX.Nameplates P.Shine).
 -- { r, g, b } for kind ("rider"/"driver"; anything else: the riders').
 function E.Colour(kind)
 	local T = W.Theme
 	local look = T.PIONEER[kind] or T.PIONEER.rider
+	if W.Plates and W.Plates.Shine then return W.Plates.Shine(look.colour) end
 	local r, g, b = T.RGB(look.colour)
 	return { r, g, b }
 end
 
 -- The three looks (size and lift in px, spin in radians a second). the author picked 2, the Orb:
--- it is the default; the others stay for "/fairfare emblem 1|3".
+-- it is the default; the others stay for "/ride emblem 1|3".
 E.LOOKS = W.LWords(function() return {
 	{ name = W.L["Ring"], desc = W.L["a small portal just above the name, quicker"], size = 44, lift = 4, spin = 0.9, alpha = 1, glow = 1.5 },
 	{ name = W.L["Orb"], desc = W.L["Wuber's portal, bigger and higher up"], size = 64, lift = 18, spin = 0.6, alpha = 1, glow = 1.7 },
@@ -129,19 +131,7 @@ local function say(text) W.Print(text) end
 ---------------------------------------------------------------------------
 
 -- Any name on the shipped lists at all (cheap: nothing is done while they are empty).
-local function listsEmpty()
-	local P = W.PIONEERS
-	if type(P) ~= "table" then return true end
-	for i = 1, 2 do
-		local part = i == 1 and P.riders or P.drivers
-		if type(part) == "table" then
-			for _, names in pairs(part) do
-				if type(names) == "table" and #names > 0 then return false end
-			end
-		end
-	end
-	return true
-end
+local function listsEmpty() return not W.AnyPioneers() end
 
 local function wanted() return not (W.db and W.db.emblems == false) end
 
@@ -299,6 +289,13 @@ local function newHolder()
 	return h
 end
 
+-- the glow behind the orb and the fallback ring in the kind's colour; the orb's picture has its own
+local function colour(h)
+	local c = E.Colour(h.kind)
+	h.halo:SetVertexColor(c[1], c[2], c[3], HALO_ALPHA)
+	h.ring:SetVertexColor(c[1], c[2], c[3], 1)
+end
+
 -- Size, colour, speed and art for a kind ("rider"/"driver") in the current look. The orb carries its
 -- own colours; the glow behind it and the fallback ring take the kind's theme colour. Each emblem
 -- starts on its own frame (from the key), so emblems side by side don't turn in step.
@@ -310,9 +307,7 @@ local function dress(h, kind, key)
 	h:SetSize(L.size, L.size)
 	h.halo:SetSize(L.size * L.glow, L.size * L.glow)
 	h:SetAlpha(L.alpha)
-	local c = E.Colour(kind)
-	h.halo:SetVertexColor(c[1], c[2], c[3], HALO_ALPHA)
-	h.ring:SetVertexColor(c[1], c[2], c[3], 1)
+	colour(h)
 	setArt(h, kind)
 	local FX = EffectsMod and W.FX
 	h.pos = (key and FX and type(FX.Hash) == "function") and (FX.Hash(key) % A.frames) or 0
@@ -451,7 +446,7 @@ local function placeSelf()
 	if api(IsMounted) == true then up = up + 22 end
 	local P = plates()
 	local crown = P and P.SelfCrown and P.SelfCrown()
-	if crown and crown:IsShown() then -- (2.8.2) your own crown (a founder's preview) is over the head: the emblem sits above it (crown is 46 high)
+	if crown and crown:IsShown() then -- (2.8.2) your own crown (a founder's preview, a VIG Pioneer's own) is over the head: the emblem sits above it (crown is 46 high)
 		local _, _, _, _, cy = crown:GetPoint(1)
 		cy = W.Num(cy)
 		if cy then up = math.max(up, cy + 46 + E.LOOKS[look()].lift) end
@@ -566,7 +561,7 @@ local function syncSettings()
 	if type(UI) == "table" and type(UI.UpdateSettings) == "function" then W.Safe("emblem settings", UI.UpdateSettings) end
 end
 
--- "/fairfare emblem [1|2|3|preview [driver]|stop|on|off|mine on|off]"
+-- "/ride emblem [1|2|3|preview [driver]|stop|on|off|mine on|off]"
 function E.Command(text)
 	local a, b = (W.Str(text) or ""):lower():match("^(%S*)%s*(%S*)")
 	local n = tonumber(a)
@@ -604,9 +599,15 @@ function E.Command(text)
 	else
 		local s = E.Status()
 		say(s.on and W.Lf("Pioneer emblems: on, look %s. Art: %s.", lookLine(s.look), s.model) or W.Lf("Pioneer emblems: off, look %s. Art: %s.", lookLine(s.look), s.model))
-		say(W.L["/fairfare emblem 1|2|3 picks the look; /wuber emblem preview [driver] shows it over your head; on|off; mine on|off."])
+		say(W.L["/ride emblem 1|2|3 picks the look; /wuber emblem preview [driver] shows it over your head; on|off; mine on|off."])
 	end
 end
 
--- FX.Nameplates' hook slot: it calls these from its plate events and its 2 s sweep.
+-- another theme: the emblems over heads now take its colours (one from the pool is dressed again anyway)
+function E.Paint()
+	for _, h in pairs(byUnit) do colour(h) end
+	if selfH and selfH.kind then colour(selfH) end
+end
+
+-- FX.Nameplates' hook slot: it calls these from its plate events, its 2 s sweep and when the theme changes.
 NameplatesMod.emblem = E
